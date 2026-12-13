@@ -27,7 +27,7 @@
   <a class="back" href="/privacy/">← All privacy policies</a>
 
   <h1>DualUnit — Privacy policy</h1>
-  <p class="updated">Last updated: 2026-11-19</p>
+  <p class="updated">Last updated: 2026-12-13</p>
 
   <p><strong>DualUnit</strong> is a Shopify app that renders market-adaptive unit prices on
   merchants&apos; storefronts: the statutory EU base price (<i>Grundpreis</i>) for EU shoppers
@@ -35,7 +35,11 @@
 
   <h2>Summary</h2>
   <p><strong>DualUnit collects no shopper data and shares no data.</strong> Unit-price math runs
-  entirely in the shopper&apos;s browser. From merchants we store only what the app needs to
+  entirely in the shopper&apos;s browser. To tell whether the app is working, the storefront script
+  reports — through Shopify&apos;s app proxy, at most once per outcome per browser session — whether
+  a unit-price line was shown; we keep only two per-store daily counts of that (lines shown,
+  block shown empty). No visitor, product, page address, or device information is recorded.
+  From merchants we store only what the app needs to
   operate: store domain, plan state, and display preferences. Nominal quantities merchants enter
   are stored as metafields on their own Shopify products — not in our database.</p>
 
@@ -61,6 +65,12 @@
         <td>Session tokens</td>
         <td>Shopify session tokens via Shopify&apos;s official session storage</td>
         <td>Encrypted database; used only to call Shopify APIs on the merchant&apos;s behalf</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Activation counts</td>
+        <td>Per-store daily counters: unit-price lines shown vs block shown empty, reported through Shopify&apos;s app proxy (at most once per outcome per browser session)</td>
+        <td>Encrypted PostgreSQL (Neon), keyed by shop + UTC day; erased with the shop&apos;s data on uninstall</td>
         <td>No</td>
       </tr>
     </tbody>
@@ -91,7 +101,10 @@
   under GDPR, CCPA/CPRA, and similar laws. Uninstalling the app triggers automatic deletion.</p>
 
   <h2>Cookies and tracking</h2>
-  <p>No cookies, analytics, or third-party trackers. Admin auth uses Shopify session tokens.</p>
+  <p>DualUnit does not use cookies, advertising or analytics trackers, or third-party tracking
+  technologies. The storefront script keeps one temporary flag per outcome in the browser&apos;s
+  session storage so the same outcome is reported once per session; it contains no identifier
+  and is cleared when the tab closes. Admin auth uses Shopify session tokens.</p>
 
   <h2>Changes to this policy</h2>
   <p>Material changes will be noted in the <em>Last updated</em> line at the top of this page.</p>
