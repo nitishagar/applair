@@ -3,14 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AppLair — Mobile app consulting</title>
-  <meta name="description" content="AppLair is a boutique consultancy helping teams ship and maintain iOS & Android products that age well.">
+  <title>AppLair — Software consulting for mobile, Shopify, WooCommerce & websites</title>
+  <meta name="description" content="AppLair is a boutique consultancy helping teams design, ship and maintain software that ages well — mobile apps, Shopify, WooCommerce/WordPress, and websites.">
   <meta name="theme-color" content="#0a0b0f">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="mask-icon" href="/assets/logo-mono.svg" color="#8b5cf6">
-  <link rel="stylesheet" href="/assets/style.css?v=3">
-  <meta property="og:title" content="AppLair — Mobile app consulting">
-  <meta property="og:description" content="Ship iOS & Android products that last. Architecture reviews, launches, fractional tech lead, app rescues.">
+  <link rel="stylesheet" href="/assets/style.css?v=4">
+  <meta property="og:title" content="AppLair — Software consulting for mobile, Shopify, WooCommerce & websites">
+  <meta property="og:description" content="Mobile apps, Shopify, WooCommerce and websites that last. Boutique software consulting: build, launch, and long-term care.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://applair.in/">
   <meta property="og:image" content="https://applair.in/assets/og-image.svg">
@@ -36,9 +36,9 @@
 
 <section class="hero">
   <div class="hero-inner">
-    <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Mobile app consulting</span>
-    <h1>Mobile apps, <span class="grad">shipped with care.</span></h1>
-    <p class="lead">AppLair is a boutique consultancy helping teams design, ship and maintain iOS &amp; Android products that age well — without the churn of the framework du jour.</p>
+    <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Software consulting</span>
+    <h1>Software, <span class="grad">shipped with care.</span></h1>
+    <p class="lead">AppLair is a boutique consultancy helping teams design, ship and maintain software that ages well — mobile apps, Shopify and WooCommerce commerce, and websites — without the churn of the framework du jour.</p>
     <div class="cta-row">
       <a class="btn btn-primary" href="mailto:hello@applair.in?subject=AppLair%20inquiry">Start a conversation →</a>
       <a class="btn btn-ghost" href="#work">See our work</a>
@@ -50,10 +50,12 @@
   <div class="section-inner">
     <div class="section-head">
       <div class="kicker">Selected work</div>
-      <h2>Apps we designed, built and shipped.</h2>
-      <p>Production Android apps from our own studio — offline-first, store-ready, and maintained like client work. Each one links to its live privacy and data-safety pages.</p>
+      <h2>Work we designed, built and shipped.</h2>
+      <p>Production software from our own studio — mobile apps, Shopify and WooCommerce commerce, and business websites. Each one links to its live demo, repo, or privacy pages.</p>
     </div>
-    <div class="work-grid">
+    <div class="carousel" id="work-carousel">
+      <div class="car-viewport" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Selected work projects">
+        <div class="car-track">
       <article class="app-card">
         <div class="app-card-top">
           <img class="app-icon" src="/assets/apps/cape-icon.png" alt="cape app icon" width="56" height="56" loading="lazy">
@@ -123,6 +125,104 @@
           <a href="/privacy/tabata/">Privacy</a>
         </div>
       </article>
+      <article class="app-card">
+        <div class="app-card-top">
+          <img class="app-icon" alt="DualUnit app icon" width="56" height="56" loading="lazy" src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='56' height='56'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%238b5cf6'/><stop offset='1' stop-color='%2306b6d4'/></linearGradient></defs><rect width='56' height='56' rx='14' fill='url(%23g)'/><text x='28' y='37' font-family='system-ui,sans-serif' font-size='24' font-weight='700' fill='white' text-anchor='middle'>D</text></svg>">
+          <div>
+            <h3>DualUnit</h3>
+            <p class="app-tag">Shopify app · EU + US unit pricing</p>
+          </div>
+        </div>
+        <ul>
+          <li>EU Grundpreis (PAngV §4) + US per-oz shelf prices from one quantity</li>
+          <li>Computed live from the current price — sales always right</li>
+          <li>Ships as a theme extension; the demo runs the same code, no server</li>
+        </ul>
+        <ul class="chips" aria-label="Technologies">
+          <li>Shopify</li>
+          <li>JavaScript</li>
+          <li>PAngV §4</li>
+        </ul>
+        <div class="app-links">
+          <a class="more" href="https://dualunit.applair.in/">Live demo →</a>
+          <a href="/privacy/dualunit/">Privacy</a>
+        </div>
+      </article>
+      <article class="app-card">
+        <div class="app-card-top">
+          <img class="app-icon" alt="PriceAnchor app icon" width="56" height="56" loading="lazy" src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='56' height='56'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%238b5cf6'/><stop offset='1' stop-color='%2306b6d4'/></linearGradient></defs><rect width='56' height='56' rx='14' fill='url(%23g)'/><text x='28' y='37' font-family='system-ui,sans-serif' font-size='24' font-weight='700' fill='white' text-anchor='middle'>P</text></svg>">
+          <div>
+            <h3>PriceAnchor</h3>
+            <p class="app-tag">Shopify app · EU + US discount compliance</p>
+          </div>
+        </div>
+        <ul>
+          <li>EU 30-day lowest-price tracking (Omnibus Art 6a)</li>
+          <li>US 90-day former-price guard with §17501-safe framing</li>
+          <li>Stale-sale guard with auto-clear + CSV/PDF evidence export</li>
+        </ul>
+        <ul class="chips" aria-label="Technologies">
+          <li>Shopify</li>
+          <li>JavaScript</li>
+          <li>Omnibus Art 6a</li>
+        </ul>
+        <div class="app-links">
+          <a class="more" href="https://priceanchor.applair.in/">Live demo →</a>
+          <a href="/privacy/priceanchor/">Privacy</a>
+        </div>
+      </article>
+      <article class="app-card">
+        <div class="app-card-top">
+          <img class="app-icon" alt="COD Rulebook plugin icon" width="56" height="56" loading="lazy" src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='56' height='56'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%238b5cf6'/><stop offset='1' stop-color='%2306b6d4'/></linearGradient></defs><rect width='56' height='56' rx='14' fill='url(%23g)'/><text x='28' y='37' font-family='system-ui,sans-serif' font-size='24' font-weight='700' fill='white' text-anchor='middle'>C</text></svg>">
+          <div>
+            <h3>COD Rulebook</h3>
+            <p class="app-tag">WooCommerce plugin · free, no code</p>
+          </div>
+        </div>
+        <ul>
+          <li>COD fees (fixed, %, or both) with per-zone overrides</li>
+          <li>Hide-COD rules on cart, pincodes, user history — AND/OR</li>
+          <li>Classic + Blocks checkouts, HPOS-ready, per-order audit trail</li>
+        </ul>
+        <ul class="chips" aria-label="Technologies">
+          <li>WordPress</li>
+          <li>WooCommerce</li>
+          <li>PHP</li>
+        </ul>
+        <div class="app-links">
+          <a class="more" href="https://github.com/nitishagar/cod-rulebook">GitHub →</a>
+        </div>
+      </article>
+      <article class="app-card">
+        <div class="app-card-top">
+          <img class="app-icon" alt="Uro-Care website icon" width="56" height="56" loading="lazy" src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='56' height='56'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%238b5cf6'/><stop offset='1' stop-color='%2306b6d4'/></linearGradient></defs><rect width='56' height='56' rx='14' fill='url(%23g)'/><text x='28' y='37' font-family='system-ui,sans-serif' font-size='24' font-weight='700' fill='white' text-anchor='middle'>U</text></svg>">
+          <div>
+            <h3>Uro-Care</h3>
+            <p class="app-tag">Business website · doctor &amp; clinic</p>
+          </div>
+        </div>
+        <ul>
+          <li>Bilingual English + Hindi patient experience</li>
+          <li>Treatments, credentials, experience — clear and fast</li>
+          <li>Hand-built static pages on Cloudflare, no page builders</li>
+        </ul>
+        <ul class="chips" aria-label="Technologies">
+          <li>Static HTML</li>
+          <li>EN + HI</li>
+          <li>Cloudflare</li>
+        </ul>
+        <div class="app-links">
+          <a class="more" href="https://uro-care.com/">Visit live site →</a>
+        </div>
+      </article>
+        </div>
+      </div>
+      <div class="car-nav">
+        <button class="car-btn car-prev" type="button" aria-label="Previous projects">←</button>
+        <div class="car-dots" role="group" aria-label="Choose projects"></div>
+        <button class="car-btn car-next" type="button" aria-label="Next projects">→</button>
+      </div>
+      <p class="car-status" aria-live="polite"></p>
     </div>
   </div>
 </section>
@@ -131,29 +231,29 @@
   <div class="section-inner">
     <div class="section-head">
       <div class="kicker">Services</div>
-      <h2>Four ways to work together.</h2>
-      <p>Small engagements, outcomes-first. Pick the shape that matches where you are.</p>
+      <h2>Four specialisations, one bar.</h2>
+      <p>Small engagements, outcomes-first. Pick the area that matches what you're shipping.</p>
     </div>
     <div class="cards">
       <article class="card">
         <div class="icon" aria-hidden="true">◇</div>
-        <h3>Architecture &amp; code review</h3>
-        <p>A second pair of eyes on your mobile codebase. Targeted audits, modernization roadmaps, refactor plans you can actually land.</p>
+        <h3>Mobile apps</h3>
+        <p>iOS &amp; Android products designed, shipped and maintained — architecture, store launches, and long-term care.</p>
       </article>
       <article class="card">
         <div class="icon" aria-hidden="true">△</div>
-        <h3>Launch &amp; store shipping</h3>
-        <p>Play Store and App Store submission from scratch — privacy, data-safety, compliance, staged rollout, and post-launch hygiene.</p>
+        <h3>Shopify</h3>
+        <p>Shopify apps and storefront work — pricing compliance, discount guards, and theme extensions that survive updates.</p>
       </article>
       <article class="card">
         <div class="icon" aria-hidden="true">◎</div>
-        <h3>Fractional tech lead</h3>
-        <p>Embedded with your team for a quarter. Design reviews, mentoring, unblocking tricky problems, and raising the bar on craft.</p>
+        <h3>WooCommerce / WordPress</h3>
+        <p>WooCommerce stores and WordPress builds — checkout rules, payments, and performance without plugin soup.</p>
       </article>
       <article class="card">
         <div class="icon" aria-hidden="true">✦</div>
-        <h3>App rescue</h3>
-        <p>Inherited a legacy app you can't ship? We stabilize the build, untangle the architecture, and hand it back shippable.</p>
+        <h3>Websites</h3>
+        <p>Fast, accessible business sites — designed, built, and measured, like our bilingual clinic work above.</p>
       </article>
     </div>
   </div>
@@ -209,6 +309,6 @@
   </div>
 </footer>
 
-<script src="/assets/main.js?v=3" defer></script>
+<script src="/assets/main.js?v=4" defer></script>
 </body>
 </html>
