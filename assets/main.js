@@ -32,16 +32,25 @@
   function render() {
     const n = maxIndex();
     const c = current();
-    dotsWrap.textContent = "";
-    for (let i = 0; i <= n; i++) {
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "car-dot" + (i === c ? " is-active" : "");
-      b.setAttribute("aria-label", "Go to projects " + (i + 1) + " of " + (n + 1));
-      if (i === c) b.setAttribute("aria-current", "true");
-      b.addEventListener("click", () => go(i));
-      dotsWrap.appendChild(b);
+    // Rebuild dots only when the count changes (viewport resize); otherwise
+    // update in place so keyboard focus survives scroll-driven re-renders.
+    if (dotsWrap.children.length !== n + 1) {
+      dotsWrap.textContent = "";
+      for (let i = 0; i <= n; i++) {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "car-dot";
+        b.setAttribute("aria-label", "Go to position " + (i + 1) + " of " + (n + 1));
+        b.addEventListener("click", () => go(i));
+        dotsWrap.appendChild(b);
+      }
     }
+    Array.prototype.forEach.call(dotsWrap.children, (b, i) => {
+      const on = i === c;
+      b.classList.toggle("is-active", on);
+      if (on) b.setAttribute("aria-current", "true");
+      else b.removeAttribute("aria-current");
+    });
     prev.disabled = c === 0;
     next.disabled = c === n;
     const per = Math.max(1, Math.round(viewport.clientWidth / step()));
