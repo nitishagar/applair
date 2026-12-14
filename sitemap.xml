@@ -1,16 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://applair.in/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
-  <url><loc>https://applair.in/privacy/</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
-  <url><loc>https://applair.in/privacy/cape/</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://applair.in/privacy/cape/data-safety.html</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://applair.in/privacy/tabata/</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://applair.in/privacy/tabata/data-safety.html</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://applair.in/privacy/pdutoolkit/</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://applair.in/privacy/pdutoolkit/data-safety.html</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
-  <url><loc>https://applair.in/privacy/dualunit/</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://applair.in/privacy/priceanchor/</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
-  <url><loc>https://applair.in/apps/cape/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://applair.in/apps/pdutoolkit/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://applair.in/apps/tabata/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://applair.in/</loc><lastmod>2026-11-15</lastmod><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://applair.in/privacy/</loc><lastmod>2026-11-19</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://applair.in/privacy/cape/</loc><lastmod>2026-04-27</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://applair.in/privacy/cape/data-safety.html</loc><lastmod>2026-04-27</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://applair.in/privacy/tabata/</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://applair.in/privacy/tabata/data-safety.html</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://applair.in/privacy/pdutoolkit/</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://applair.in/privacy/pdutoolkit/data-safety.html</loc><lastmod>2026-11-07</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://applair.in/privacy/dualunit/</loc><lastmod>2026-12-13</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://applair.in/privacy/priceanchor/</loc><lastmod>2026-11-19</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://applair.in/privacy/passplay/</loc><lastmod>2026-11-15</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://applair.in/privacy/passplay/data-safety.html</loc><lastmod>2026-11-15</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://applair.in/privacy/billsplit/</loc><lastmod>2026-11-15</lastmod><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://applair.in/privacy/billsplit/data-safety.html</loc><lastmod>2026-11-15</lastmod><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://applair.in/apps/cape/</loc><lastmod>2026-11-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://applair.in/apps/pdutoolkit/</loc><lastmod>2026-11-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://applair.in/apps/tabata/</loc><lastmod>2026-11-15</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://applair.in/gym/</loc><lastmod>2026-06-08</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>
