@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#0a0b0f">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="mask-icon" href="/assets/logo-mono.svg" color="#8b5cf6">
-  <link rel="stylesheet" href="/assets/style.css?v=3">
+  <link rel="stylesheet" href="/assets/style.css?v=4">
   <meta property="og:title" content="AppLair — Software consulting for mobile, Shopify, WooCommerce & websites">
   <meta property="og:description" content="Mobile apps, Shopify, WooCommerce and websites that last. Boutique software consulting: build, launch, and long-term care.">
   <meta property="og:type" content="website">
@@ -53,7 +53,9 @@
       <h2>Work we designed, built and shipped.</h2>
       <p>Production software from our own studio — mobile apps, Shopify and WooCommerce commerce, and business websites. Each one links to its live demo, repo, or privacy pages.</p>
     </div>
-    <div class="work-grid">
+    <div class="carousel" id="work-carousel">
+      <div class="car-viewport" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Selected work projects">
+        <div class="car-track">
       <article class="app-card">
         <div class="app-card-top">
           <img class="app-icon" src="/assets/apps/cape-icon.png" alt="cape app icon" width="56" height="56" loading="lazy">
@@ -213,6 +215,14 @@
           <a class="more" href="https://uro-care.com/">Visit live site →</a>
         </div>
       </article>
+        </div>
+      </div>
+      <div class="car-nav">
+        <button class="car-btn car-prev" type="button" aria-label="Previous projects">←</button>
+        <div class="car-dots" role="group" aria-label="Choose projects"></div>
+        <button class="car-btn car-next" type="button" aria-label="Next projects">→</button>
+      </div>
+      <p class="car-status" aria-live="polite"></p>
     </div>
   </div>
 </section>
@@ -299,6 +309,6 @@
   </div>
 </footer>
 
-<script src="/assets/main.js?v=3" defer></script>
+<script src="/assets/main.js?v=4" defer></script>
 </body>
 </html>
