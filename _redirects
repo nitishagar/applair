@@ -6,6 +6,21 @@
 /apps/pdutoolkit/index.html /apps/pdutoolkit/        301
 /apps/tabata/index.html     /apps/tabata/            301
 /gym/index.html             /gym/                    301
+/services/mobile-app-development/index.html /services/mobile-app-development/ 301
+/services/shopify-app-development/index.html /services/shopify-app-development/ 301
+/services/woocommerce-development/index.html /services/woocommerce-development/ 301
+/services/website-development/index.html /services/website-development/ 301
+/work/dualunit/index.html   /work/dualunit/          301
+/work/priceanchor/index.html /work/priceanchor/      301
+/work/cod-rulebook/index.html /work/cod-rulebook/    301
+/work/uro-care/index.html   /work/uro-care/          301
+
+# Data-safety: drop .html so URLs match the non-redirecting canonical
+/privacy/cape/data-safety.html       /privacy/cape/data-safety       301
+/privacy/tabata/data-safety.html     /privacy/tabata/data-safety     301
+/privacy/pdutoolkit/data-safety.html /privacy/pdutoolkit/data-safety 301
+/privacy/passplay/data-safety.html   /privacy/passplay/data-safety   301
+/privacy/billsplit/data-safety.html  /privacy/billsplit/data-safety  301
 
 # Legacy Jekyll paths (from the old /privacy baseurl site)
 /cape/                      /privacy/cape/           301

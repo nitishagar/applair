@@ -3,17 +3,49 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>cape — AppLair work</title>
+  <title>cape: Nicotine Taper Tracker App for Android | AppLair</title>
   <meta name="description" content="cape: a self-directed nicotine taper tracker for adults 18+. Designed and built by AppLair with Flutter. Offline-first, no accounts, no ads.">
   <meta name="theme-color" content="#0a0b0f">
+  <link rel="canonical" href="https://applair.in/apps/cape/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="mask-icon" href="/assets/logo-mono.svg" color="#8b5cf6">
-  <link rel="stylesheet" href="/assets/style.css?v=4">
-  <meta property="og:title" content="cape — AppLair work">
+  <link rel="stylesheet" href="/assets/style.css?v=5">
+  <meta property="og:title" content="cape: Nicotine Taper Tracker App for Android | AppLair">
   <meta property="og:description" content="Self-directed nicotine taper tracker for adults 18+. Offline-first Flutter app by AppLair.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://applair.in/apps/cape/">
   <meta property="og:image" content="https://applair.in/assets/apps/cape-icon.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="cape: Nicotine Taper Tracker App for Android | AppLair">
+  <meta name="twitter:description" content="cape: a self-directed nicotine taper tracker for adults 18+. Designed and built by AppLair with Flutter. Offline-first, no accounts, no ads.">
+  <meta name="twitter:image" content="https://applair.in/assets/apps/cape-icon.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "cape",
+        "operatingSystem": "Android",
+        "applicationCategory": "HealthApplication",
+        "url": "https://applair.in/apps/cape/",
+        "image": "https://applair.in/assets/apps/cape-icon.png",
+        "description": "Self-directed nicotine taper tracker for adults 18+. Offline-first Flutter app by AppLair. No accounts, no ads.",
+        "author": { "@type": "Organization", "name": "AppLair", "url": "https://applair.in/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "AppLair", "item": "https://applair.in/" },
+          { "@type": "ListItem", "position": 2, "name": "Work", "item": "https://applair.in/#work" },
+          { "@type": "ListItem", "position": 3, "name": "cape", "item": "https://applair.in/apps/cape/" }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
 
@@ -32,10 +64,18 @@
 </header>
 
 <main class="doc">
+  <ol class="crumbs" aria-label="Breadcrumb">
+    <li><a href="/">Home</a></li>
+    <li><a href="/#work">Work</a></li>
+    <li><span aria-current="page">cape</span></li>
+  </ol>
   <a class="back" href="/#work">← All work</a>
 
   <div class="app-hero">
-    <img class="app-icon" src="/assets/apps/cape-icon.png" alt="cape app icon" width="72" height="72">
+    <picture>
+      <source type="image/webp" srcset="/assets/apps/cape-icon.webp">
+      <img class="app-icon" src="/assets/apps/cape-icon.png" alt="cape app icon" width="72" height="72">
+    </picture>
     <div>
       <h1>cape</h1>
       <p class="lede">Self-directed nicotine taper tracker for adults 18+.</p>
@@ -51,7 +91,7 @@
   </div>
 
   <h2>What it does</h2>
-  <p>Tell cape your starting daily intake and it builds a gradual, week-by-week taper plan with steady plateaus — then helps you follow it, one day at a time.</p>
+  <p>Tell cape your starting daily intake and it builds a gradual, week-by-week taper plan with steady plateaus, then helps you follow it, one day at a time.</p>
   <ul>
     <li>Personalized taper plans (2, 4 or 8 weeks) with daily targets</li>
     <li>Daily check-ins with optional notes</li>
@@ -66,11 +106,17 @@
   <h2>Screens</h2>
   <div class="shot-grid">
     <figure>
-      <img src="/assets/apps/cape-home.png" alt="cape home screen with today's taper target" loading="lazy">
+      <picture>
+        <source type="image/webp" srcset="/assets/apps/cape-home.webp">
+        <img src="/assets/apps/cape-home.png" alt="cape home screen with today's taper target" width="1080" height="1920" loading="lazy">
+      </picture>
       <figcaption>Today's target at a glance</figcaption>
     </figure>
     <figure>
-      <img src="/assets/apps/cape-plan.png" alt="cape taper plan choice screen" loading="lazy">
+      <picture>
+        <source type="image/webp" srcset="/assets/apps/cape-plan.webp">
+        <img src="/assets/apps/cape-plan.png" alt="cape taper plan choice screen" width="1080" height="1920" loading="lazy">
+      </picture>
       <figcaption>Choosing a taper plan</figcaption>
     </figure>
   </div>
@@ -83,10 +129,10 @@
     <li>Age gate (18+) and health disclosure on first launch</li>
     <li>CI release gates: analyze, tests, permission and no-network checks</li>
   </ul>
-  <p><strong>Not a medical device.</strong> cape is an educational self-tracking tool and makes no treatment claims — the listing, age gate and disclosures all say so consistently.</p>
+  <p><strong>Not a medical device.</strong> cape is an educational self-tracking tool and makes no treatment claims. The listing, age gate and disclosures all say so consistently.</p>
 
   <h2>Privacy</h2>
-  <p>Everything entered stays on the phone: no backend, no accounts, no analytics or crash SDK. Read the <a href="/privacy/cape/">privacy policy</a> and the <a href="/privacy/cape/data-safety.html">data-safety declaration</a>.</p>
+  <p>Everything entered stays on the phone: no backend, no accounts, no analytics or crash SDK. Read the <a href="/privacy/cape/">privacy policy</a> and the <a href="/privacy/cape/data-safety">data-safety declaration</a>.</p>
 
   <nav class="app-nav" aria-label="More work">
     <a href="/apps/tabata/">← Tabata Timer</a>
@@ -97,10 +143,14 @@
 <footer class="footer">
   <div class="footer-inner">
     <span>© <span data-year>2026</span> AppLair.</span>
-    <span><a href="mailto:projects@applair.in">Start a project →</a></span>
+    <span>
+      <a href="/">Home</a>
+      · <a href="/privacy/cape/">Privacy</a>
+      · <a href="mailto:projects@applair.in">Start a project →</a>
+    </span>
   </div>
 </footer>
 
-<script src="/assets/main.js?v=4" defer></script>
+<script src="/assets/main.js?v=5" defer></script>
 </body>
 </html>
