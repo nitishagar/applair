@@ -4,8 +4,10 @@ Source for **[applair.in](https://applair.in)** — the AppLair consulting site 
 the privacy policies for Android apps published under AppLair.
 
 - Landing page: `/`
+- Services: `/services/mobile-app-development/` · `/services/shopify-app-development/` · `/services/woocommerce-development/` · `/services/website-development/`
+- Case studies: `/work/dualunit/` · `/work/priceanchor/` · `/work/cod-rulebook/` · `/work/uro-care/`
 - Privacy policies: `/privacy/`
-  - cape — `/privacy/cape/` · `/privacy/cape/data-safety.html`
+  - cape: `/privacy/cape/` · `/privacy/cape/data-safety`
 
 ## Stack
 

@@ -3,17 +3,49 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tabata Timer — AppLair work</title>
+  <title>Tabata Timer: HIIT Interval Timer App for Android | AppLair</title>
   <meta name="description" content="Tabata Timer: a HIIT interval timer for Tabata, rounds and stopwatch workouts. Designed and built by AppLair with React Native. No ads, works offline.">
   <meta name="theme-color" content="#0a0b0f">
+  <link rel="canonical" href="https://applair.in/apps/tabata/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="mask-icon" href="/assets/logo-mono.svg" color="#8b5cf6">
-  <link rel="stylesheet" href="/assets/style.css?v=4">
-  <meta property="og:title" content="Tabata Timer — AppLair work">
+  <link rel="stylesheet" href="/assets/style.css?v=5">
+  <meta property="og:title" content="Tabata Timer: HIIT Interval Timer App for Android | AppLair">
   <meta property="og:description" content="HIIT interval timer: Tabata, rounds and stopwatch. Offline-first React Native app by AppLair.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://applair.in/apps/tabata/">
   <meta property="og:image" content="https://applair.in/assets/apps/tabata-icon.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Tabata Timer: HIIT Interval Timer App for Android | AppLair">
+  <meta name="twitter:description" content="Tabata Timer: a HIIT interval timer for Tabata, rounds and stopwatch workouts. Designed and built by AppLair with React Native. No ads, works offline.">
+  <meta name="twitter:image" content="https://applair.in/assets/apps/tabata-icon.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Tabata Timer",
+        "operatingSystem": "Android",
+        "applicationCategory": "SportsApplication",
+        "url": "https://applair.in/apps/tabata/",
+        "image": "https://applair.in/assets/apps/tabata-icon.png",
+        "description": "HIIT interval timer for Tabata, rounds and stopwatch workouts. React Native. No ads, works offline.",
+        "author": { "@type": "Organization", "name": "AppLair", "url": "https://applair.in/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "AppLair", "item": "https://applair.in/" },
+          { "@type": "ListItem", "position": 2, "name": "Work", "item": "https://applair.in/#work" },
+          { "@type": "ListItem", "position": 3, "name": "Tabata Timer", "item": "https://applair.in/apps/tabata/" }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
 
@@ -32,10 +64,18 @@
 </header>
 
 <main class="doc">
+  <ol class="crumbs" aria-label="Breadcrumb">
+    <li><a href="/">Home</a></li>
+    <li><a href="/#work">Work</a></li>
+    <li><span aria-current="page">Tabata Timer</span></li>
+  </ol>
   <a class="back" href="/#work">← All work</a>
 
   <div class="app-hero">
-    <img class="app-icon" src="/assets/apps/tabata-icon.png" alt="Tabata Timer app icon" width="72" height="72">
+    <picture>
+      <source type="image/webp" srcset="/assets/apps/tabata-icon.webp">
+      <img class="app-icon" src="/assets/apps/tabata-icon.png" alt="Tabata Timer app icon" width="72" height="72">
+    </picture>
     <div>
       <h1>Tabata Timer</h1>
       <p class="lede">HIIT interval timer: Tabata, rounds and stopwatch.</p>
@@ -51,7 +91,7 @@
   </div>
 
   <h2>What it does</h2>
-  <p>A simple, reliable interval timer for high-intensity training — built for HIIT athletes, trainers and anyone who wants a no-nonsense workout timer.</p>
+  <p>A simple, reliable interval timer for high-intensity training, built for HIIT athletes, trainers and anyone who wants a no-nonsense workout timer.</p>
   <ul>
     <li>Tabata: prepare, work, rest, rounds, cycles, rest-between-cycles and cooldown</li>
     <li>Rounds mode for boxing, martial arts and circuits</li>
@@ -64,18 +104,24 @@
   <h2>Screens</h2>
   <div class="shot-grid">
     <figure>
-      <img src="/assets/apps/tabata-running.png" alt="Tabata workout in progress showing work phase" loading="lazy">
+      <picture>
+        <source type="image/webp" srcset="/assets/apps/tabata-running.webp">
+        <img src="/assets/apps/tabata-running.png" alt="Tabata workout in progress showing work phase" width="1080" height="1920" loading="lazy">
+      </picture>
       <figcaption>Mid-workout, work phase</figcaption>
     </figure>
     <figure>
-      <img src="/assets/apps/tabata-setup.png" alt="Tabata timer setup screen" loading="lazy">
+      <picture>
+        <source type="image/webp" srcset="/assets/apps/tabata-setup.webp">
+        <img src="/assets/apps/tabata-setup.png" alt="Tabata timer setup screen" width="1080" height="1920" loading="lazy">
+      </picture>
       <figcaption>Timer setup</figcaption>
     </figure>
   </div>
 
   <h2>Under the hood</h2>
   <ul>
-    <li>Background-safe timer driver — keeps running when the app is minimized</li>
+    <li>Background-safe timer driver that keeps running when the app is minimized</li>
     <li>Redux-persisted settings with one-shot history migration</li>
     <li>Color-coded phases and wake lock for glanceable gym use</li>
     <li>Analytics strictly opt-in and off by default; tests fully mocked, no network calls</li>
@@ -83,7 +129,7 @@
   </ul>
 
   <h2>Privacy</h2>
-  <p>By default the app collects nothing — history, settings and feedback stay on the device. Read the <a href="/privacy/tabata/">privacy policy</a> and the <a href="/privacy/tabata/data-safety.html">data-safety declaration</a>.</p>
+  <p>By default the app collects nothing. History, settings and feedback stay on the device. Read the <a href="/privacy/tabata/">privacy policy</a> and the <a href="/privacy/tabata/data-safety">data-safety declaration</a>.</p>
 
   <nav class="app-nav" aria-label="More work">
     <a href="/apps/pdutoolkit/">← Rack Power Toolkit</a>
@@ -94,10 +140,14 @@
 <footer class="footer">
   <div class="footer-inner">
     <span>© <span data-year>2026</span> AppLair.</span>
-    <span><a href="mailto:projects@applair.in">Start a project →</a></span>
+    <span>
+      <a href="/">Home</a>
+      · <a href="/privacy/tabata/">Privacy</a>
+      · <a href="mailto:projects@applair.in">Start a project →</a>
+    </span>
   </div>
 </footer>
 
-<script src="/assets/main.js?v=4" defer></script>
+<script src="/assets/main.js?v=5" defer></script>
 </body>
 </html>

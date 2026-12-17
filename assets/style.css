@@ -4,7 +4,7 @@
   --bg-elev-2: #171a24;
   --text: #e7e9ef;
   --text-dim: #9aa0b4;
-  --text-faint: #6b7184;
+  --text-faint: #9aa0b4;
   --border: rgba(255, 255, 255, 0.08);
   --border-strong: rgba(255, 255, 255, 0.14);
   --accent-a: #8b5cf6;
@@ -265,6 +265,20 @@ section { padding: clamp(56px, 7vw, 96px) 24px; }
 }
 .card h3 { margin-bottom: 6px; }
 .card p { color: var(--text-dim); margin: 0; font-size: 0.95rem; }
+a.card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  border-bottom: none;
+}
+a.card:hover { border-bottom: none; color: inherit; }
+a.card .more {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--accent-b);
+}
 
 /* ─── Pillars ──────────────────────────────────────────── */
 .pillars {
@@ -411,6 +425,39 @@ section { padding: clamp(56px, 7vw, 96px) 24px; }
 }
 .doc .back:hover { color: var(--text); }
 
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.4em;
+  font-size: 0.88rem;
+  color: var(--text-dim);
+}
+.crumbs li {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.crumbs li:not(:last-child)::after {
+  content: "/";
+  color: var(--text-faint);
+}
+.crumbs a {
+  color: var(--text-dim);
+  border-bottom: none;
+}
+.crumbs a:hover { color: var(--text); }
+.crumbs [aria-current="page"] { color: var(--text); }
+
+.work-cta {
+  margin: 1.6em 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 /* ─── Apps list (privacy index) ────────────────────────── */
 .apps-list {
   list-style: none;
@@ -475,6 +522,11 @@ section { padding: clamp(56px, 7vw, 96px) 24px; }
   align-items: center;
   gap: 14px;
   margin-bottom: 14px;
+}
+.app-card-top picture,
+.app-hero picture {
+  flex: 0 0 auto;
+  line-height: 0;
 }
 .app-icon {
   width: 56px;
@@ -664,18 +716,38 @@ section { padding: clamp(56px, 7vw, 96px) 24px; }
 }
 .car-btn:hover:not(:disabled) { border-color: var(--accent-b); color: var(--accent-b); transform: translateY(-1px); }
 .car-btn:disabled { opacity: 0.35; cursor: default; }
-.car-dots { display: flex; gap: 8px; }
+.car-dots { display: flex; gap: 4px; }
 .car-dot {
-  width: 8px;
-  height: 8px;
+  width: 44px;
+  height: 44px;
   border-radius: 999px;
   border: none;
   padding: 0;
-  background: var(--border-strong);
+  background: transparent;
   cursor: pointer;
+  position: relative;
+  transition: background 200ms ease;
+}
+.car-dot::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--text-dim);
+  transform: translate(-50%, -50%);
   transition: background 200ms ease, width 200ms ease;
 }
-.car-dot.is-active { width: 26px; background: var(--gradient); }
+.car-dot.is-active::after {
+  width: 28px;
+  background: var(--gradient);
+}
+.car-dot:focus-visible {
+  outline: 2px solid var(--accent-b);
+  outline-offset: 2px;
+}
 .car-status {
   text-align: center;
   color: var(--text-faint);

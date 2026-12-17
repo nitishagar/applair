@@ -3,17 +3,49 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Rack Power Toolkit — AppLair work</title>
+  <title>Rack Power Toolkit: Offline PDU Power Calculator for Android | AppLair</title>
   <meta name="description" content="Rack Power Toolkit: offline PDU power calculators, budgets and UPS estimates for technicians. Designed and built by AppLair with Flutter. Zero permissions.">
   <meta name="theme-color" content="#0a0b0f">
+  <link rel="canonical" href="https://applair.in/apps/pdutoolkit/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="mask-icon" href="/assets/logo-mono.svg" color="#8b5cf6">
-  <link rel="stylesheet" href="/assets/style.css?v=4">
-  <meta property="og:title" content="Rack Power Toolkit — AppLair work">
+  <link rel="stylesheet" href="/assets/style.css?v=5">
+  <meta property="og:title" content="Rack Power Toolkit: Offline PDU Power Calculator for Android | AppLair">
   <meta property="og:description" content="Offline rack PDU power calculators for technicians. Fully offline Flutter app by AppLair.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://applair.in/apps/pdutoolkit/">
   <meta property="og:image" content="https://applair.in/assets/apps/pdu-icon.png">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Rack Power Toolkit: Offline PDU Power Calculator for Android | AppLair">
+  <meta name="twitter:description" content="Rack Power Toolkit: offline PDU power calculators, budgets and UPS estimates for technicians. Designed and built by AppLair with Flutter. Zero permissions.">
+  <meta name="twitter:image" content="https://applair.in/assets/apps/pdu-icon.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Rack Power Toolkit",
+        "operatingSystem": "Android",
+        "applicationCategory": "UtilitiesApplication",
+        "url": "https://applair.in/apps/pdutoolkit/",
+        "image": "https://applair.in/assets/apps/pdu-icon.png",
+        "description": "Offline PDU power calculators, budgets and UPS estimates for technicians. Flutter. Zero permissions.",
+        "author": { "@type": "Organization", "name": "AppLair", "url": "https://applair.in/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "AppLair", "item": "https://applair.in/" },
+          { "@type": "ListItem", "position": 2, "name": "Work", "item": "https://applair.in/#work" },
+          { "@type": "ListItem", "position": 3, "name": "Rack Power Toolkit", "item": "https://applair.in/apps/pdutoolkit/" }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
 
@@ -32,10 +64,18 @@
 </header>
 
 <main class="doc">
+  <ol class="crumbs" aria-label="Breadcrumb">
+    <li><a href="/">Home</a></li>
+    <li><a href="/#work">Work</a></li>
+    <li><span aria-current="page">Rack Power Toolkit</span></li>
+  </ol>
   <a class="back" href="/#work">← All work</a>
 
   <div class="app-hero">
-    <img class="app-icon" src="/assets/apps/pdu-icon.png" alt="Rack Power Toolkit app icon" width="72" height="72">
+    <picture>
+      <source type="image/webp" srcset="/assets/apps/pdu-icon.webp">
+      <img class="app-icon" src="/assets/apps/pdu-icon.png" alt="Rack Power Toolkit app icon" width="72" height="72">
+    </picture>
     <div>
       <h1>Rack Power Toolkit</h1>
       <p class="lede">Offline PDU power calculators for rack technicians.</p>
@@ -64,22 +104,31 @@
   <h2>Screens</h2>
   <div class="shot-grid">
     <figure>
-      <img src="/assets/apps/pdu-calculator.png" alt="Power conversion calculators" loading="lazy">
+      <picture>
+        <source type="image/webp" srcset="/assets/apps/pdu-calculator.webp">
+        <img src="/assets/apps/pdu-calculator.png" alt="Power conversion calculators" width="1080" height="1920" loading="lazy">
+      </picture>
       <figcaption>Live power conversions</figcaption>
     </figure>
     <figure>
-      <img src="/assets/apps/pdu-balance.png" alt="PDU phase balance screen" loading="lazy">
+      <picture>
+        <source type="image/webp" srcset="/assets/apps/pdu-balance.webp">
+        <img src="/assets/apps/pdu-balance.png" alt="PDU phase balance screen" width="1080" height="1920" loading="lazy">
+      </picture>
       <figcaption>Phase balance</figcaption>
     </figure>
     <figure>
-      <img src="/assets/apps/pdu-budgets.png" alt="Saved rack budgets screen" loading="lazy">
+      <picture>
+        <source type="image/webp" srcset="/assets/apps/pdu-budgets.webp">
+        <img src="/assets/apps/pdu-budgets.png" alt="Saved rack budgets screen" width="1080" height="1920" loading="lazy">
+      </picture>
       <figcaption>Saved budgets</figcaption>
     </figure>
   </div>
 
   <h2>Under the hood</h2>
   <ul>
-    <li>Pure, unit-tested power math — voltage basis is part of the API, never a hidden assumption</li>
+    <li>Pure, unit-tested power math. Voltage basis is part of the API, never a hidden assumption</li>
     <li>Overflow/NaN-safe display rules; invalid input shows a message, never a bad number</li>
     <li>Fully offline: no network SDK of any kind, enforced by CI checks on every push</li>
     <li>Zero Android permissions; first-run disclaimer gate</li>
@@ -87,7 +136,7 @@
   </ul>
 
   <h2>Privacy</h2>
-  <p>Inputs, budgets and exports never leave the device except through a share the user initiates. Read the <a href="/privacy/pdutoolkit/">privacy policy</a> and the <a href="/privacy/pdutoolkit/data-safety.html">data-safety declaration</a>.</p>
+  <p>Inputs, budgets and exports never leave the device except through a share the user initiates. Read the <a href="/privacy/pdutoolkit/">privacy policy</a> and the <a href="/privacy/pdutoolkit/data-safety">data-safety declaration</a>.</p>
 
   <nav class="app-nav" aria-label="More work">
     <a href="/apps/cape/">← cape</a>
@@ -98,10 +147,14 @@
 <footer class="footer">
   <div class="footer-inner">
     <span>© <span data-year>2026</span> AppLair.</span>
-    <span><a href="mailto:projects@applair.in">Start a project →</a></span>
+    <span>
+      <a href="/">Home</a>
+      · <a href="/privacy/pdutoolkit/">Privacy</a>
+      · <a href="mailto:projects@applair.in">Start a project →</a>
+    </span>
   </div>
 </footer>
 
-<script src="/assets/main.js?v=4" defer></script>
+<script src="/assets/main.js?v=5" defer></script>
 </body>
 </html>
