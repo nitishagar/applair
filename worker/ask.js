@@ -11,7 +11,7 @@ import { SECTIONS } from "./site-index.js";
 
 const STOP = new Set("ai a an and are as at be by can could do does for from give has have how i in is it its me my of on or our please show tell that the their them there they this to us was we what when where which who will with would you your about any much many take takes does get got number need want applair ive im".split(" "));
 // Buyers' words on the left, our pages' words on the right.
-const SYN = { cost: "price", costs: "price", prices: "price", pricing: "price", charge: "price", fee: "price", fees: "price", budget: "price", seo: "website", google: "website", site: "website", sites: "website", websites: "website", webpage: "website", doctor: "clinic", doctors: "clinic", hospital: "clinic", clinics: "clinic", chatbot: "assistant", bot: "assistant", assistants: "assistant", agents: "agent", agentic: "agent", spreadsheets: "spreadsheet", excel: "spreadsheet", dashboards: "dashboard", timeline: "time", long: "time", weeks: "time", week: "time", duration: "time", meeting: "call", phone: "call", contact: "call", talk: "call", email: "call", booking: "booking", apps: "app", application: "app", applications: "app", examples: "work", portfolio: "work", projects: "work", clients: "work", built: "work", shipped: "work", privacy: "data", safely: "safe", safety: "safe", secure: "safe", security: "safe", train: "training", trained: "training", shop: "store", stores: "store", own: "own" };
+const SYN = { cost: "price", costs: "price", prices: "price", pricing: "price", charge: "price", fee: "price", fees: "price", budget: "price", seo: "website", google: "website", site: "website", sites: "website", websites: "website", webpage: "website", doctor: "clinic", doctors: "clinic", hospital: "clinic", clinics: "clinic", chatbot: "assistant", bot: "assistant", assistants: "assistant", agents: "agent", agentic: "agent", spreadsheets: "spreadsheet", excel: "spreadsheet", dashboards: "dashboard", timeline: "time", long: "time", weeks: "time", week: "time", duration: "time", meeting: "call", phone: "call", contact: "call", talk: "call", email: "call", booking: "booking", apps: "app", application: "app", applications: "app", examples: "work", portfolio: "work", projects: "work", clients: "work", built: "work", shipped: "work", privacy: "data", safely: "safe", safety: "safe", secure: "safe", security: "safe", train: "training", trained: "training", shop: "store", stores: "store", stored: "keep", storing: "keep", kept: "keep", collect: "keep", own: "own" };
 
 const singular = (w) => (w.length > 3 && /[^s]s$/.test(w) ? w.slice(0, -1) : w);
 // For price and time questions the offer page wins. Privacy small print ranks low.
@@ -65,7 +65,8 @@ const firstLines = (t) => (t.length <= 460 ? t : t.slice(0, 460).replace(/\s+\S*
 export async function ask(env, question, { ipKey }) {
   const q = String(question || "").trim().slice(0, 300);
   if (q.length < 3) throw new Error("Type a question first.");
-  const hits = search(q);
+  // "Store" is a shop on our pages, except in "what do you store about me?".
+  const hits = search(q.replace(/\b(you|we|applair) (store|keep|save)\b/i, "$1 stored data privacy"));
   if (!hits.length) return { mode: "pages", answered: false, answer: REFUSE, sources: [] };
   // One link per page, named after its best-matching section.
   const sources = hits.filter((h, i) => hits.findIndex((x) => x.url === h.url) === i)
