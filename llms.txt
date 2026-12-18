@@ -1,22 +1,43 @@
 # AppLair
 
-> AppLair is a small software studio. We build AI-ready websites, business applications, data platforms, AI-enabled applications and agentic workflows, each with a small fixed-price first step. Contact: projects@applair.in
+> AppLair is a small software studio that builds websites, business apps, data dashboards, AI assistants and AI agents for small businesses. Every offer starts with a small fixed-price step. Contact: projects@applair.in. Book a free 30-minute call: https://applair.in/book/
+
+Prices are in US dollars. Links below go to Markdown copies of each page. Remove `index.md` for the normal page.
 
 ## Try it live
 
-- [AI Lab](https://applair.in/lab/): website readiness check, spreadsheet health check and dashboard, and an inbox agent with a human approval step.
+- [AI Lab: six live demos you can try now](https://applair.in/lab/index.md): Check your website, find the problems in a spreadsheet, run an inbox agent, question an assistant and scan an AI agent's settings. Free, no sign-up.
 
 ## Offers
 
-- [AI-ready websites](https://applair.in/lab/#offer-websites): $600 to $2,500, 1 to 2 weeks.
-- [Business applications](https://applair.in/lab/#offer-apps): $4,000 to $15,000, 3 to 6 weeks.
-- [Data platforms](https://applair.in/lab/#offer-data): $5,000 to $20,000, 4 to 8 weeks.
-- [AI-enabled applications](https://applair.in/lab/#offer-ai): $5,000 to $20,000, 3 to 6 weeks.
-- [Agentic workflows](https://applair.in/lab/#offer-agents): $8,000 to $30,000, 4 to 10 weeks.
+- [AI-ready websites](https://applair.in/services/ai-ready-websites/index.md): A fast site that people, Google and AI assistants can all read, trust and book from. Full project $600 – $2,500, 1–2 weeks. First step: site tune-up, from $400.
+- [Business applications](https://applair.in/services/business-applications/index.md): Booking, enquiry, stock or approval apps that replace the spreadsheet and the WhatsApp group. Full project $4,000 – $15,000, 3–6 weeks. First step: one-workflow app, from $2,000.
+- [Data platforms](https://applair.in/services/data-platforms/index.md): Sales, ads and operations data in one place, checked every night, with a dashboard people use. Full project $5,000 – $20,000, 4–8 weeks. First step: data health check and dashboard, from $1,500.
+- [AI-enabled applications](https://applair.in/services/ai-applications/index.md): Assistants that answer from your documents, with sources, and forms that sort themselves. Full project $5,000 – $20,000, 3–6 weeks. First step: an assistant over your documents, from $2,500.
+- [Agentic workflows](https://applair.in/services/agentic-workflows/index.md): Agents that finish a job end to end, with a written policy, cost limits and a person who approves. Full project $8,000 – $30,000, 4–10 weeks. First step: one workflow with an approval step, from $3,500.
+
+## Who we work with
+
+- [Websites for doctors and clinics, in English and Hindi](https://applair.in/for/clinics/index.md): Clinic websites that patients can read in English or Hindi, with WhatsApp booking for each location. See two live clinic sites and check yours free.
+- [For Shopify brands selling in the EU and US](https://applair.in/for/shopify-brands/index.md): Sale prices and unit prices that follow EU and US rules, and one honest view of sales across channels. From the makers of PriceAnchor and DualUnit.
+- [For WooCommerce stores in India: fewer COD returns](https://applair.in/for/woocommerce-india/index.md): Control cash on delivery by pincode, cart value and customer history. From the makers of COD Rulebook, a free WooCommerce plugin.
 
 ## Shipped work
 
-- [DualUnit](https://applair.in/work/dualunit/): Shopify app for EU and US unit pricing.
-- [PriceAnchor](https://applair.in/work/priceanchor/): Shopify app for EU and US discount compliance.
+- [Uro-Care](https://applair.in/work/uro-care/index.md): a 13-page urologist's website in English and Hindi.
+- [SK Health](https://applair.in/work/sk-health/index.md): a one-page website for a two-doctor clinic.
+- [DualUnit](https://applair.in/work/dualunit/): Shopify app for EU and US unit prices.
+- [PriceAnchor](https://applair.in/work/priceanchor/): Shopify app for EU and US discount rules.
 - [COD Rulebook](https://applair.in/work/cod-rulebook/): free WooCommerce plugin for cash-on-delivery rules.
-- [Uro-Care](https://applair.in/work/uro-care/): bilingual clinic website on Cloudflare.
+
+## How we work
+
+- [Book a free 30-minute call](https://applair.in/book/index.md): Thirty minutes, free. Tell us what's not working and leave with a clear next step, a price range, and an honest view on whether you need us.
+- [How we use AI safely with your data](https://applair.in/trust/index.md): Where your data lives, what AI may and may not do with it, who approves what, and how costs are capped. Each point links to a demo you can test.
+
+## Blog
+
+- [What AI assistants see when they read your website](https://applair.in/blog/what-ai-assistants-see/index.md): Many AI assistants read only the plain text a server sends. Here's how to see what they see, and the five fixes that matter most.
+- [Three data problems hiding in most spreadsheets](https://applair.in/blog/three-spreadsheet-problems/index.md): Duplicate rows, blanks and mixed-up dates make charts wrong without any warning. How to find each one in a few minutes.
+- [Why an AI agent needs an approval step](https://applair.in/blog/why-ai-agents-need-approval/index.md): An AI agent that can act can also act wrongly. Where to put the human check, what it should show, and when you can remove it.
+- [How we run live AI demos on a free plan](https://applair.in/blog/ai-demos-on-a-free-plan/index.md): Six public demos, anyone can use them, and a hosting bill of zero. The four rules that keep an AI feature from costing more than it earns.

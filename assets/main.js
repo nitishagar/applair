@@ -1,74 +1,49 @@
 (function () {
+  "use strict";
   const yearEl = document.querySelector("[data-year]");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-  // Work carousel: buttons, dots, arrow keys over a scroll-snap track.
-  // Guarded: most pages share this file but have no carousel markup.
-  const root = document.getElementById("work-carousel");
-  if (!root) return;
-  const viewport = root.querySelector(".car-viewport");
-  const track = root.querySelector(".car-track");
-  const prev = root.querySelector(".car-prev");
-  const next = root.querySelector(".car-next");
-  const dotsWrap = root.querySelector(".car-dots");
-  const status = root.querySelector(".car-status");
-  if (!viewport || !track || !prev || !next || !dotsWrap || !status) return;
-  const cards = Array.prototype.slice.call(track.children);
-  if (!cards.length) return;
+  // The founding-client banner takes itself down after its end date.
+  const founding = document.querySelector(".founding[data-ends]");
+  if (founding && Date.now() > Date.parse(founding.dataset.ends + "T23:59:59Z")) founding.remove();
 
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const gap = () => {
-    const cs = window.getComputedStyle(track);
-    return parseFloat(cs.columnGap || cs.gap) || 0;
-  };
-  const step = () => cards[0].getBoundingClientRect().width + gap();
-  const maxIndex = () => Math.max(0, Math.round((track.scrollWidth - viewport.clientWidth) / step()));
-  const current = () => Math.min(maxIndex(), Math.round(viewport.scrollLeft / step()));
-  const go = (i) => {
-    const clamped = Math.max(0, Math.min(maxIndex(), i));
-    viewport.scrollTo({ left: clamped * step(), behavior: reduceMotion ? "auto" : "smooth" });
-  };
-
-  function render() {
-    const n = maxIndex();
-    const c = current();
-    // Rebuild dots only when the count changes (viewport resize); otherwise
-    // update in place so keyboard focus survives scroll-driven re-renders.
-    if (dotsWrap.children.length !== n + 1) {
-      dotsWrap.textContent = "";
-      for (let i = 0; i <= n; i++) {
-        const b = document.createElement("button");
-        b.type = "button";
-        b.className = "car-dot";
-        b.setAttribute("aria-label", "Go to position " + (i + 1) + " of " + (n + 1));
-        b.addEventListener("click", () => go(i));
-        dotsWrap.appendChild(b);
-      }
-    }
-    Array.prototype.forEach.call(dotsWrap.children, (b, i) => {
-      const on = i === c;
-      b.classList.toggle("is-active", on);
-      if (on) b.setAttribute("aria-current", "true");
-      else b.removeAttribute("aria-current");
-    });
-    prev.disabled = c === 0;
-    next.disabled = c === n;
-    const per = Math.max(1, Math.round(viewport.clientWidth / step()));
-    status.textContent = "Showing " + (c + 1) + "–" + Math.min(cards.length, c + per) + " of " + cards.length;
+  // Anonymous daily totals: no cookies, no ids. Skipped when the browser asks.
+  const optOut = navigator.globalPrivacyControl === true || navigator.doNotTrack === "1";
+  function track(name) {
+    if (optOut || !navigator.sendBeacon) return;
+    const body = JSON.stringify({ name: name, page: location.pathname });
+    try { navigator.sendBeacon("/api/event", new Blob([body], { type: "application/json" })); } catch (e) { /* never break a page over a counter */ }
   }
-
-  let tick = false;
-  viewport.addEventListener("scroll", () => {
-    if (tick) return;
-    tick = true;
-    window.requestAnimationFrame(() => { tick = false; render(); });
-  }, { passive: true });
-  viewport.addEventListener("keydown", (e) => {
-    if (e.key === "ArrowRight") { e.preventDefault(); go(current() + 1); }
-    else if (e.key === "ArrowLeft") { e.preventDefault(); go(current() - 1); }
+  window.applairTrack = track;
+  track("view");
+  document.addEventListener("click", (e) => {
+    const a = e.target.closest && e.target.closest("[data-ev]");
+    if (a) track(a.dataset.ev);
   });
-  prev.addEventListener("click", () => go(current() - 1));
-  next.addEventListener("click", () => go(current() + 1));
-  window.addEventListener("resize", render);
-  render();
+
+  // WebMCP (experimental): lets a browser's AI agent open the booking page
+  // with the form filled in. The visitor still reads it and sends it.
+  if (window.toolManager && typeof window.toolManager.registerTool === "function") {
+    const str = (description) => ({ type: "string", description: description });
+    Promise.resolve(window.toolManager.registerTool({
+      name: "book-free-call",
+      naturalLanguageProperties: {
+        description: "Open AppLair's booking page for a free 30-minute call, with the form filled in. The visitor reviews and sends it.",
+        inputSchema: {
+          type: "object",
+          properties: { name: str("Visitor's name"), email: str("Visitor's email"), website: str("Their website address, if any"), problem: str("What they would like to fix, in one or two sentences") },
+          required: ["problem"],
+        },
+      },
+      async execute(input) {
+        const q = new URLSearchParams();
+        [["name", "name"], ["email", "email"], ["website", "site"], ["problem", "note"]].forEach((p) => {
+          if (input && input[p[0]]) q.set(p[1], String(input[p[0]]).slice(0, 1000));
+        });
+        // A fragment, so personal details never reach the server in a URL.
+        setTimeout(() => location.assign("/book/#" + q.toString()), 50);
+        return { content: [{ type: "text", text: "Opened the booking page with the details filled in. Ask the visitor to check them and press the button." }] };
+      },
+    })).catch(() => { /* permission off or API changed */ });
+  }
 })();

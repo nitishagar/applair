@@ -1,0 +1,58 @@
+// Blocks used on more than one page.
+import { OFFERS, SITE, booking, founding, person, range, usd } from "./config.mjs";
+import { esc } from "./layout.mjs";
+
+export const bookBtn = (label = "Book a free 30-minute call →", cls = "btn-primary", q = "") => `<a class="btn ${cls}" href="/book/${q}" data-ev="book_click">${label}</a>`;
+
+export const checkForm = (id, { value = "", label = "Your website address", button = "Check my site, free" } = {}) => `<form class="check-form" action="/lab/" method="get">
+        <label for="${id}">${label}</label>
+        <div class="check-row">
+          <input id="${id}" name="url" type="text" inputmode="url" autocomplete="url" placeholder="yourbusiness.com" maxlength="300" required${value ? ` value="${esc(value)}"` : ""}>
+          <button class="btn btn-primary" type="submit">${button}</button>
+        </div>
+      </form>`;
+
+export const offerCards = (h = "h3") => `<div class="offer-grid">
+${OFFERS.map((o) => `      <article class="offer" id="${o.id}">
+        <${h}><a href="/services/${o.slug}/">${o.name}</a></${h}>
+        <p>${o.line}</p>
+        <p class="first"><strong>Start with:</strong> ${o.firstName.toLowerCase().replace("ai", "AI")}, from ${usd(o.first)}</p>
+        <p class="price">Full project ${range(o)} · ${o.time}</p>
+        <p class="offer-links"><a href="/services/${o.slug}/">What's included</a> <a href="${o.demo.href}">Try the demo</a></p>
+      </article>`).join("\n")}
+      <aside class="offer offer-ask">
+        <p class="ask-h">Not sure which one fits?</p>
+        <p>Describe the problem on a free call. If you don't need us, we'll say so.</p>
+        <p class="offer-links"><a href="/book/" data-ev="book_click">Book a free call</a></p>
+      </aside>
+    </div>`;
+
+export function foundingBanner() {
+  const f = founding;
+  if (!f.on || !f.text || !f.places || f.left == null || !f.ends) return "";
+  const ends = new Date(f.ends + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  return `<aside class="founding" data-ends="${f.ends}"><p><strong>Founding clients:</strong> ${esc(f.text)} ${f.left} of ${f.places} places left, until ${ends}. <a href="/book/" data-ev="book_click">Take a place →</a></p></aside>\n`;
+}
+
+export const personSection = () => !person.on || !person.name || !person.bio ? "" : `
+<section id="who">
+  <div class="section-inner person">
+    ${person.photo ? `<img src="${person.photo}" alt="${esc(person.name)}" width="160" height="160" loading="lazy">` : ""}
+    <div>
+      <p class="kicker">Who builds this</p>
+      <h2>${esc(person.name)}</h2>
+      <p>${esc(person.bio)}</p>
+      <p>${person.links.map((l) => `<a href="${esc(l.url)}">${esc(l.label)}</a>`).join(" · ")}</p>
+      ${booking.replyPromise ? `<p>${esc(booking.replyPromise)}</p>` : ""}
+    </div>
+  </div>
+</section>`;
+
+export const personLd = () => (!person.on || !person.name ? [] : [{ "@type": "Person", "@id": SITE + "/#person", name: person.name, worksFor: { "@id": SITE + "/#org" }, sameAs: person.links.map((l) => l.url) }]);
+
+export const offerLd = (o) => ({
+  "@type": "Offer", url: `${SITE}/services/${o.slug}/`, itemOffered: { "@type": "Service", name: o.name, description: o.line },
+  priceSpecification: { "@type": "PriceSpecification", priceCurrency: "USD", minPrice: o.low, maxPrice: o.high },
+});
+
+export const orgRef = { "@id": SITE + "/#org" };

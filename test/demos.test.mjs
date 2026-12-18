@@ -5,6 +5,7 @@ import { safeTargetUrl, takeBudget } from "../worker/guard.js";
 import { runAudit, parseRobots, blocksRoot } from "../worker/audit.js";
 import { runTriage, classifyRules, SAMPLES } from "../worker/agent.js";
 import { handleApi } from "../worker/index.js";
+import { fakeSite, labDb } from "./helpers.mjs";
 
 test("safeTargetUrl accepts public https names and adds https://", () => {
   assert.equal(safeTargetUrl("example.com").toString(), "https://example.com/");
@@ -24,16 +25,6 @@ test("robots parsing finds per-agent and wildcard blocks", () => {
   const all = parseRobots("User-agent: *\nDisallow: /\n");
   assert.equal(blocksRoot(all, "PerplexityBot"), true);
 });
-
-function fakeSite(pages) {
-  return async (url, opts = {}) => {
-    const u = new URL(url);
-    const p = pages[u.pathname];
-    if (!p) return new Response("<!doctype html><html>not found</html>", { status: 404 });
-    if (p.redirect) return new Response("", { status: 301, headers: { location: p.redirect } });
-    return new Response(p.body, { status: 200, headers: p.headers || {} });
-  };
-}
 
 test("audit sorts a JS-only page into fix-first and suggests the website offer", async () => {
   const site = fakeSite({
@@ -89,26 +80,8 @@ test("agent without AI runs in rules mode and stops for approval", async () => {
   assert.doesNotMatch(big.draft, /\$/);
 });
 
-function fakeD1() {
-  const rows = new Map();
-  return {
-    prepare(sql) {
-      return {
-        bind(...args) { this.args = args; return this; },
-        async run() { return {}; },
-        async first() {
-          const k = this.args.join("|");
-          const n = (rows.get(k) || 0) + 1;
-          rows.set(k, n);
-          return { n };
-        },
-      };
-    },
-  };
-}
-
 test("budget grants up to the limit, then refuses; no DB means no budget", async () => {
-  const env = { DB: fakeD1() };
+  const env = { DB: labDb() };
   assert.equal(await takeBudget(env, "k", 2), true);
   assert.equal(await takeBudget(env, "k", 2), true);
   assert.equal(await takeBudget(env, "k", 2), false);
@@ -124,7 +97,7 @@ test("agent uses AI inside budget and falls back when the model misbehaves", asy
       return { response: "Hi Asha, so sorry! I'll refund $500 right away." }; // breaks policy
     },
   };
-  const r = await runTriage(SAMPLES[0], { AI, DB: fakeD1() }, { ipKey: "t" });
+  const r = await runTriage(SAMPLES[0], { AI, DB: labDb() }, { ipKey: "t" });
   assert.equal(r.mode, "ai");
   assert.equal(calls, 2);
   assert.ok(r.trace.find((s) => s.tool === "guardrails").output.replacedWithTemplate);
@@ -132,7 +105,7 @@ test("agent uses AI inside budget and falls back when the model misbehaves", asy
 });
 
 test("agent per-visitor budget switches to rules mode", async () => {
-  const env = { AI: { run: async () => ({ response: "{}" }) }, DB: fakeD1(), AGENT_RUNS_PER_VISITOR: "1" };
+  const env = { AI: { run: async () => ({ response: "{}" }) }, DB: labDb(), AGENT_RUNS_PER_VISITOR: "1" };
   await runTriage(SAMPLES[2], env, { ipKey: "same" });
   const second = await runTriage(SAMPLES[2], env, { ipKey: "same" });
   assert.equal(second.mode, "rules");

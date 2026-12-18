@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What AI assistants see when they read your website | AppLair</title>
+  <meta name="description" content="Many AI assistants read only the plain text a server sends. Here&#39;s how to see what they see, and the five fixes that matter most.">
+  <meta name="theme-color" content="#0a0b0f">
+  <link rel="canonical" href="https://applair.in/blog/what-ai-assistants-see/">
+  <link rel="alternate" type="text/markdown" href="/blog/what-ai-assistants-see/index.md">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/style.css?v=6">
+  <meta property="og:title" content="What AI assistants see when they read your website | AppLair">
+  <meta property="og:description" content="Many AI assistants read only the plain text a server sends. Here&#39;s how to see what they see, and the five fixes that matter most.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://applair.in/blog/what-ai-assistants-see/">
+  <meta property="og:image" content="https://applair.in/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "What AI assistants see when they read your website",
+      "description": "Many AI assistants read only the plain text a server sends. Here's how to see what they see, and the five fixes that matter most.",
+      "url": "https://applair.in/blog/what-ai-assistants-see/",
+      "mainEntityOfPage": "https://applair.in/blog/what-ai-assistants-see/",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "image": "https://applair.in/assets/og-image.png",
+      "author": {
+        "@id": "https://applair.in/#org"
+      },
+      "publisher": {
+        "@id": "https://applair.in/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://applair.in/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://applair.in/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "What AI assistants see when they read your website",
+          "item": "https://applair.in/blog/what-ai-assistants-see/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/">
+      <span class="mark" aria-hidden="true"></span>
+      <span>AppLair</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/lab/">Lab</a>
+      <a href="/#offers">Offers</a>
+      <a href="/#work" class="hide-sm">Work</a>
+      <a href="/trust/" class="hide-sm">Trust</a>
+      <a class="nav-cta" href="/book/" data-ev="book_click">Book a call</a>
+    </nav>
+  </div>
+</header>
+
+<main class="doc post">
+  <ol class="crumbs" aria-label="Breadcrumb">
+    <li><a href="/">Home</a></li>
+    <li><a href="/blog/">Blog</a></li>
+    <li><span aria-current="page">What AI assistants see when they read your website</span></li>
+  </ol>
+  <h1>What AI assistants see when they read your website</h1>
+  <p class="updated">18 December 2026 · 3 minute read</p>
+  <p>Open your website on your phone. You see photos, colours, a menu and a button. Now imagine someone reading you only the words, in order, with the pictures taken away. That's close to what an AI assistant gets when it looks at your site.</p>
+  <p>This matters because people now ask ChatGPT, Claude or Google's AI answers things like "Which urologist near Nehru Nagar sees patients on Saturday?" If your site can't answer that in plain text, the assistant will use someone else's.</p>
+  <h2>The page before the page</h2>
+  <p>When a browser opens a page, the server first sends a text file called HTML. On many modern sites that file is almost empty. It holds a title and some scripts, and the scripts then build the page you see.</p>
+  <p>Your browser runs those scripts. Google usually does too, though sometimes later. Many AI crawlers don't run them at all. They read the first file, find no words, and move on. The owner never notices, because the site looks perfect to a person.</p>
+  <p>You can test this in a minute. Open your site on a computer, right-click and choose "View page source". Press Ctrl+F and search for a sentence you know is on the page. If it isn't there, a lot of machines can't see it either.</p>
+  <h2>Five things worth fixing first</h2>
+  <h3>1. Put your main words in the HTML</h3>
+  <p>What you do, where you do it, when you're open and how to reach you should all be in that first file. If your site is built with a tool that hides them, ask your developer to render the page on the server.</p>
+  <h3>2. Make sure you haven't asked to be hidden</h3>
+  <p>Websites can carry a "noindex" setting that tells search engines not to list them. Developers switch it on while a site is being built, and sometimes nobody switches it off. It can sit in the page or in a part of the server's reply you never see. It's the most expensive small mistake we know of, because everything else looks normal.</p>
+  <h3>3. Check which address you call the original</h3>
+  <p>A page can name its "canonical" address, which means the one Google should treat as the original. If the site moved and that line still points to the old address, you're sending Google to the wrong place, or to a page that no longer exists.</p>
+  <h3>4. Write a title that answers a question</h3>
+  <p>"Home" says nothing. "Urologist in Ghaziabad and Noida" says what and where. The title is often the line an assistant repeats when it mentions you.</p>
+  <h3>5. Label the facts</h3>
+  <p>There's a standard way to mark up your name, address, phone number and opening hours so that machines don't have to guess. It's called structured data. Visitors never see it, and it takes a developer an hour or two.</p>
+  <h2>What about llms.txt?</h2>
+  <p>You may have read that every site needs a file called llms.txt, a short summary written for AI tools. It's cheap to add, and we publish one. But there's little sign so far that it changes who gets mentioned. Do the five things above first.</p>
+  <h2>Should you block AI crawlers?</h2>
+  <p>That's your choice, and there are two separate questions in it. Some crawlers collect text to train models. Others fetch pages to answer a question someone is asking right now, and may link to you. You can block the first kind and allow the second, using a file called robots.txt. If you want to be found through AI answers, don't block the second kind by accident.</p>
+  <h2>What this doesn't promise</h2>
+  <p>Nobody can guarantee that an assistant will recommend you. These fixes remove the reasons it can't. After that, it comes down to what it always has: being good at the work, saying clearly what you do, and having other people say so too.</p>
+  <aside class="post-end">
+    <p><strong>Try it:</strong> <a href="/lab/#site-check">Check your own site</a>. It's free and needs no sign-up.</p>
+    <p>If it turns up something you'd like fixed, our first step is small and has a fixed price. <a href="/#offers">See the offers</a>, or talk it through with us.</p>
+    <a class="btn btn-primary" href="/book/" data-ev="book_click">Book a free 30-minute call →</a>
+  </aside>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span>© <span data-year>2026</span> AppLair · <a href="mailto:projects@applair.in">projects@applair.in</a></span>
+    <span class="footer-links">
+      <a href="/lab/">AI Lab</a>
+      <a href="/for/clinics/">For clinics</a>
+      <a href="/for/shopify-brands/">For Shopify brands</a>
+      <a href="/for/woocommerce-india/">For WooCommerce stores</a>
+      <a href="/blog/">Blog</a>
+      <a href="/trust/">Trust</a>
+      <a href="/privacy/website/">Website privacy</a>
+      <a href="/privacy/">App privacy policies</a>
+    </span>
+  </div>
+</footer>
+
+<script src="/assets/main.js?v=6" defer></script>
+</body>
+</html>

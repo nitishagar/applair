@@ -10,21 +10,43 @@
     if (text != null) n.textContent = String(text);
     return n;
   }
+  const many = (n, one, more) => n + " " + (n === 1 ? one : more || one + "s");
   function clear(n) { while (n.firstChild) n.removeChild(n.firstChild); }
   function busy(out, msg) { clear(out); out.appendChild(el("p", "lab-busy", msg)); }
   function fail(out, msg) { clear(out); out.appendChild(el("p", "lab-error", msg)); }
 
-  async function post(path, payload) {
-    const r = await fetch(path, {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify(payload),
+  const api = window.applairApi;
+  const track = window.applairTrack || function () {};
+  function setBusy(form, on) { form.querySelectorAll("button[type=submit]").forEach((b) => { b.disabled = on; }); }
+  function chip(box, label, fn) {
+    const b = el("button", "btn btn-ghost btn-sm", label);
+    b.type = "button";
+    b.addEventListener("click", fn);
+    box.appendChild(b);
+  }
+  function table(caption, heads, rows) {
+    const wrap = el("div", "lab-scroll");
+    wrap.tabIndex = 0;
+    wrap.setAttribute("role", "region");
+    wrap.setAttribute("aria-label", caption);
+    const t = el("table", "lab-table");
+    t.appendChild(el("caption", null, caption));
+    const hr = el("tr");
+    heads.forEach((h) => hr.appendChild(el("th", null, h)));
+    t.appendChild(hr);
+    rows.forEach((r) => {
+      const tr = el("tr");
+      r.forEach((v) => tr.appendChild(el("td", null, v == null || v === "" ? "(blank)" : typeof v === "number" ? v.toLocaleString() : v)));
+      t.appendChild(tr);
     });
-    let j = null;
-    try { j = await r.json(); } catch (e) { /* not JSON: the demo server isn't there */ }
-    if (!j) throw new Error("The demo server isn't answering right now. Please try again later.");
-    if (!r.ok) throw new Error(j.error || "Something went wrong.");
-    return j.result;
+    wrap.appendChild(t);
+    return wrap;
+  }
+  function bookLink(label, site) {
+    const a = el("a", "btn btn-primary", label);
+    a.href = "/book/" + (site ? "?site=" + encodeURIComponent(site) : "");
+    a.dataset.ev = "book_click";
+    return a;
   }
 
   // ---------- Demo 1: website check ----------
@@ -43,12 +65,21 @@
       const url = auditForm.elements.url.value.trim();
       if (!url) return;
       busy(auditOut, "Checking " + url + " …");
+      setBusy(auditForm, true);
       try {
-        renderAudit(await post("/api/audit", { url: url }));
+        renderAudit(await api.post("/api/audit", "audit", { url: url }));
       } catch (err) {
         fail(auditOut, err.message);
       }
+      setBusy(auditForm, false);
     });
+    // /lab/?url=example.com fills the form and runs it.
+    const asked = new URLSearchParams(location.search).get("url");
+    if (asked) {
+      auditForm.elements.url.value = asked.slice(0, 300);
+      document.getElementById("site-check").scrollIntoView();
+      auditForm.requestSubmit();
+    }
   }
 
   function renderAudit(r) {
@@ -83,31 +114,75 @@
     });
 
     if (r.agents && r.agents.length) {
-      const t = el("table", "lab-table");
-      const cap = el("caption", null, "AI crawlers in your robots.txt (allowing or blocking training crawlers is your call)");
-      t.appendChild(cap);
-      const hr = el("tr");
-      ["Crawler", "Company", "Used for", "Allowed"].forEach((h) => hr.appendChild(el("th", null, h)));
-      t.appendChild(hr);
-      r.agents.forEach((a) => {
-        const tr = el("tr");
-        tr.appendChild(el("td", null, a.token));
-        tr.appendChild(el("td", null, a.owner));
-        tr.appendChild(el("td", null, a.kind));
-        tr.appendChild(el("td", a.allowed ? "yes" : "no", a.allowed ? "Yes" : "No"));
-        t.appendChild(tr);
-      });
-      auditOut.appendChild(t);
+      auditOut.appendChild(table("AI crawlers in your robots.txt (allowing or blocking them is your choice)", ["Crawler", "Company", "Used for", "Allowed"],
+        r.agents.map((a) => [a.token, a.owner, a.kind, a.allowed ? "Yes" : "No"])));
     }
 
-    if (r.offer) {
-      const o = el("div", "lab-offer");
-      o.appendChild(el("p", null, r.offer.text));
-      const a = el("a", "btn btn-primary", "Talk it through, free →");
-      a.href = "mailto:projects@applair.in?subject=" + encodeURIComponent("Website check: " + r.url);
-      o.appendChild(a);
-      auditOut.appendChild(o);
-    }
+    const o = el("div", "lab-offer");
+    if (r.offer) o.appendChild(el("p", null, r.offer.text));
+    const row = el("div", "lab-row");
+    row.appendChild(bookLink("Talk it through, free →", r.url));
+    o.appendChild(row);
+    const status = el("p", "lab-status");
+    status.setAttribute("role", "status");
+    o.appendChild(status);
+    auditOut.appendChild(o);
+    api.health().then((h) => { if (h && h.reports) addSave(r, row, status, o, h.leads); });
+  }
+
+  function addSave(r, row, status, box, canEmail) {
+    const save = el("button", "btn btn-ghost", "Save and share this report");
+    save.type = "button";
+    save.addEventListener("click", async () => {
+      save.disabled = true;
+      status.textContent = "Saving …";
+      try {
+        const rep = await api.post("/api/report", "report", { url: r.url });
+        const full = location.origin + rep.path;
+        clear(status);
+        status.append("Saved for " + rep.days + " days: ");
+        const a = el("a", null, full);
+        a.href = rep.path;
+        status.append(a);
+        save.remove();
+        if (navigator.clipboard) {
+          const copy = el("button", "btn btn-ghost", "Copy link");
+          copy.type = "button";
+          copy.addEventListener("click", () => navigator.clipboard.writeText(full).then(() => { copy.textContent = "Copied"; }));
+          row.appendChild(copy);
+        }
+        if (canEmail) emailForm(box, rep.path.split("/").pop());
+      } catch (e) { status.textContent = e.message; save.disabled = false; }
+    });
+    row.appendChild(save);
+  }
+
+  function emailForm(box, id) {
+    const f = el("form", "lab-form");
+    const lab = el("label", null, "Email me this report");
+    lab.htmlFor = "rep-email";
+    const input = el("input");
+    input.type = "email"; input.id = "rep-email"; input.required = true; input.maxLength = 200; input.autocomplete = "email";
+    const btn = el("button", "btn btn-ghost", "Send it");
+    btn.type = "submit";
+    const row = el("div", "lab-row");
+    row.append(input, btn);
+    const cl = el("label", "check");
+    const cb = el("input");
+    cb.type = "checkbox"; cb.required = true;
+    cl.append(cb, el("span", null, "Send me this report's link. AppLair may reply to me once about it. My email is deleted after 90 days."));
+    const st = el("p", "lab-status");
+    st.setAttribute("role", "status");
+    f.append(lab, row, cl, st);
+    f.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      btn.disabled = true;
+      try {
+        await api.post("/api/lead", "lead", { kind: "report", email: input.value.trim(), reportId: id, consent: cb.checked });
+        st.textContent = "Thanks. We'll send the link to your inbox.";
+      } catch (err) { st.textContent = err.message; btn.disabled = false; }
+    });
+    box.appendChild(f);
   }
 
   // ---------- Demo 2: data ----------
@@ -180,21 +255,22 @@
   }
 
   function renderData(d, label) {
+    track("csv_run");
     const p = profile(d);
     clear(dataOut);
     dataOut.appendChild(el("p", "audit-url", label));
     dataOut.appendChild(el("p", "audit-sub", d.rows.length + " rows · " + d.header.length + " columns"));
 
     const issues = [];
-    if (p.dupes) issues.push(p.dupes + " duplicate row(s). Totals will be counted twice.");
-    if (p.ragged) issues.push(p.ragged + " row(s) have the wrong number of columns.");
+    if (p.dupes) issues.push(many(p.dupes, "row") + " repeated. They may be counted twice in your totals.");
+    if (p.ragged) issues.push(many(p.ragged, "row has", "rows have") + " the wrong number of columns.");
     p.cols.forEach((c) => {
-      if (c.blanks) issues.push(c.name + ": " + c.blanks + " blank value(s).");
-      if (c.negatives) issues.push(c.name + ": " + c.negatives + " negative value(s). Refunds, or typos?");
+      if (c.blanks) issues.push(c.name + ": " + many(c.blanks, "blank value") + ".");
+      if (c.negatives) issues.push(c.name + ": " + many(c.negatives, "minus number") + ". Refund, or typo?");
       if (c.mixedDateFormats) issues.push(c.name + ": dates are written in more than one format.");
     });
     const box = el("div", "audit-group " + (issues.length ? "lvl-next" : "lvl-ok"));
-    box.appendChild(el("h3", null, issues.length ? "Data health: " + issues.length + " thing(s) to check before you trust a chart" : "Data health: no problems found"));
+    box.appendChild(el("h3", null, issues.length ? many(issues.length, "thing") + " to check before you trust a chart" : "We found no problems in this data"));
     if (issues.length) {
       const ul = el("ul");
       issues.slice(0, 12).forEach((t) => ul.appendChild(el("li", null, t)));
@@ -202,17 +278,7 @@
     }
     dataOut.appendChild(box);
 
-    const t = el("table", "lab-table");
-    t.appendChild(el("caption", null, "Columns we found"));
-    const hr = el("tr");
-    ["Column", "Type", "Distinct", "Blank"].forEach((h) => hr.appendChild(el("th", null, h)));
-    t.appendChild(hr);
-    p.cols.forEach((c) => {
-      const tr = el("tr");
-      [c.name, c.type, c.distinct, c.blanks].forEach((v) => tr.appendChild(el("td", null, v)));
-      t.appendChild(tr);
-    });
-    dataOut.appendChild(t);
+    dataOut.appendChild(table("Columns we found", ["Column", "Type", "Different values", "Blank"], p.cols.map((c) => [c.name, c.type, c.distinct, String(c.blanks)])));
 
     const cats = p.cols.filter((c) => c.type === "text" && c.distinct >= 2 && c.distinct <= 24);
     const nums = p.cols.filter((c) => c.type === "number");
@@ -258,18 +324,18 @@
     entries = entries.slice(0, 16);
     const max = Math.max.apply(null, entries.map((e) => Math.abs(e[1]))) || 1;
     const NS = "http://www.w3.org/2000/svg";
-    const W = 640, rowH = 26, labelW = 150, H = entries.length * rowH + 8;
+    const W = Math.max(280, Math.min(640, host.clientWidth || 640)), rowH = 26, labelW = W < 480 ? 96 : 150, H = entries.length * rowH + 8;
     const svg = document.createElementNS(NS, "svg");
     svg.setAttribute("viewBox", "0 0 " + W + " " + H);
     svg.setAttribute("role", "img");
     svg.setAttribute("aria-label", "Bar chart of " + p.cols[vi].name + " by " + (kind === "date" ? "month" : p.cols[idx].name));
     entries.forEach((e, i) => {
       const y = 4 + i * rowH;
-      const w = Math.max(1, (Math.abs(e[1]) / max) * (W - labelW - 90));
+      const w = Math.max(1, (Math.abs(e[1]) / max) * (W - labelW - 70));
       const label = document.createElementNS(NS, "text");
       label.setAttribute("x", String(labelW - 8)); label.setAttribute("y", String(y + 16));
       label.setAttribute("text-anchor", "end"); label.setAttribute("class", "bar-label");
-      label.textContent = e[0].length > 22 ? e[0].slice(0, 21) + "…" : e[0];
+      label.textContent = e[0].length > labelW / 7 ? e[0].slice(0, Math.floor(labelW / 7) - 1) + "…" : e[0];
       const rect = document.createElementNS(NS, "rect");
       rect.setAttribute("x", String(labelW)); rect.setAttribute("y", String(y + 4));
       rect.setAttribute("width", String(w)); rect.setAttribute("height", "16"); rect.setAttribute("rx", "3");
@@ -307,25 +373,50 @@
     agentForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       busy(agentOut, "The agent is working …");
+      setBusy(agentForm, true);
       try {
-        renderAgent(await post("/api/agent", { from: agentFrom.value, text: agentText.value }));
+        renderAgent(await api.post("/api/agent", "agent", { from: agentFrom.value, text: agentText.value }));
       } catch (err) { fail(agentOut, err.message); }
+      setBusy(agentForm, false);
     });
+  }
+
+  // What each step found, in plain words.
+  const KINDS = { refund: "a refund request", order_status: "a question about an order", sales_lead: "a possible new customer", bug_report: "a fault report", other: "a general message" };
+  function sayStep(s) {
+    const o = s.output;
+    switch (s.tool) {
+      case "classify_message":
+        return "This looks like " + (KINDS[o.intent] || KINDS.other) + ". Urgency: " + o.urgency + ". The customer sounds " + o.sentiment + ".";
+      case "crm.lookup":
+        if (o.found === false) return "This sender isn't in the customer list.";
+        return "Found " + o.name + (o.order ? ", with order " + o.order.id + " for $" + o.order.total + ", " + o.order.status + "." : ". No orders yet.");
+      case "policy.decide":
+        return (o.needsPerson ? "A person has to decide. " + o.why : "The policy allows this: " + o.actions.join(", ") + ".") + " Reply within " + o.replyWithinHours + " hours.";
+      case "draft_reply":
+        return "Wrote a reply. You can read it below.";
+      case "guardrails": {
+        const failed = o.checks.filter((c) => !c.pass).map((c) => c.rule.toLowerCase());
+        return failed.length ? "The draft broke a rule (" + failed.join("; ") + "), so a safe standard reply took its place." : "Passed all " + o.checks.length + " checks: no extra money, no promised delivery date, short, and no other customer's details.";
+      }
+      default:
+        return "Stopped here. Nothing goes out until a person says yes.";
+    }
   }
 
   function renderAgent(r) {
     clear(agentOut);
-    agentOut.appendChild(el("p", "audit-sub", r.mode === "ai" ? "Mode: AI (" + r.model + "), inside a daily budget" : "Mode: rules (free, no AI call). The AI mode turns on within a daily budget."));
+    agentOut.appendChild(el("p", "audit-sub", r.mode === "ai" ? "Mode: AI (" + r.model + "), inside a daily budget" : "Mode: written rules, no AI call."));
     const ol = el("ol", "trace");
     r.trace.forEach((s) => {
       const li = el("li");
-      const top = el("div", "trace-top");
-      top.appendChild(el("strong", null, s.name));
-      top.appendChild(el("code", null, s.tool));
-      top.appendChild(el("span", "trace-ms", s.ms + " ms"));
-      li.appendChild(top);
-      const pre = el("pre", null, JSON.stringify(s.output, null, 2));
-      li.appendChild(pre);
+      li.appendChild(el("strong", null, s.name));
+      li.appendChild(el("p", "trace-say", sayStep(s)));
+      const more = el("details");
+      const sum = el("summary", null, "Technical detail");
+      more.appendChild(sum);
+      more.appendChild(el("pre", null, s.tool + "\n" + JSON.stringify(s.output, null, 2)));
+      li.appendChild(more);
       ol.appendChild(li);
     });
     agentOut.appendChild(ol);
@@ -341,9 +432,167 @@
     const status = el("p", "audit-sub");
     ok.addEventListener("click", () => { status.textContent = "Approved. In a real setup the reply would go out now and the CRM would be updated. In this demo nothing is sent."; });
     no.addEventListener("click", () => { status.textContent = "Sent back. In a real setup the agent would log the reason so it can be tested next time."; });
+    status.setAttribute("role", "status");
     row.appendChild(ok); row.appendChild(no);
     draft.appendChild(row);
     draft.appendChild(status);
     agentOut.appendChild(draft);
+    const next = el("div", "lab-row");
+    next.appendChild(bookLink("Talk about your inbox, free →"));
+    agentOut.appendChild(next);
+  }
+
+  // ---------- Questions over the sample data ----------
+  const dqForm = document.getElementById("data-ask-form");
+  const dqOut = document.getElementById("data-ask-out");
+  if (dqForm && dqOut) {
+    const go = (q) => { dqForm.elements.question.value = q; dqForm.requestSubmit(); };
+    ["How much revenue came from each channel?", "How many returns were there each month?", "Which city brings in the most revenue?", "Are there any duplicate orders?"]
+      .forEach((q) => chip(document.getElementById("data-examples"), q, () => go(q)));
+    dqForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      busy(dqOut, "Working it out …");
+      setBusy(dqForm, true);
+      try {
+        const r = await api.post("/api/data/ask", "data", { question: dqForm.elements.question.value });
+        clear(dqOut);
+        dqOut.appendChild(el("p", "answer", r.summary));
+        if (r.rows.length) dqOut.appendChild(table("Answer", Object.keys(r.rows[0]), r.rows.map((x) => Object.values(x))));
+        if (r.sql) {
+          dqOut.appendChild(el("p", "audit-sub", r.mode === "ai" ? "The query an AI model wrote, checked by our guard before it ran:" : "The query behind this answer:"));
+          dqOut.appendChild(el("pre", "sql", r.sql));
+        }
+      } catch (err) { fail(dqOut, err.message); }
+      setBusy(dqForm, false);
+    });
+  }
+
+  // ---------- Ask AppLair ----------
+  const askForm = document.getElementById("ask-form");
+  const askOut = document.getElementById("ask-out");
+  if (askForm && askOut) {
+    ["How much does a website cost?", "How long does a data platform take?", "Have you built websites for doctors?", "What's the capital of France?"]
+      .forEach((q) => chip(document.getElementById("ask-examples"), q, () => { askForm.elements.question.value = q; askForm.requestSubmit(); }));
+    askForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      busy(askOut, "Looking through our pages …");
+      setBusy(askForm, true);
+      try {
+        const r = await api.post("/api/ask", "ask", { question: askForm.elements.question.value });
+        clear(askOut);
+        const box = el("div", "lab-offer");
+        box.appendChild(el("p", "answer", r.answer));
+        if (r.sources.length) {
+          box.appendChild(el("p", "audit-sub", r.mode === "ai" ? "Written by AI from these pages:" : "Quoted from our pages:"));
+          const ul = el("ul", "sources");
+          r.sources.forEach((s) => { const li = el("li"); const a = el("a", null, s.title); a.href = s.url; li.appendChild(a); ul.appendChild(li); });
+          box.appendChild(ul);
+        } else {
+          const row = el("div", "lab-row");
+          row.appendChild(bookLink("Ask us on a free call →"));
+          box.appendChild(row);
+        }
+        askOut.appendChild(box);
+      } catch (err) { fail(askOut, err.message); }
+      setBusy(askForm, false);
+    });
+  }
+
+  // ---------- Request board ----------
+  const boardForm = document.getElementById("board-form");
+  const board = document.getElementById("board");
+  const boardStatus = document.getElementById("board-status");
+  if (boardForm && board) {
+    let state = null;
+    const draw = (mine) => {
+      clear(board);
+      state.columns.forEach((c) => {
+        const col = el("section", "board-col");
+        const cards = state.cards.filter((x) => x.col === c);
+        col.appendChild(el("h3", null, c + " (" + cards.length + ")"));
+        cards.forEach((x) => {
+          const card = el("div", "board-card" + (x === mine ? " mine" : ""));
+          card.appendChild(el("span", "board-who", x.initials));
+          card.appendChild(el("span", null, x.type));
+          card.appendChild(el("time", null, new Date(x.created_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })));
+          if (x === mine) card.appendChild(el("span", "board-mine", "Yours"));
+          col.appendChild(card);
+        });
+        board.appendChild(col);
+      });
+    };
+    fetch("/api/board").then((r) => r.json()).then((j) => {
+      state = j.result;
+      draw();
+      if (!state.shared) boardStatus.textContent = "Right now the board is private to this page and clears when you leave.";
+    }).catch(() => { boardStatus.textContent = "The board isn't answering right now. Please try again later."; });
+    boardForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const f = boardForm.elements;
+      setBusy(boardForm, true);
+      boardStatus.textContent = "Sorting …";
+      try {
+        const r = await api.post("/api/board", "board", { name: f.name.value, type: f.type.value, message: f.message.value });
+        state.cards.unshift(r.card);
+        draw(r.card);
+        boardStatus.textContent = "Sorted into \u201c" + r.card.col + "\u201d. " + r.why;
+        f.message.value = "";
+      } catch (err) { boardStatus.textContent = err.message; }
+      setBusy(boardForm, false);
+    });
+  }
+
+  // ---------- MCP config scan: in this page only, no requests ----------
+  const scanForm = document.getElementById("scan-form");
+  const scanOut = document.getElementById("scan-out");
+  const scanText = document.getElementById("scan-text");
+  if (scanForm && scanOut && scanText) {
+    const SAMPLE = {
+      mcpServers: {
+        files: { command: "npx", args: ["-y", "@modelcontextprotocol/server-filesystem", "/"] },
+        billing: { url: "http://billing.example.com/mcp", env: { BILLING_API_KEY: "live-key-9f8e7d6c5b4a" } },
+      },
+    };
+    // Fetched when the visitor reaches the form, so pressing Scan sends nothing.
+    let mod = null;
+    const load = () => (mod = mod || import("/assets/vendor/mcp-scan.js"));
+    scanForm.addEventListener("focusin", load, { once: true });
+    document.getElementById("scan-sample").addEventListener("click", () => { load(); scanText.value = JSON.stringify(SAMPLE, null, 2); scanForm.requestSubmit(); });
+    scanForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      busy(scanOut, "Scanning …");
+      let m;
+      try { m = await load(); } catch (err) { mod = null; fail(scanOut, "The scanner couldn't load. Please reload the page."); return; }
+      const r = m.scan(scanText.value);
+      if (!r.result) { fail(scanOut, "We couldn't read that: " + (r.gateError || "unknown format") + "."); return; }
+      renderScan(r.result, m.summaryCounts(r.result));
+    });
+  }
+
+  function renderScan(result, counts) {
+    clear(scanOut);
+    const fails = [];
+    result.checks.forEach((c) => c.findings.forEach((f) => { if (f.status === "fail") fails.push(f); }));
+    scanOut.appendChild(el("p", "answer", fails.length ? many(fails.length, "thing") + " to fix." : "We found nothing risky in these settings."));
+    scanOut.appendChild(el("p", "audit-sub", counts));
+    [["fix", "Fix first", ["critical", "high"]], ["next", "Plan next", ["medium"]], ["later", "Fine for now", ["low", "info"]]].forEach((g) => {
+      const items = fails.filter((f) => g[2].indexOf(f.severity) >= 0);
+      if (!items.length) return;
+      const box = el("div", "audit-group lvl-" + g[0]);
+      box.appendChild(el("h3", null, g[1] + " (" + items.length + ")"));
+      const ul = el("ul");
+      items.forEach((f) => {
+        const li = el("li");
+        li.appendChild(el("span", "f-area", f.checkId + " · " + f.severity));
+        li.appendChild(el("strong", null, f.detail));
+        li.appendChild(el("span", "f-ev", f.pointer));
+        ul.appendChild(li);
+      });
+      box.appendChild(ul);
+      scanOut.appendChild(box);
+    });
+    const row = el("div", "lab-row");
+    row.appendChild(bookLink("Get your agents reviewed →"));
+    scanOut.appendChild(row);
   }
 })();

@@ -1,4 +1,7 @@
 .DS_Store
 .wrangler/
+.dev.vars
 node_modules/
 .claude/
+# Real target lists and prepared emails. This repo is public.
+docs/outreach/private/

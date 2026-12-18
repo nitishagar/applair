@@ -2,8 +2,15 @@
   "name": "applair-site",
   "private": true,
   "type": "module",
-  "description": "applair.in static site plus the /api demo worker. No dependencies.",
+  "description": "applair.in static site plus the /api demo functions. No dependencies.",
   "scripts": {
-    "test": "node --test test/*.test.mjs"
+    "build": "node --no-warnings site/build.mjs",
+    "check:build": "node --no-warnings site/build.mjs --check",
+    "test": "node --no-warnings --test test/*.test.mjs && npm run check:build",
+    "dev": "npx wrangler@4 pages dev . --d1 DB=applair-lab --d1 ORDERS_DB=applair-orders",
+    "db:local": "npx wrangler@4 d1 migrations apply applair-lab --local -c wrangler.local.jsonc && npx wrangler@4 d1 migrations apply applair-orders --local -c wrangler.local.jsonc"
+  },
+  "engines": {
+    "node": ">=22.13"
   }
 }

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Three data problems hiding in most spreadsheets | AppLair</title>
+  <meta name="description" content="Duplicate rows, blanks and mixed-up dates make charts wrong without any warning. How to find each one in a few minutes.">
+  <meta name="theme-color" content="#0a0b0f">
+  <link rel="canonical" href="https://applair.in/blog/three-spreadsheet-problems/">
+  <link rel="alternate" type="text/markdown" href="/blog/three-spreadsheet-problems/index.md">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/style.css?v=6">
+  <meta property="og:title" content="Three data problems hiding in most spreadsheets | AppLair">
+  <meta property="og:description" content="Duplicate rows, blanks and mixed-up dates make charts wrong without any warning. How to find each one in a few minutes.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://applair.in/blog/three-spreadsheet-problems/">
+  <meta property="og:image" content="https://applair.in/assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Article",
+      "headline": "Three data problems hiding in most spreadsheets",
+      "description": "Duplicate rows, blanks and mixed-up dates make charts wrong without any warning. How to find each one in a few minutes.",
+      "url": "https://applair.in/blog/three-spreadsheet-problems/",
+      "mainEntityOfPage": "https://applair.in/blog/three-spreadsheet-problems/",
+      "datePublished": "2026-12-18",
+      "dateModified": "2026-12-18",
+      "image": "https://applair.in/assets/og-image.png",
+      "author": {
+        "@id": "https://applair.in/#org"
+      },
+      "publisher": {
+        "@id": "https://applair.in/#org"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://applair.in/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Blog",
+          "item": "https://applair.in/blog/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Three data problems hiding in most spreadsheets",
+          "item": "https://applair.in/blog/three-spreadsheet-problems/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/">
+      <span class="mark" aria-hidden="true"></span>
+      <span>AppLair</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/lab/">Lab</a>
+      <a href="/#offers">Offers</a>
+      <a href="/#work" class="hide-sm">Work</a>
+      <a href="/trust/" class="hide-sm">Trust</a>
+      <a class="nav-cta" href="/book/" data-ev="book_click">Book a call</a>
+    </nav>
+  </div>
+</header>
+
+<main class="doc post">
+  <ol class="crumbs" aria-label="Breadcrumb">
+    <li><a href="/">Home</a></li>
+    <li><a href="/blog/">Blog</a></li>
+    <li><span aria-current="page">Three data problems hiding in most spreadsheets</span></li>
+  </ol>
+  <h1>Three data problems hiding in most spreadsheets</h1>
+  <p class="updated">18 December 2026 · 3 minute read</p>
+  <p>A chart looks certain. It has clean bars and round numbers, and it goes straight into a decision. The spreadsheet behind it might have the same order in it twice, and the chart will never tell you.</p>
+  <p>We built a small checker that looks for this kind of problem before drawing anything. Our sample file holds six months of made-up orders for a coffee brand: 133 rows, seven columns, nothing unusual. It still has every problem below, because we put them there. They're the ones that turn up in real files.</p>
+  <h2>1. The same row, twice</h2>
+  <p>Duplicates usually come from good intentions. Someone exports January to March, someone else exports March to May, and both are pasted into one sheet. Now March counts double. Or a payment is retried and the order is saved again.</p>
+  <p>The total goes up, so it feels like good news. That's why nobody questions it.</p>
+  <p><strong>How to find it:</strong> in Excel or Google Sheets, select the whole table and use "Remove duplicates" on a copy. It tells you how many rows it removed. If the answer isn't zero, find out why before you delete anything. Two customers really can buy the same thing on the same day, so an order number is the only safe way to tell.</p>
+  <h2>2. Blanks that aren't zero</h2>
+  <p>A blank cell can mean "none", "we don't know" or "nobody filled it in". A spreadsheet treats them all the same way, and not always the way you'd expect. An average skips blanks. A count may or may not include them. A chart by city either drops those rows or puts them in a bar with no name.</p>
+  <p>In our sample, three orders have no city. If you ask which city sells best, those orders belong to none of them, and the city totals no longer add up to the real total.</p>
+  <p><strong>How to find it:</strong> filter each column for blanks and count them. Then decide what a blank means in that column and write it down. "No city = phone order" is a useful fact. An unexplained gap is a question somebody will ask in the worst possible meeting.</p>
+  <h2>3. Dates and signs that mean two things</h2>
+  <p>Is 03/04/2026 the third of April or the fourth of March? It depends on who typed it. When one file mixes both styles, some orders jump to another month. Nothing turns red. The monthly chart is simply wrong.</p>
+  <p>Minus signs cause the same kind of trouble. Our sample has an order with a quantity of minus two. Is it a refund or a typo? If refunds are sometimes a minus and sometimes a "returned: yes" in another column, you'll either subtract them twice or not at all.</p>
+  <p><strong>How to find it:</strong> sort by date and look at the first and last rows. Wrong dates often collect at the ends. Then sort each number column and look at the smallest values. Choose one date style, year first (2026-04-03), because it can't be misread. Choose one way to record a refund.</p>
+  <h2>Why it keeps coming back</h2>
+  <p>You can clean a file by hand this afternoon. Next month there'll be a new export with new problems, and you'll be busier. The lasting fix is to make the check automatic: run the same tests every time new data arrives, and get a message when something looks wrong. The dashboard should also say when its data was last checked.</p>
+  <p>That's what people mean by a data platform, and it doesn't have to be large. For a small shop it can be two or three sources, a nightly check and one page of charts.</p>
+  <h2>Where to begin</h2>
+  <p>Take the one spreadsheet you use to make decisions. Look for duplicates, blanks and odd dates, in that order. If you find nothing, good: you can trust that chart a little more. If you find something, work out how long it's been there. That tells you how much the problem is worth fixing.</p>
+  <aside class="post-end">
+    <p><strong>Try it:</strong> <a href="/lab/#data-demo">Check a spreadsheet</a>. It's free and needs no sign-up.</p>
+    <p>If it turns up something you'd like fixed, our first step is small and has a fixed price. <a href="/#offers">See the offers</a>, or talk it through with us.</p>
+    <a class="btn btn-primary" href="/book/" data-ev="book_click">Book a free 30-minute call →</a>
+  </aside>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span>© <span data-year>2026</span> AppLair · <a href="mailto:projects@applair.in">projects@applair.in</a></span>
+    <span class="footer-links">
+      <a href="/lab/">AI Lab</a>
+      <a href="/for/clinics/">For clinics</a>
+      <a href="/for/shopify-brands/">For Shopify brands</a>
+      <a href="/for/woocommerce-india/">For WooCommerce stores</a>
+      <a href="/blog/">Blog</a>
+      <a href="/trust/">Trust</a>
+      <a href="/privacy/website/">Website privacy</a>
+      <a href="/privacy/">App privacy policies</a>
+    </span>
+  </div>
+</footer>
+
+<script src="/assets/main.js?v=6" defer></script>
+</body>
+</html>

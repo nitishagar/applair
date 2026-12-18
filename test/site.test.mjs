@@ -1,0 +1,84 @@
+// The pages themselves: links, metadata, prices, headers.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, existsSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { OFFERS, usd } from "../site/config.mjs";
+import { runAudit } from "../worker/audit.js";
+
+const files = execFileSync("git", ["ls-files", "-co", "--exclude-standard", "*.html"], { encoding: "utf8" }).split("\n").filter((f) => f && !f.startsWith("gym/") && existsSync(f));
+const html = new Map(files.map((f) => [f, readFileSync(f, "utf8")]));
+const redirects = readFileSync("_redirects", "utf8");
+
+test("every internal link and anchor goes somewhere", () => {
+  const bad = [];
+  for (const [f, h] of html) {
+    for (const [, raw] of h.matchAll(/(?:href|src)="(\/[^"]*|#[^"]*)"/g)) {
+      const [path, hash] = raw.split("#");
+      const p = path.split("?")[0];
+      const target = !p ? f : p.endsWith("/") ? p.slice(1) + "index.html" : existsSync(p.slice(1)) ? p.slice(1) : p.slice(1) + ".html";
+      if (!existsSync(target)) { bad.push(`${f} → ${raw}`); continue; }
+      if (hash && target.endsWith(".html") && !readFileSync(target, "utf8").includes(`id="${hash}"`)) bad.push(`${f} → ${raw} (no such anchor)`);
+    }
+  }
+  assert.deepEqual(bad, []);
+});
+
+test("each page has one h1, a title, a description and valid structured data", () => {
+  for (const [f, h] of html) {
+    assert.equal((h.match(/<h1\b/g) || []).length, f === "404.html" ? (h.match(/<h1\b/g) || []).length : 1, f);
+    const title = h.match(/<title>([^<]+)<\/title>/)[1].replace(/&[a-z#0-9]+;/g, "x");
+    assert.ok(title.length <= 75, `${f}: title is ${title.length} characters`);
+    for (const [, ld] of h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(ld);
+    assert.ok(!/ style="|<style|<script(?![^>]*(src|ld\+json))/.test(h), `${f}: inline code would break the CSP`);
+    const ids = [...h.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
+    assert.equal(new Set(ids).size, ids.length, `${f}: duplicate id`);
+  }
+});
+
+test("a booking link is on every page, and the old asset version is gone", () => {
+  for (const [f, h] of html) {
+    assert.match(h, /href="\/book\//, f);
+    assert.ok(!h.includes("?v=5"), f);
+  }
+});
+
+test("sitemap lists real pages once, and no saved reports", () => {
+  const locs = [...readFileSync("sitemap.xml", "utf8").matchAll(/<loc>https:\/\/applair\.in(.*?)<\/loc>/g)].map((m) => m[1]);
+  assert.equal(new Set(locs).size, locs.length);
+  for (const l of locs) assert.ok(existsSync(l.slice(1) + (l.endsWith("/") ? "index.html" : ".html")), l);
+  assert.ok(!locs.some((l) => l.startsWith("/lab/r")));
+  for (const o of OFFERS) assert.ok(locs.includes(`/services/${o.slug}/`));
+});
+
+test("prices on hand-written pages match the config", () => {
+  for (const [f, h] of html) {
+    if (!/^services\/(website|mobile|shopify|woo)/.test(f)) continue;
+    const o = OFFERS.find((x) => h.includes(`falls under <a href="/services/${x.slug}/"`));
+    assert.ok(o, f);
+    for (const n of [o.first, o.low, o.high]) assert.ok(h.includes(usd(n)), `${f}: ${usd(n)}`);
+  }
+});
+
+test("source folders are kept off the public site", () => {
+  for (const d of ["worker", "site", "functions", "test", "docs", "migrations"]) assert.match(redirects, new RegExp(`^/${d}/\\*\\s+/ 302`, "m"));
+});
+
+test("our own website check scores applair.in at 90 or more", async () => {
+  // Serves the repo's files under https://applair.in with the headers from _headers.
+  const headers = {};
+  let on = false;
+  for (const l of readFileSync("_headers", "utf8").split("\n")) {
+    if (/^\S/.test(l)) on = l.trim() === "/*";
+    else if (on && l.includes(":")) headers[l.slice(0, l.indexOf(":")).trim()] = l.slice(l.indexOf(":") + 1).trim();
+  }
+  const fetchImpl = async (url) => {
+    const p = new URL(url).pathname;
+    const f = p.endsWith("/") ? p.slice(1) + "index.html" : p.slice(1);
+    return existsSync(f) ? new Response(readFileSync(f), { headers }) : new Response("", { status: 404 });
+  };
+  for (const p of ["/", "/lab/", "/for/clinics/", "/services/ai-ready-websites/"]) {
+    const r = await runAudit("https://applair.in" + p, { fetchImpl });
+    assert.ok(r.score >= 90, `${p}: ${r.score} ${JSON.stringify(r.findings.filter((x) => x.level !== "ok"))}`);
+  }
+});

@@ -1,4 +1,27 @@
+# Repo files that aren't part of the website (folders are at the end)
+/package.json / 302
+/wrangler.jsonc / 302
+/wrangler.local.jsonc / 302
+/README.md / 302
+
 # Clean URLs
+/services/ai-ready-websites/index.html /services/ai-ready-websites/ 301
+/services/business-applications/index.html /services/business-applications/ 301
+/services/data-platforms/index.html /services/data-platforms/ 301
+/services/ai-applications/index.html /services/ai-applications/ 301
+/services/agentic-workflows/index.html /services/agentic-workflows/ 301
+/for/clinics/index.html /for/clinics/ 301
+/for/shopify-brands/index.html /for/shopify-brands/ 301
+/for/woocommerce-india/index.html /for/woocommerce-india/ 301
+/book/index.html /book/ 301
+/trust/index.html /trust/ 301
+/work/sk-health/index.html /work/sk-health/ 301
+/privacy/website/index.html /privacy/website/ 301
+/blog/index.html /blog/ 301
+/blog/what-ai-assistants-see/index.html /blog/what-ai-assistants-see/ 301
+/blog/three-spreadsheet-problems/index.html /blog/three-spreadsheet-problems/ 301
+/blog/why-ai-agents-need-approval/index.html /blog/why-ai-agents-need-approval/ 301
+/blog/ai-demos-on-a-free-plan/index.html /blog/ai-demos-on-a-free-plan/ 301
 /index.html                 /                        301
 /privacy/index.html         /privacy/                301
 /privacy/cape/index.html    /privacy/cape/           301
@@ -26,3 +49,13 @@
 # Legacy Jekyll paths (from the old /privacy baseurl site)
 /cape/                      /privacy/cape/           301
 /cape                       /privacy/cape/           301
+
+# Source folders are in the repo but aren't part of the website
+/worker/*            / 302
+/site/*              / 302
+/functions/*         / 302
+/test/*              / 302
+/docs/*              / 302
+/scripts/*           / 302
+/migrations/*        / 302
+/migrations-orders/* / 302
