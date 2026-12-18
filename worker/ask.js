@@ -31,6 +31,7 @@ const INDEX = SECTIONS.map((s) => {
   tf.forEach((n) => { len += n; });
   return { s, tf, len, main: new Set([...terms(s.heading), ...terms(s.page)]) };
 });
+const DURATION = /\b(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten)\s*(?:(?:to|–|—|-)\s*(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten)\s*)?(?:weeks?|days?|hours?|months?)\b/i;
 const AVG = INDEX.reduce((a, d) => a + d.len, 0) / INDEX.length;
 const DF = new Map();
 INDEX.forEach((d) => d.tf.forEach((_, t) => DF.set(t, (DF.get(t) || 0) + 1)));
@@ -55,8 +56,11 @@ export function search(question, k = 3) {
   })
     // One shared word isn't an answer, unless it's what the section is about.
     .filter((d) => d.sure && d.coverage >= 0.5)
-    // Asked about price or time? Then the section has to mention it.
-    .filter((d) => ["price", "time"].every((t) => !q.includes(t) || d.tf.has(t))).sort((a, b) => b.score * b.coverage - a.score * a.coverage).slice(0, k);
+    // Asked about price or time? Then the section has to mention it, and a
+    // duration question needs a section that states a duration.
+    .filter((d) => ["price", "time"].every((t) => !q.includes(t) || d.tf.has(t)))
+    .filter((d) => !q.includes("time") || DURATION.test(d.text))
+    .sort((a, b) => b.score * b.coverage - a.score * a.coverage).slice(0, k);
 }
 
 const REFUSE = "I can only answer from AppLair's own pages, and I didn't find that there. A free call is the quickest way to get an answer.";

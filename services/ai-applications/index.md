@@ -20,7 +20,7 @@ Customers and staff get a correct answer in seconds, with a link to where it cam
 
 We take one set of documents, build an assistant over them, and test it with real questions your customers ask. You see the score before it goes live.
 
-For the price, [contact us for a quote](https://applair.in/book/). You agree it before any work starts. A full project usually takes 3 to 6 weeks, and you decide on it after you've seen the first step work.
+[Contact us for a quote](https://applair.in/book/). You agree the quote before any work starts. A full project usually takes 3 to 6 weeks, and you decide on it after you've seen the first step work.
 
 ## What's included
 

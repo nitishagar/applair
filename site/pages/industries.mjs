@@ -61,12 +61,12 @@ export default [
   <section class="hindi" lang="hi">
     <h2>हिंदी में</h2>
     <p>हम डॉक्टरों और क्लीनिकों के लिए वेबसाइट बनाते हैं। आपके मरीज़ हिंदी या अंग्रेज़ी में पढ़ सकते हैं कि आप किन बीमारियों का इलाज करते हैं, आप कब और कहाँ बैठते हैं, और सीधे WhatsApp पर अपॉइंटमेंट ले सकते हैं।</p>
-    <p>अपनी वेबसाइट की जाँच मुफ़्त में करें, या हमसे 30 मिनट की मुफ़्त बातचीत का समय लें। काम शुरू होने से पहले कीमत तय हो जाती है।</p>
+    <p>अपनी वेबसाइट की जाँच मुफ़्त में करें, या हमसे 30 मिनट की मुफ़्त बातचीत का समय लें। काम शुरू होने से पहले हम आपको कोटेशन देते हैं।</p>
     <p><a class="btn btn-ghost" href="/book/" data-ev="book_click">मुफ़्त बातचीत का समय लें</a></p>
   </section>
   <h2>What we leave to you</h2>
   <p>You approve every medical statement before it goes live. We don't write claims about cures or results, and we don't publish patient details or photos.</p>`,
-    start: `If you already have a site, start with a tune-up. We fix what's hiding you or losing patients. If you need a new one, it usually takes one to two weeks. Contact us for a quote. You agree it before we start.`,
+    start: `If you already have a site, start with a tune-up. We fix what's hiding you or losing patients. If you need a new one, it usually takes one to two weeks. Contact us for a quote. You agree the quote before we start.`,
   }),
   make({
     slug: "shopify-brands", name: "For Shopify brands", offerSlug: "data-platforms",

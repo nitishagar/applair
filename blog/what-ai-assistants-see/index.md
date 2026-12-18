@@ -52,7 +52,7 @@ Nobody can guarantee that an assistant will recommend you. These fixes remove th
 
 **Try it:** [Check your own site](https://applair.in/lab/#site-check). It's free and needs no sign-up.
 
-If it turns up something you'd like fixed, our first step is small, and you get a quote before we begin. [See the offers](https://applair.in/#offers), or talk it through with us.
+If it turns up something you'd like fixed, our first step is small. We send a quote before we begin. [See the offers](https://applair.in/#offers), or talk it through with us.
 
 ---
 Book a free 30-minute call: https://applair.in/book/

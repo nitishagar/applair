@@ -20,7 +20,7 @@ One dashboard, fed by your real systems, where a mistake in the data is caught b
 
 We take your exports, report what's wrong with them (duplicates, blanks, mismatched dates), and give you one working dashboard.
 
-For the price, [contact us for a quote](https://applair.in/book/). You agree it before any work starts. A full project usually takes 4 to 8 weeks, and you decide on it after you've seen the first step work.
+[Contact us for a quote](https://applair.in/book/). You agree the quote before any work starts. A full project usually takes 4 to 8 weeks, and you decide on it after you've seen the first step work.
 
 ## What's included
 

@@ -33,7 +33,7 @@ ${booking.url ? `  <div class="work-cta"><a class="btn btn-primary" href="${esc(
   <h2>What happens on the call</h2>
   <ol>
     <li>You describe the problem and what it costs you in time, money or lost customers.</li>
-    <li>We tell you what we'd do first and what could go wrong, and follow up with a quote if you want one.</li>
+    <li>We tell you what we'd do first and what could go wrong. Then we send a quote if you want one.</li>
     <li>If you don't need us, we say so and point you to something simpler.</li>
   </ol>
   <h2>Before you book</h2>

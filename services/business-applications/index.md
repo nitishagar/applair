@@ -20,7 +20,7 @@ Requests arrive in one place, go to the right person and don't get lost. You can
 
 We pick the one workflow that hurts most and build it: a form, a board, the rules that sort it and a daily summary. Your team uses it for real.
 
-For the price, [contact us for a quote](https://applair.in/book/). You agree it before any work starts. A full project usually takes 3 to 6 weeks, and you decide on it after you've seen the first step work.
+[Contact us for a quote](https://applair.in/book/). You agree the quote before any work starts. A full project usually takes 3 to 6 weeks, and you decide on it after you've seen the first step work.
 
 ## What's included
 

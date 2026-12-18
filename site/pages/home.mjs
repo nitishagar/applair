@@ -112,7 +112,7 @@ ${[["cape", "/apps/cape/", "cape", "Nicotine taper tracker, 18+"], ["pdu", "/app
   <div class="section-inner">
     <div class="section-head">
       <h2>Five things we build</h2>
-      <p>Each one starts with a small step, quoted before we begin. You see a working result before you decide on the rest.</p>
+      <p>Each one starts with a small step. We agree a quote before we begin. You see a working result before you decide on the rest.</p>
     </div>
     ${offerCards()}
   </div>

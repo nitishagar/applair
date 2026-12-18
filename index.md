@@ -65,7 +65,7 @@ Adds cash-on-delivery fees and hides the option by pincode, cart or customer his
 
 ## Five things we build
 
-Each one starts with a small step, quoted before we begin. You see a working result before you decide on the rest.
+Each one starts with a small step. We agree a quote before we begin. You see a working result before you decide on the rest.
 
 ### AI-ready websites
 

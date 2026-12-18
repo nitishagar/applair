@@ -9,7 +9,7 @@ Prefer to write it yourself? [projects@applair.in](mailto:projects@applair.in?su
 ## What happens on the call
 
 - You describe the problem and what it costs you in time, money or lost customers.
-- We tell you what we'd do first and what could go wrong, and follow up with a quote if you want one.
+- We tell you what we'd do first and what could go wrong. Then we send a quote if you want one.
 - If you don't need us, we say so and point you to something simpler.
 
 ## Before you book

@@ -20,7 +20,7 @@ The agent does the reading, looking up and drafting. A person approves anything 
 
 We take one repeated job, write its policy down with you, and build the agent with an approval step. You run it next to your current process until you trust it.
 
-For the price, [contact us for a quote](https://applair.in/book/). You agree it before any work starts. A full project usually takes 4 to 10 weeks, and you decide on it after you've seen the first step work.
+[Contact us for a quote](https://applair.in/book/). You agree the quote before any work starts. A full project usually takes 4 to 10 weeks, and you decide on it after you've seen the first step work.
 
 ## What's included
 

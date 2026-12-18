@@ -52,7 +52,7 @@ export const SECTIONS = [
   "url": "/services/ai-ready-websites/",
   "page": "AI-ready websites",
   "heading": "The first step: site tune-up",
-  "text": "We run the full check on your site, fix the things that cost you the most visitors, and show you the before and after. For the price, contact us for a quote. You agree it before any work starts. A full project usually takes 1 to 2 weeks, and you decide on it after you've seen the first step work."
+  "text": "We run the full check on your site, fix the things that cost you the most visitors, and show you the before and after. Contact us for a quote. You agree the quote before any work starts. A full project usually takes 1 to 2 weeks, and you decide on it after you've seen the first step work."
  },
  {
   "url": "/services/ai-ready-websites/",
@@ -82,7 +82,7 @@ export const SECTIONS = [
   "url": "/services/business-applications/",
   "page": "Business applications",
   "heading": "The first step: one-workflow app",
-  "text": "We pick the one workflow that hurts most and build it: a form, a board, the rules that sort it and a daily summary. Your team uses it for real. For the price, contact us for a quote. You agree it before any work starts. A full project usually takes 3 to 6 weeks, and you decide on it after you've seen the first step work."
+  "text": "We pick the one workflow that hurts most and build it: a form, a board, the rules that sort it and a daily summary. Your team uses it for real. Contact us for a quote. You agree the quote before any work starts. A full project usually takes 3 to 6 weeks, and you decide on it after you've seen the first step work."
  },
  {
   "url": "/services/business-applications/",
@@ -112,7 +112,7 @@ export const SECTIONS = [
   "url": "/services/data-platforms/",
   "page": "Data platforms",
   "heading": "The first step: data health check and dashboard",
-  "text": "We take your exports, report what's wrong with them (duplicates, blanks, mismatched dates), and give you one working dashboard. For the price, contact us for a quote. You agree it before any work starts. A full project usually takes 4 to 8 weeks, and you decide on it after you've seen the first step work."
+  "text": "We take your exports, report what's wrong with them (duplicates, blanks, mismatched dates), and give you one working dashboard. Contact us for a quote. You agree the quote before any work starts. A full project usually takes 4 to 8 weeks, and you decide on it after you've seen the first step work."
  },
  {
   "url": "/services/data-platforms/",
@@ -142,7 +142,7 @@ export const SECTIONS = [
   "url": "/services/ai-applications/",
   "page": "AI-enabled applications",
   "heading": "The first step: an assistant over your documents",
-  "text": "We take one set of documents, build an assistant over them, and test it with real questions your customers ask. You see the score before it goes live. For the price, contact us for a quote. You agree it before any work starts. A full project usually takes 3 to 6 weeks, and you decide on it after you've seen the first step work."
+  "text": "We take one set of documents, build an assistant over them, and test it with real questions your customers ask. You see the score before it goes live. Contact us for a quote. You agree the quote before any work starts. A full project usually takes 3 to 6 weeks, and you decide on it after you've seen the first step work."
  },
  {
   "url": "/services/ai-applications/",
@@ -172,7 +172,7 @@ export const SECTIONS = [
   "url": "/services/agentic-workflows/",
   "page": "Agentic workflows",
   "heading": "The first step: one workflow with an approval step",
-  "text": "We take one repeated job, write its policy down with you, and build the agent with an approval step. You run it next to your current process until you trust it. For the price, contact us for a quote. You agree it before any work starts. A full project usually takes 4 to 10 weeks, and you decide on it after you've seen the first step work."
+  "text": "We take one repeated job, write its policy down with you, and build the agent with an approval step. You run it next to your current process until you trust it. Contact us for a quote. You agree the quote before any work starts. A full project usually takes 4 to 10 weeks, and you decide on it after you've seen the first step work."
  },
  {
   "url": "/services/agentic-workflows/",
@@ -208,7 +208,7 @@ export const SECTIONS = [
   "url": "/for/clinics/",
   "page": "Websites for doctors and clinics, in English and Hindi",
   "heading": "हिंदी में",
-  "text": "हम डॉक्टरों और क्लीनिकों के लिए वेबसाइट बनाते हैं। आपके मरीज़ हिंदी या अंग्रेज़ी में पढ़ सकते हैं कि आप किन बीमारियों का इलाज करते हैं, आप कब और कहाँ बैठते हैं, और सीधे WhatsApp पर अपॉइंटमेंट ले सकते हैं।. अपनी वेबसाइट की जाँच मुफ़्त में करें, या हमसे 30 मिनट की मुफ़्त बातचीत का समय लें। काम शुरू होने से पहले कीमत तय हो जाती है।. मुफ़्त बातचीत का समय लें"
+  "text": "हम डॉक्टरों और क्लीनिकों के लिए वेबसाइट बनाते हैं। आपके मरीज़ हिंदी या अंग्रेज़ी में पढ़ सकते हैं कि आप किन बीमारियों का इलाज करते हैं, आप कब और कहाँ बैठते हैं, और सीधे WhatsApp पर अपॉइंटमेंट ले सकते हैं।. अपनी वेबसाइट की जाँच मुफ़्त में करें, या हमसे 30 मिनट की मुफ़्त बातचीत का समय लें। काम शुरू होने से पहले हम आपको कोटेशन देते हैं।. मुफ़्त बातचीत का समय लें"
  },
  {
   "url": "/for/clinics/",
@@ -220,7 +220,7 @@ export const SECTIONS = [
   "url": "/for/clinics/",
   "page": "Websites for doctors and clinics, in English and Hindi",
   "heading": "How to start",
-  "text": "If you already have a site, start with a tune-up. We fix what's hiding you or losing patients. If you need a new one, it usually takes one to two weeks. Contact us for a quote. You agree it before we start. See what's included in AI-ready websites."
+  "text": "If you already have a site, start with a tune-up. We fix what's hiding you or losing patients. If you need a new one, it usually takes one to two weeks. Contact us for a quote. You agree the quote before we start. See what's included in AI-ready websites."
  },
  {
   "url": "/for/shopify-brands/",
@@ -280,7 +280,7 @@ export const SECTIONS = [
   "url": "/book/",
   "page": "Book a free 30-minute call",
   "heading": "What happens on the call",
-  "text": "You describe the problem and what it costs you in time, money or lost customers. We tell you what we'd do first and what could go wrong, and follow up with a quote if you want one. If you don't need us, we say so and point you to something simpler."
+  "text": "You describe the problem and what it costs you in time, money or lost customers. We tell you what we'd do first and what could go wrong. Then we send a quote if you want one. If you don't need us, we say so and point you to something simpler."
  },
  {
   "url": "/book/",

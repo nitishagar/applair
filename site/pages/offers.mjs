@@ -96,7 +96,7 @@ ${crumbs(trail)}
   ${ul(c.who)}
   <h2>The first step: ${firstStep(o)}</h2>
   <p>${c.firstText}</p>
-  <p>For the price, <a href="/book/" data-ev="book_click">contact us for a quote</a>. You agree it before any work starts. A full project usually takes ${o.time.replace("–", " to ")}, and you decide on it after you've seen the first step work.</p>
+  <p><a href="/book/" data-ev="book_click">Contact us for a quote</a>. You agree the quote before any work starts. A full project usually takes ${o.time.replace("–", " to ")}, and you decide on it after you've seen the first step work.</p>
   <h2>What's included</h2>
   ${ul(c.included)}
   <h2>When we'd tell you not to</h2>

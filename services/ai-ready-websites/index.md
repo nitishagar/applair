@@ -20,7 +20,7 @@ Someone searches for what you do, finds you, understands you in a few seconds, a
 
 We run the full check on your site, fix the things that cost you the most visitors, and show you the before and after.
 
-For the price, [contact us for a quote](https://applair.in/book/). You agree it before any work starts. A full project usually takes 1 to 2 weeks, and you decide on it after you've seen the first step work.
+[Contact us for a quote](https://applair.in/book/). You agree the quote before any work starts. A full project usually takes 1 to 2 weeks, and you decide on it after you've seen the first step work.
 
 ## What's included
 

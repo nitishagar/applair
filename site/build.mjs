@@ -62,7 +62,7 @@ out.set("llms.txt", `# AppLair
 
 > AppLair is a small software studio that builds websites, business apps, data dashboards, AI assistants and AI agents for small businesses. Every offer starts with one small step. Contact: ${EMAIL}. Book a free 30-minute call: ${SITE}/book/
 
-For prices, contact us for a quote. Links below go to Markdown copies of each page. Remove \`index.md\` for the normal page.
+Contact us for a quote. Links below go to Markdown copies of each page. Remove \`index.md\` for the normal page.
 
 ## Try it live
 
