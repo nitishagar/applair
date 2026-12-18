@@ -3,42 +3,101 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AppLair | Mobile App, Shopify and WooCommerce Development</title>
-  <meta name="description" content="AppLair designs, builds and maintains mobile apps, Shopify apps, WooCommerce plugins and fast business websites. See our shipped work.">
+  <title>AppLair | Websites, apps and AI agents for small businesses</title>
+  <meta name="description" content="Fast websites, business apps and AI agents for clinics, shops and small teams. Try a live demo of each, then start with one small step.">
   <meta name="theme-color" content="#0a0b0f">
   <link rel="canonical" href="https://applair.in/">
+  <link rel="alternate" type="text/markdown" href="/index.md">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="mask-icon" href="/assets/logo-mono.svg" color="#8b5cf6">
-  <link rel="stylesheet" href="/assets/style.css?v=5">
-  <meta property="og:title" content="AppLair | Mobile App, Shopify and WooCommerce Development">
-  <meta property="og:description" content="AppLair designs, builds and maintains mobile apps, Shopify apps, WooCommerce plugins and fast business websites. See our shipped work.">
+  <link rel="stylesheet" href="/assets/style.css?v=7">
+  <meta property="og:title" content="AppLair | Websites, apps and AI agents for small businesses">
+  <meta property="og:description" content="Fast websites, business apps and AI agents for clinics, shops and small teams. Try a live demo of each, then start with one small step.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://applair.in/">
   <meta property="og:image" content="https://applair.in/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="AppLair | Mobile App, Shopify and WooCommerce Development">
-  <meta name="twitter:description" content="AppLair designs, builds and maintains mobile apps, Shopify apps, WooCommerce plugins and fast business websites. See our shipped work.">
-  <meta name="twitter:image" content="https://applair.in/assets/og-image.png">
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    "@id": "https://applair.in/#org",
-    "name": "AppLair",
-    "url": "https://applair.in/",
-    "email": "hello@applair.in",
-    "description": "AppLair designs, builds and maintains mobile apps, Shopify apps, WooCommerce plugins and fast business websites.",
-    "sameAs": [
-      "https://dualunit.applair.in/",
-      "https://priceanchor.applair.in/",
-      "https://github.com/nitishagar/cod-rulebook",
-      "https://uro-care.com/"
-    ]
-  }
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://applair.in/#org",
+      "name": "AppLair",
+      "url": "https://applair.in/",
+      "email": "hello@applair.in",
+      "logo": "https://applair.in/apple-touch-icon.png",
+      "image": "https://applair.in/assets/og-image.png",
+      "description": "Fast websites, business apps and AI agents for clinics, shops and small teams. Try a live demo of each, then start with one small step.",
+      "makesOffer": [
+        {
+          "@type": "Offer",
+          "url": "https://applair.in/services/ai-ready-websites/",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "AI-ready websites",
+            "description": "A fast site that people, Google and AI assistants can all read, trust and book from."
+          }
+        },
+        {
+          "@type": "Offer",
+          "url": "https://applair.in/services/business-applications/",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Business applications",
+            "description": "Booking, enquiry, stock or approval apps that replace the spreadsheet and the WhatsApp group."
+          }
+        },
+        {
+          "@type": "Offer",
+          "url": "https://applair.in/services/data-platforms/",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Data platforms",
+            "description": "Sales, ads and operations data in one place, checked every night, with a dashboard people use."
+          }
+        },
+        {
+          "@type": "Offer",
+          "url": "https://applair.in/services/ai-applications/",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "AI-enabled applications",
+            "description": "Assistants that answer from your documents, with sources, and forms that sort themselves."
+          }
+        },
+        {
+          "@type": "Offer",
+          "url": "https://applair.in/services/agentic-workflows/",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "Agentic workflows",
+            "description": "Agents that finish a job end to end, with a written policy, cost limits and a person who approves."
+          }
+        }
+      ],
+      "sameAs": [
+        "https://dualunit.applair.in/",
+        "https://priceanchor.applair.in/",
+        "https://codrulebook.applair.in/",
+        "https://github.com/nitishagar/cod-rulebook"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://applair.in/#site",
+      "name": "AppLair",
+      "url": "https://applair.in/",
+      "publisher": {
+        "@id": "https://applair.in/#org"
+      }
+    }
+  ]
+}
   </script>
 </head>
 <body>
@@ -50,252 +109,154 @@
       <span>AppLair</span>
     </a>
     <nav class="nav-links" aria-label="Primary">
-      <a href="#work">Work</a>
-      <a href="#services">Services</a>
-      <a href="#approach" class="hide-sm">Approach</a>
-      <a href="#contact">Contact</a>
+      <a href="/lab/">Lab</a>
+      <a href="/#offers">Offers</a>
+      <a href="/#work" class="hide-sm">Work</a>
+      <a href="/trust/" class="hide-sm">Trust</a>
+      <a class="nav-cta" href="/book/" data-ev="book_click">Book a call</a>
     </nav>
   </div>
 </header>
 
-<section class="hero">
+<main>
+
+<section class="hero hero-home">
   <div class="hero-inner">
-    <span class="eyebrow"><span class="dot" aria-hidden="true"></span>Software consulting</span>
-    <h1>Software, <span class="grad">shipped with care.</span></h1>
-    <p class="lead">AppLair is a boutique consultancy helping teams design, ship and maintain software that ages well: mobile apps, Shopify and WooCommerce commerce, and websites, without the churn of the framework du jour.</p>
+    <h1>Websites, apps and AI agents for small businesses, <span class="grad">with a live demo of each.</span></h1>
+    <p class="lead">See what's stopping people from finding your business online. Our free check takes a few seconds and gives you a plain list of what to fix first.</p>
+      <form class="check-form" action="/lab/" method="get">
+        <label for="home-url">Your website address</label>
+        <div class="check-row">
+          <input id="home-url" name="url" type="text" inputmode="url" autocomplete="url" placeholder="yourbusiness.com" maxlength="300" required>
+          <button class="btn btn-primary" type="submit">Check my site, free</button>
+        </div>
+      </form>
     <div class="cta-row">
-      <a class="btn btn-primary" href="mailto:hello@applair.in?subject=AppLair%20inquiry">Start a conversation →</a>
-      <a class="btn btn-ghost" href="#work">See our work</a>
+      <a class="btn btn-ghost" href="/book/" data-ev="book_click">Or book a free 30-minute call</a>
+      <a class="btn btn-ghost" href="/lab/">Try all six demos</a>
     </div>
+    <ul class="proof-strip" aria-label="Shipped work">
+      <li><a href="#clinics"><strong>2</strong> clinic websites</a></li>
+      <li><a href="#products"><strong>2</strong> Shopify apps</a></li>
+      <li><a href="/work/cod-rulebook/"><strong>1</strong> WooCommerce plugin</a></li>
+      <li><a href="#apps"><strong>3</strong> Android apps</a></li>
+    </ul>
   </div>
 </section>
 
 <section id="work">
   <div class="section-inner">
-    <div class="section-head">
-      <div class="kicker">Selected work</div>
-      <h2>Work we designed, built and shipped.</h2>
-      <p>Production software from our own studio: mobile apps, Shopify and WooCommerce commerce, and business websites. Each one links to its case study, live demo, repo, or privacy pages.</p>
+    <div class="section-head" id="clinics">
+      <h2>Clinics in Ghaziabad and Noida use our websites</h2>
+      <p>Patients can read about treatments in English or Hindi, see where each doctor sits, and book on WhatsApp.</p>
     </div>
-    <div class="carousel" id="work-carousel">
-      <div class="car-viewport" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Selected work projects">
-        <div class="car-track">
-      <article class="app-card">
-        <div class="app-card-top">
-          <picture>
-            <source type="image/webp" srcset="/assets/apps/cape-icon.webp">
-            <img class="app-icon" src="/assets/apps/cape-icon.png" alt="cape app icon" width="56" height="56" loading="lazy">
-          </picture>
-          <div>
-            <h3>cape</h3>
-            <p class="app-tag">Nicotine taper tracker · adults 18+</p>
-          </div>
-        </div>
-        <ul>
-          <li>Week-by-week taper plans from starting intake</li>
-          <li>Daily check-ins, craving log, streaks &amp; XP</li>
-          <li>Guided breathing, on-device reminders</li>
-        </ul>
-        <ul class="chips" aria-label="Technologies">
-          <li>Flutter</li>
-          <li>SQLite</li>
-          <li>Offline-first</li>
-        </ul>
-        <div class="app-links">
-          <a class="more" href="/apps/cape/">Details →</a>
-          <a href="/privacy/cape/">Privacy</a>
-        </div>
+    <div class="case-grid">
+      <article class="case">
+        <a class="case-shot" href="/work/uro-care/" tabindex="-1" aria-hidden="true"><img src="/assets/work/uro-care.webp" alt="" width="960" height="600" loading="lazy"></a>
+        <h3><a href="/work/uro-care/">Uro-Care</a></h3>
+        <p class="app-tag">Urology practice</p>
+        <p>Treatment pages patients can understand, a WhatsApp booking link for each clinic location, and text versions AI assistants can read.</p>
+        <dl class="facts">
+          <div><dt>Pages</dt><dd>13, in English and Hindi</dd></div>
+          <div><dt>Google Lighthouse, mobile</dt><dd>100 for accessibility, 100 for SEO</dd></div>
+          <div><dt>Our own website check</dt><dd>100 / 100</dd></div>
+        </dl>
+        <p class="measured">Measured 18 December 2026.</p>
+        <p class="app-links"><a class="more" href="/work/uro-care/">Case study</a><a href="https://uro-care.com/">Live site</a></p>
       </article>
-      <article class="app-card">
-        <div class="app-card-top">
-          <picture>
-            <source type="image/webp" srcset="/assets/apps/pdu-icon.webp">
-            <img class="app-icon" src="/assets/apps/pdu-icon.png" alt="Rack Power Toolkit app icon" width="56" height="56" loading="lazy">
-          </picture>
-          <div>
-            <h3>Rack Power Toolkit</h3>
-            <p class="app-tag">PDU power calculators · field tool</p>
-          </div>
-        </div>
-        <ul>
-          <li>kW/kVA/amps, PUE, BTU conversions</li>
-          <li>Phase balance + UPS runtime estimates</li>
-          <li>Saved budgets, PDF/CSV export</li>
-        </ul>
-        <ul class="chips" aria-label="Technologies">
-          <li>Flutter</li>
-          <li>Zero permissions</li>
-          <li>Fully offline</li>
-        </ul>
-        <div class="app-links">
-          <a class="more" href="/apps/pdutoolkit/">Details →</a>
-          <a href="/privacy/pdutoolkit/">Privacy</a>
-        </div>
+      <article class="case">
+        <a class="case-shot" href="/work/sk-health/" tabindex="-1" aria-hidden="true"><img src="/assets/work/sk-health.webp" alt="" width="960" height="600" loading="lazy"></a>
+        <h3><a href="/work/sk-health/">SK Health</a></h3>
+        <p class="app-tag">Family clinic</p>
+        <p>One page for a clinic with two doctors. Patients pick the right doctor, see the hours, and call or message that doctor directly.</p>
+        <dl class="facts">
+          <div><dt>Languages</dt><dd>English and Hindi, one tap to switch</dd></div>
+          <div><dt>Booking</dt><dd>Phone and WhatsApp for each doctor</dd></div>
+          <div><dt>Answers up front</dt><dd>Hours, walk-ins, conditions treated, directions</dd></div>
+        </dl>
+        <p class="app-links"><a class="more" href="/work/sk-health/">Case study</a><a href="https://skhealth.co.in/">Live site</a></p>
       </article>
-      <article class="app-card">
-        <div class="app-card-top">
-          <picture>
-            <source type="image/webp" srcset="/assets/apps/tabata-icon.webp">
-            <img class="app-icon" src="/assets/apps/tabata-icon.png" alt="Tabata Timer app icon" width="56" height="56" loading="lazy">
-          </picture>
-          <div>
-            <h3>Tabata Timer</h3>
-            <p class="app-tag">HIIT interval timer · no ads</p>
-          </div>
-        </div>
-        <ul>
-          <li>Tabata, Rounds and Stopwatch modes</li>
-          <li>Workout history + stats on-device</li>
-          <li>Sound cues, landscape gym mode</li>
-        </ul>
-        <ul class="chips" aria-label="Technologies">
-          <li>React Native</li>
-          <li>Redux</li>
-          <li>Offline-first</li>
-        </ul>
-        <div class="app-links">
-          <a class="more" href="/apps/tabata/">Details →</a>
-          <a href="/privacy/tabata/">Privacy</a>
-        </div>
-      </article>
-      <article class="app-card">
-        <div class="app-card-top">
-          <img class="app-icon" alt="DualUnit app icon" width="56" height="56" loading="lazy" src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='56' height='56'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%238b5cf6'/><stop offset='1' stop-color='%2306b6d4'/></linearGradient></defs><rect width='56' height='56' rx='14' fill='url(%23g)'/><text x='28' y='37' font-family='system-ui,sans-serif' font-size='24' font-weight='700' fill='white' text-anchor='middle'>D</text></svg>">
-          <div>
-            <h3>DualUnit</h3>
-            <p class="app-tag">Shopify app · EU + US unit pricing</p>
-          </div>
-        </div>
-        <ul>
-          <li>EU Grundpreis (PAngV §4) + US per-oz shelf prices from one quantity</li>
-          <li>Computed live from the current price so sales stay right</li>
-          <li>Ships as a theme extension; the demo runs the same code, no server</li>
-        </ul>
-        <ul class="chips" aria-label="Technologies">
-          <li>Shopify</li>
-          <li>JavaScript</li>
-          <li>PAngV §4</li>
-        </ul>
-        <div class="app-links">
-          <a class="more" href="/work/dualunit/">Case study →</a>
-          <a href="https://dualunit.applair.in/">Live demo</a>
-          <a href="/privacy/dualunit/">Privacy</a>
-        </div>
-      </article>
-      <article class="app-card">
-        <div class="app-card-top">
-          <img class="app-icon" alt="PriceAnchor app icon" width="56" height="56" loading="lazy" src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='56' height='56'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%238b5cf6'/><stop offset='1' stop-color='%2306b6d4'/></linearGradient></defs><rect width='56' height='56' rx='14' fill='url(%23g)'/><text x='28' y='37' font-family='system-ui,sans-serif' font-size='24' font-weight='700' fill='white' text-anchor='middle'>P</text></svg>">
-          <div>
-            <h3>PriceAnchor</h3>
-            <p class="app-tag">Shopify app · EU + US discount compliance</p>
-          </div>
-        </div>
-        <ul>
-          <li>EU 30-day lowest-price tracking (Omnibus Art 6a)</li>
-          <li>US 90-day former-price guard with §17501-safe framing</li>
-          <li>Stale-sale guard with auto-clear + CSV/PDF evidence export</li>
-        </ul>
-        <ul class="chips" aria-label="Technologies">
-          <li>Shopify</li>
-          <li>JavaScript</li>
-          <li>Omnibus Art 6a</li>
-        </ul>
-        <div class="app-links">
-          <a class="more" href="/work/priceanchor/">Case study →</a>
-          <a href="https://priceanchor.applair.in/">Live demo</a>
-          <a href="/privacy/priceanchor/">Privacy</a>
-        </div>
-      </article>
-      <article class="app-card">
-        <div class="app-card-top">
-          <img class="app-icon" alt="COD Rulebook plugin icon" width="56" height="56" loading="lazy" src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='56' height='56'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%238b5cf6'/><stop offset='1' stop-color='%2306b6d4'/></linearGradient></defs><rect width='56' height='56' rx='14' fill='url(%23g)'/><text x='28' y='37' font-family='system-ui,sans-serif' font-size='24' font-weight='700' fill='white' text-anchor='middle'>C</text></svg>">
-          <div>
-            <h3>COD Rulebook</h3>
-            <p class="app-tag">WooCommerce plugin · free, no code</p>
-          </div>
-        </div>
-        <ul>
-          <li>COD fees (fixed, %, or both) with per-zone overrides</li>
-          <li>Hide-COD rules on cart, pincodes, user history, AND/OR</li>
-          <li>Classic + Blocks checkouts, HPOS-ready, per-order audit trail</li>
-        </ul>
-        <ul class="chips" aria-label="Technologies">
-          <li>WordPress</li>
-          <li>WooCommerce</li>
-          <li>PHP</li>
-        </ul>
-        <div class="app-links">
-          <a class="more" href="/work/cod-rulebook/">Case study →</a>
-          <a href="https://github.com/nitishagar/cod-rulebook">GitHub</a>
-        </div>
-      </article>
-      <article class="app-card">
-        <div class="app-card-top">
-          <img class="app-icon" alt="Uro-Care website icon" width="56" height="56" loading="lazy" src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='56' height='56'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%238b5cf6'/><stop offset='1' stop-color='%2306b6d4'/></linearGradient></defs><rect width='56' height='56' rx='14' fill='url(%23g)'/><text x='28' y='37' font-family='system-ui,sans-serif' font-size='24' font-weight='700' fill='white' text-anchor='middle'>U</text></svg>">
-          <div>
-            <h3>Uro-Care</h3>
-            <p class="app-tag">Business website · doctor &amp; clinic</p>
-          </div>
-        </div>
-        <ul>
-          <li>Bilingual English + Hindi patient experience</li>
-          <li>Treatments, credentials, experience: clear and fast</li>
-          <li>Hand-built static pages on Cloudflare, no page builders</li>
-        </ul>
-        <ul class="chips" aria-label="Technologies">
-          <li>Static HTML</li>
-          <li>EN + HI</li>
-          <li>Cloudflare</li>
-        </ul>
-        <div class="app-links">
-          <a class="more" href="/work/uro-care/">Case study →</a>
-          <a href="https://uro-care.com/">Live site</a>
-        </div>
-      </article>
-        </div>
-      </div>
-      <div class="car-nav">
-        <button class="car-btn car-prev" type="button" aria-label="Previous projects">←</button>
-        <div class="car-dots" role="group" aria-label="Choose projects"></div>
-        <button class="car-btn car-next" type="button" aria-label="Next projects">→</button>
-      </div>
-      <p class="car-status" aria-live="polite"></p>
     </div>
+    <p class="after-grid">Run a clinic? <a href="/for/clinics/">See what we'd do for yours</a>.</p>
+
+    <h3 class="sub-h" id="products">Products for online shops</h3>
+    <div class="work-grid">
+      <article class="app-card">
+        <h4><a href="/work/dualunit/">DualUnit</a></h4>
+        <p class="app-tag">Shopify app</p>
+        <p>Shows the price per kilo, litre or ounce that EU and US shelf-price rules ask for, worked out from one quantity.</p>
+        <p class="app-links"><a class="more" href="/work/dualunit/">Case study</a><a href="https://dualunit.applair.in/">Live demo</a></p>
+      </article>
+      <article class="app-card">
+        <h4><a href="/work/priceanchor/">PriceAnchor</a></h4>
+        <p class="app-tag">Shopify app</p>
+        <p>Tracks the lowest price of the last 30 days, so a sale price shown in the EU can be backed up.</p>
+        <p class="app-links"><a class="more" href="/work/priceanchor/">Case study</a><a href="https://priceanchor.applair.in/">Live demo</a></p>
+      </article>
+      <article class="app-card">
+        <h4><a href="/work/cod-rulebook/">COD Rulebook</a></h4>
+        <p class="app-tag">WooCommerce plugin, free</p>
+        <p>Adds cash-on-delivery fees and hides the option by pincode, cart or customer history.</p>
+        <p class="app-links"><a class="more" href="/work/cod-rulebook/">Case study</a><a href="https://codrulebook.applair.in/">Product site</a></p>
+      </article>
+    </div>
+
+    <h3 class="sub-h" id="apps">Android apps</h3>
+    <ul class="app-row">
+      <li><a href="/apps/cape/"><picture><source type="image/webp" srcset="/assets/apps/cape-icon.webp"><img class="app-icon" src="/assets/apps/cape-icon.png" alt="" width="56" height="56" loading="lazy"></picture><span><strong>cape</strong><br>Nicotine taper tracker, 18+</span></a></li>
+      <li><a href="/apps/pdutoolkit/"><picture><source type="image/webp" srcset="/assets/apps/pdu-icon.webp"><img class="app-icon" src="/assets/apps/pdu-icon.png" alt="" width="56" height="56" loading="lazy"></picture><span><strong>Rack Power Toolkit</strong><br>Power calculators for data centres</span></a></li>
+      <li><a href="/apps/tabata/"><picture><source type="image/webp" srcset="/assets/apps/tabata-icon.webp"><img class="app-icon" src="/assets/apps/tabata-icon.png" alt="" width="56" height="56" loading="lazy"></picture><span><strong>Tabata Timer</strong><br>Interval timer without ads</span></a></li>
+    </ul>
   </div>
 </section>
 
-<section id="services">
+<section id="offers">
   <div class="section-inner">
     <div class="section-head">
-      <div class="kicker">Services</div>
-      <h2>Four specialisations, one bar.</h2>
-      <p>Small engagements, outcomes-first. Pick the area that matches what you're shipping.</p>
+      <h2>Five things we build</h2>
+      <p>Each one starts with a small step. We agree a quote before we begin. You see a working result before you decide on the rest.</p>
     </div>
-    <div class="cards">
-      <a class="card" href="/services/mobile-app-development/">
-        <div class="icon" aria-hidden="true">◇</div>
-        <h3>Mobile apps</h3>
-        <p>iOS &amp; Android products designed, shipped and maintained: architecture, store launches, and long-term care.</p>
-        <span class="more">Mobile app development →</span>
-      </a>
-      <a class="card" href="/services/shopify-app-development/">
-        <div class="icon" aria-hidden="true">△</div>
-        <h3>Shopify</h3>
-        <p>Shopify apps and storefront work: pricing compliance, discount guards, and theme extensions that survive updates.</p>
-        <span class="more">Shopify app development →</span>
-      </a>
-      <a class="card" href="/services/woocommerce-development/">
-        <div class="icon" aria-hidden="true">◎</div>
-        <h3>WooCommerce / WordPress</h3>
-        <p>WooCommerce stores and WordPress builds: checkout rules, payments, and performance without plugin soup.</p>
-        <span class="more">WooCommerce development →</span>
-      </a>
-      <a class="card" href="/services/website-development/">
-        <div class="icon" aria-hidden="true">✦</div>
-        <h3>Websites</h3>
-        <p>Fast, accessible business sites: designed, built, and measured, like our bilingual clinic work above.</p>
-        <span class="more">Website development →</span>
-      </a>
+    <div class="offer-grid">
+      <article class="offer" id="offer-websites">
+        <h3><a href="/services/ai-ready-websites/">AI-ready websites</a></h3>
+        <p>A fast site that people, Google and AI assistants can all read, trust and book from.</p>
+        <p class="first"><strong>Start with:</strong> site tune-up</p>
+        <p class="price">Full project: 1–2 weeks. <a href="/book/" data-ev="book_click">Contact us for a quote</a></p>
+        <p class="offer-links"><a href="/services/ai-ready-websites/">What's included</a> <a href="/lab/#site-check">Try the demo</a></p>
+      </article>
+      <article class="offer" id="offer-apps">
+        <h3><a href="/services/business-applications/">Business applications</a></h3>
+        <p>Booking, enquiry, stock or approval apps that replace the spreadsheet and the WhatsApp group.</p>
+        <p class="first"><strong>Start with:</strong> one-workflow app</p>
+        <p class="price">Full project: 3–6 weeks. <a href="/book/" data-ev="book_click">Contact us for a quote</a></p>
+        <p class="offer-links"><a href="/services/business-applications/">What's included</a> <a href="/lab/#board-demo">Try the demo</a></p>
+      </article>
+      <article class="offer" id="offer-data">
+        <h3><a href="/services/data-platforms/">Data platforms</a></h3>
+        <p>Sales, ads and operations data in one place, checked every night, with a dashboard people use.</p>
+        <p class="first"><strong>Start with:</strong> data health check and dashboard</p>
+        <p class="price">Full project: 4–8 weeks. <a href="/book/" data-ev="book_click">Contact us for a quote</a></p>
+        <p class="offer-links"><a href="/services/data-platforms/">What's included</a> <a href="/lab/#data-demo">Try the demo</a></p>
+      </article>
+      <article class="offer" id="offer-ai">
+        <h3><a href="/services/ai-applications/">AI-enabled applications</a></h3>
+        <p>Assistants that answer from your documents, with sources, and forms that sort themselves.</p>
+        <p class="first"><strong>Start with:</strong> an assistant over your documents</p>
+        <p class="price">Full project: 3–6 weeks. <a href="/book/" data-ev="book_click">Contact us for a quote</a></p>
+        <p class="offer-links"><a href="/services/ai-applications/">What's included</a> <a href="/lab/#ask-demo">Try the demo</a></p>
+      </article>
+      <article class="offer" id="offer-agents">
+        <h3><a href="/services/agentic-workflows/">Agentic workflows</a></h3>
+        <p>Agents that finish a job end to end, with a written policy, cost limits and a person who approves.</p>
+        <p class="first"><strong>Start with:</strong> one workflow with an approval step</p>
+        <p class="price">Full project: 4–10 weeks. <a href="/book/" data-ev="book_click">Contact us for a quote</a></p>
+        <p class="offer-links"><a href="/services/agentic-workflows/">What's included</a> <a href="/lab/#agent-demo">Try the demo</a></p>
+      </article>
+      <aside class="offer offer-ask">
+        <p class="ask-h">Not sure which one fits?</p>
+        <p>Describe the problem on a free call. If you don't need us, we'll say so.</p>
+        <p class="offer-links"><a href="/book/" data-ev="book_click">Book a free call</a></p>
+      </aside>
     </div>
   </div>
 </section>
@@ -303,56 +264,72 @@
 <section id="approach">
   <div class="section-inner">
     <div class="section-head">
-      <div class="kicker">Approach</div>
-      <h2>How we think.</h2>
+      <h2>How it starts</h2>
     </div>
-    <div class="pillars">
-      <div class="pillar">
-        <h3>Boring technology, used well</h3>
-        <p>We reach for the plain tool first. Native platform primitives, well-known libraries, and patterns that survive a team handoff.</p>
-      </div>
-      <div class="pillar">
-        <h3>Tight feedback loops</h3>
-        <p>Fast builds, fast tests, fast store releases. The loop between "I think this works" and "a user confirmed it works" is the real product.</p>
-      </div>
-      <div class="pillar">
-        <h3>Ship to learn</h3>
-        <p>Smaller releases, observed in the wild, beat bigger releases guessed at in a sprint-planning doc. Every engagement ends with something shipped.</p>
-      </div>
-    </div>
+    <ol class="steps">
+      <li><h3>Try it</h3><p>Run the website check or any demo in the <a href="/lab/">Lab</a>. No sign-up.</p></li>
+      <li><h3>Talk for 30 minutes</h3><p>Free. You describe the problem. We tell you what we'd build and whether it's worth doing at all. If it is, you get a quote.</p></li>
+      <li><h3>Take one small step</h3><p>You agree the quote before work starts. You get something that works, and then you decide about the rest.</p></li>
+    </ol>
   </div>
 </section>
 
-<section id="contact">
+<section id="open-source">
   <div class="section-inner">
     <div class="section-head">
-      <div class="kicker">Contact</div>
-      <h2>Say hi.</h2>
-      <p>No contact form. Direct email goes further.</p>
+      <h2>Open source we built</h2>
+      <p>The code is public, so your developer can judge it before you hire us.</p>
     </div>
-    <div class="contact-grid">
-      <div class="contact-card">
-        <div class="label">General</div>
-        <a href="mailto:hello@applair.in">hello@applair.in</a>
-      </div>
-      <div class="contact-card">
-        <div class="label">New projects</div>
-        <a href="mailto:projects@applair.in">projects@applair.in</a>
-      </div>
+    <ul class="oss">
+      <li><a href="https://github.com/nitishagar/receipta"><strong>receipta</strong></a><span>Signed, tamper-evident records of what an AI system was given and what it decided.</span><a class="oss-offer" href="/services/agentic-workflows/">Agentic workflows</a></li>
+      <li><a href="https://github.com/nitishagar/swapgate"><strong>swapgate</strong></a><span>Tests a new AI model against your real traffic before you switch to it.</span><a class="oss-offer" href="/services/ai-applications/">AI-enabled applications</a></li>
+      <li><a href="https://github.com/nitishagar/mcp-audit-platform"><strong>mcp-audit</strong></a><span>Finds risky settings in AI agent configs. It powers the security scan in our Lab.</span><a class="oss-offer" href="/services/agentic-workflows/">Agentic workflows</a></li>
+      <li><a href="https://github.com/nitishagar/lumen"><strong>lumen</strong></a><span>A website and SEO audit tool that runs on your own machine.</span><a class="oss-offer" href="/services/ai-ready-websites/">AI-ready websites</a></li>
+      <li><a href="https://github.com/nitishagar/sober-ai"><strong>SoberAI</strong></a><span>Scores how well a website works for AI assistants.</span><a class="oss-offer" href="/services/ai-ready-websites/">AI-ready websites</a></li>
+    </ul>
+  </div>
+</section>
+
+<section id="services">
+  <div class="section-inner">
+    <div class="section-head"><h2>Looking for a specific platform?</h2></div>
+    <ul class="link-row">
+      <li><a href="/services/website-development/">Website development</a></li>
+      <li><a href="/services/mobile-app-development/">Mobile app development</a></li>
+      <li><a href="/services/shopify-app-development/">Shopify app development</a></li>
+      <li><a href="/services/woocommerce-development/">WooCommerce and WordPress</a></li>
+    </ul>
+  </div>
+</section>
+
+<section id="contact" class="closing">
+  <div class="section-inner">
+    <h2>Tell us what's not working</h2>
+    <p>Thirty minutes, free. If a smaller fix or an off-the-shelf tool would do, we'll say so.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="/book/" data-ev="book_click">Book a free 30-minute call →</a>
+      <a class="btn btn-ghost" href="mailto:projects@applair.in">projects@applair.in</a>
     </div>
   </div>
 </section>
+</main>
 
 <footer class="footer">
   <div class="footer-inner">
-    <span>© <span data-year>2026</span> AppLair.</span>
-    <span>
-      <a href="/services/mobile-app-development/">Services</a>
-      · <a href="/privacy/">Privacy policies</a>
+    <span>© <span data-year>2026</span> AppLair · <a href="mailto:projects@applair.in">projects@applair.in</a></span>
+    <span class="footer-links">
+      <a href="/lab/">AI Lab</a>
+      <a href="/for/clinics/">For clinics</a>
+      <a href="/for/shopify-brands/">For Shopify brands</a>
+      <a href="/for/woocommerce-india/">For WooCommerce stores</a>
+      <a href="/blog/">Blog</a>
+      <a href="/trust/">Trust</a>
+      <a href="/privacy/website/">Website privacy</a>
+      <a href="/privacy/">App privacy policies</a>
     </span>
   </div>
 </footer>
 
-<script src="/assets/main.js?v=5" defer></script>
+<script src="/assets/main.js?v=7" defer></script>
 </body>
 </html>

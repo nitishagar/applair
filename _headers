@@ -6,16 +6,37 @@
   Strict-Transport-Security: max-age=31536000; includeSubDomains; preload
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
 
-# CSP for HTML (no third-party resources on this site)
-/*.html
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'
+# Content-Security-Policy for every page. (This used to sit on /*.html, which
+# never matches clean URLs such as / or /lab/, so no page was sending it.)
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'self'; frame-ancestors 'self'
+
+# The gym proof of concept uses inline styles and scripts.
+/gym/*
+  ! Content-Security-Policy
+
+# Only the pages with protected forms may load Cloudflare Turnstile.
+/lab/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'self'; frame-ancestors 'self'
+/book/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; base-uri 'self'; form-action 'self'; frame-ancestors 'self'
+
+# Markdown copies are for AI tools. The HTML page is the one to list in search.
+/*.md
+  Content-Type: text/markdown; charset=utf-8
+  X-Robots-Tag: noindex
 
 # Short cache for static assets (filenames are not content-hashed, so
 # `immutable` would freeze updates out of cache for the TTL).
 /assets/style.css
   Cache-Control: public, max-age=300, must-revalidate
 
-/assets/main.js
+/assets/*.js
+  Cache-Control: public, max-age=300, must-revalidate
+
+/assets/lab.css
   Cache-Control: public, max-age=300, must-revalidate
 
 /assets/logo.svg
@@ -37,6 +58,9 @@
   Cache-Control: public, max-age=3600, must-revalidate
 
 /apple-touch-icon.png
+  Cache-Control: public, max-age=3600, must-revalidate
+
+/assets/work/*
   Cache-Control: public, max-age=3600, must-revalidate
 
 /assets/apps/*

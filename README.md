@@ -1,32 +1,60 @@
 # applair.in
 
-Source for **[applair.in](https://applair.in)** — the AppLair consulting site and
-the privacy policies for Android apps published under AppLair.
+Source for **[applair.in](https://applair.in)**: the AppLair studio site, the AI
+Lab demos, and the privacy policies for apps published under AppLair.
 
-- Landing page: `/`
-- Services: `/services/mobile-app-development/` · `/services/shopify-app-development/` · `/services/woocommerce-development/` · `/services/website-development/`
-- Case studies: `/work/dualunit/` · `/work/priceanchor/` · `/work/cod-rulebook/` · `/work/uro-care/`
-- Privacy policies: `/privacy/`
-  - cape: `/privacy/cape/` · `/privacy/cape/data-safety`
+- `/` home · `/lab/` six live demos · `/book/` free call
+- `/services/<offer>/` five offers, plus four older platform pages
+- `/for/clinics/` · `/for/shopify-brands/` · `/for/woocommerce-india/`
+- `/work/…` case studies · `/blog/…` posts · `/trust/` · `/privacy/…`
 
-## Stack
+## Changing the site
 
-Plain static HTML, CSS, and a few lines of JS. No build step.
-Deployed on **Cloudflare Pages** with custom domain `applair.in`.
-
-## Local preview
+Offers, the booking link, the founding-client banner and the "who builds this"
+section are all set in **`site/config.mjs`**. Copy for generated pages is in
+`site/pages/`.
 
 ```sh
-python3 -m http.server 8000
-# or
-npx wrangler pages dev .
+npm run build   # rewrites pages, Markdown copies, sitemap, llms.txt, assistant index
+npm test        # 50-odd tests, no dependencies; also fails if a build was forgotten
 ```
 
-Then visit <http://localhost:8000/>.
+The output is committed, so Cloudflare Pages needs no build command. Pages not
+listed in `site/build.mjs` (apps, privacy policies, older service pages) are
+edited by hand. The build only updates their header, footer and asset version.
+After changing CSS or JS, raise `ASSET_V` in `site/config.mjs`.
 
-Note: `_headers` and `_redirects` are applied by Cloudflare Pages at the
-edge and will **not** take effect under `python -m http.server`.
-Use `npx wrangler pages dev .` if you want to exercise them locally.
+## Running it locally
+
+```sh
+npm run db:local                  # once: creates two local test databases
+npm run dev -- --port 8799        # the site, demos and database at localhost:8799
+node test/e2e.mjs                 # optional browser test, needs Playwright
+```
+
+`python3 -m http.server` also works for looking at pages, but has no demos,
+headers or redirects.
+
+## The demo API
+
+`functions/` holds two thin Pages Functions that call `worker/`.
+
+| Endpoint | What it does | Needs |
+|---|---|---|
+| `POST /api/audit` | Website check | nothing |
+| `POST /api/agent` | Inbox agent | nothing; `AI` + `DB` for AI mode |
+| `POST /api/ask` | Assistant over our own pages | nothing; `AI` + `DB` for AI mode |
+| `POST /api/data/ask` | Questions about the sample orders | nothing for the four examples; `AI` + `DB` + `ORDERS_DB` for free questions |
+| `GET/POST /api/board` | Request board | nothing; `DB` to share it between visitors |
+| `POST /api/report`, `/lab/r/<id>` | Saved reports, 30 days | `DB` |
+| `POST /api/lead` | Call requests, emailed reports | `DB` + `TURNSTILE_SECRET` + `LEAD_WEBHOOK_URL` |
+| `POST /api/event`, `GET /api/stats` | Anonymous daily totals, owner's view | `DB`; `STATS_TOKEN` to read |
+
+Anything that costs money or stores something is off until its binding exists.
+
+## Switching features on
+
+See **[docs/owner-checklist.md](docs/owner-checklist.md)**.
 
 ## Deployment — Cloudflare Pages
 
@@ -37,12 +65,12 @@ Project settings:
 - **Project name:** `applair`
 - **Production branch:** `main`
 - **Framework preset:** None
-- **Build command:** _(none — static site)_  or `npx wrangler deploy`
+- **Build command:** _(none: the built files are committed)_
 - **Build output directory:** `.`
 
 Configuration files:
 
-- `wrangler.jsonc` — Wrangler config (static asset directory).
+- `wrangler.jsonc` — only for a possible later move to Workers. Pages ignores it.
 - `_headers` — security headers (HSTS, CSP, X-Frame-Options) + cache rules.
 - `_redirects` — clean-URL rules and legacy path fallbacks.
 - `404.html` — branded not-found page.

@@ -1,0 +1,19 @@
+# Keep server code, tests and repo files out of the public static assets.
+worker/
+functions/
+site/
+test/
+docs/
+scripts/
+migrations/
+migrations-orders/
+.git/
+.github/
+.wrangler/
+node_modules/
+wrangler.jsonc
+wrangler.local.jsonc
+package.json
+README.md
+.assetsignore
+.gitignore
