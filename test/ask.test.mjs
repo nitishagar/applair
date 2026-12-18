@@ -16,7 +16,7 @@ const CASES = [
   ["Do you train AI on my data?", "/trust/", "never use your data"],
   ["What does COD Rulebook do?", "/work/cod-rulebook/", "COD"],
   ["What is your phone number?", "/book/", null],
-  ["What do you store about me?", ["/privacy/website/", "/trust/"], null],
+  ["What do you store about me?", "/privacy/website/", "cookies"],
   ["Do you do SEO?", ["/services/ai-ready-websites/", "/services/website-development/"], null],
   // Our pages don't say, so the only right answer is "I didn't find that".
   ["Who is the owner?", null, null],

@@ -66,7 +66,7 @@ export async function ask(env, question, { ipKey }) {
   const q = String(question || "").trim().slice(0, 300);
   if (q.length < 3) throw new Error("Type a question first.");
   // "Store" is a shop on our pages, except in "what do you store about me?".
-  const hits = search(q.replace(/\b(you|we|applair) (store|keep|save)\b/i, "$1 stored data privacy"));
+  const hits = search(q.replace(/\b(you|we|applair) (store|keep|save)\b/i, "cookies personal details website privacy"));
   if (!hits.length) return { mode: "pages", answered: false, answer: REFUSE, sources: [] };
   // One link per page, named after its best-matching section.
   const sources = hits.filter((h, i) => hits.findIndex((x) => x.url === h.url) === i)
