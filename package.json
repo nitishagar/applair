@@ -1,0 +1,9 @@
+{
+  "name": "applair-site",
+  "private": true,
+  "type": "module",
+  "description": "applair.in static site plus the /api demo worker. No dependencies.",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}

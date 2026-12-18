@@ -28,6 +28,27 @@ Note: `_headers` and `_redirects` are applied by Cloudflare Pages at the
 edge and will **not** take effect under `python -m http.server`.
 Use `npx wrangler pages dev .` if you want to exercise them locally.
 
+## AI Lab (`/lab/`) and the demo API
+
+`/lab/` has three live demos. The page is static; `/api/*` is served by
+`worker/index.js` (Workers with static assets) or by `functions/api/[[path]].js`
+(Pages Functions). Both call the same handler.
+
+| Endpoint | What it does | Cost |
+|---|---|---|
+| `POST /api/audit` | Fetches one public https page plus robots.txt, llms.txt, sitemap.xml and sorts findings into fix first / plan next / fine for now | Free: no AI call; answers cached 15 min at the edge |
+| `GET /api/agent/samples`, `POST /api/agent` | Inbox triage agent over a fake CRM, stops for human approval, never sends | Rules mode is free. AI mode runs only when the `AI` and `DB` bindings exist, inside a daily budget |
+| `GET /api/health` | Which optional bindings are present | Free |
+
+The data demo runs entirely in the browser; CSVs never leave the device.
+
+Guards: https-only targets, no IPs or private names, every redirect re-checked,
+8 s timeout, 1.5 MB cap; optional Turnstile (`TURNSTILE_SECRET`); per-visitor and
+daily AI budgets kept in D1 (`AGENT_RUNS_PER_VISITOR`, default 5;
+`AGENT_RUNS_PER_DAY`, default 100). With no D1 binding, AI stays off.
+
+Tests: `npm test` (Node 20+, no dependencies).
+
 ## Deployment — Cloudflare Pages
 
 The site is served by Cloudflare Pages from this repository's `main` branch.
