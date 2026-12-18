@@ -26,7 +26,9 @@ jobs:
         with:
           node-version: 22
       - run: |
-          npx -y wrangler@4 pages dev . --port 8799 >server.log 2>&1 &
+          # The log must sit outside the repo: wrangler reloads on every change in it.
+          log="$RUNNER_TEMP/server.log"
+          npx -y wrangler@4 pages dev . --port 8799 >"$log" 2>&1 &
           for i in $(seq 60); do curl -sf -m 5 http://localhost:8799/api/health && break; sleep 2; done
-          curl -sf -m 10 http://localhost:8799/api/health || { tail -40 server.log; exit 1; }
-          timeout 240 npx -y @lumen-seo/cli@0.3.0 audit http://localhost:8799/ --allow-private --canonical-origin https://applair.in --max-pages 80 || { tail -20 server.log; exit 1; }
+          curl -sf -m 10 http://localhost:8799/api/health || { tail -40 "$log"; exit 1; }
+          timeout 240 npx -y @lumen-seo/cli@0.3.0 audit http://localhost:8799/ --allow-private --canonical-origin https://applair.in --max-pages 80 || { tail -20 "$log"; exit 1; }
