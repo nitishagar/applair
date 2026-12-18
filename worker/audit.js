@@ -85,6 +85,19 @@ export async function runAudit(rawUrl, { fetchImpl = fetch } = {}) {
   if (!h.get("content-security-policy")) add("later", "Security", "No Content-Security-Policy", "Header not sent", "Add a CSP once you know which scripts the site needs.");
   if (!h.get("x-content-type-options")) add("later", "Security", "nosniff header is missing", "No X-Content-Type-Options", "Send X-Content-Type-Options: nosniff.");
 
+  // Is the page allowed in search at all? A stray noindex or a canonical that
+  // points at a dead address hides a site without anyone noticing.
+  const robotsHeader = h.get("x-robots-tag") || "";
+  const robotsMeta = metaContent(html, "robots");
+  if (/\b(noindex|none)\b/i.test(robotsHeader)) add("fix", "Search basics", "The server tells Google not to list this page", `X-Robots-Tag: ${robotsHeader.slice(0, 80)}`, "Remove the noindex header, unless you want this page hidden.");
+  else if (/\b(noindex|none)\b/i.test(robotsMeta)) add("fix", "Search basics", "The page tells Google not to list it", `<meta name="robots" content="${robotsMeta.slice(0, 80)}">`, "Remove the noindex tag, unless you want this page hidden.");
+
+  const canonical = linkHref(html, "canonical");
+  if (canonical) {
+    const c = await checkCanonical(canonical, page.url, fetchImpl);
+    if (c.level) add(c.level, "Search basics", c.title, c.evidence, c.fix);
+  }
+
   // robots.txt and AI agents.
   let agents = [];
   if (!robots.ok) {
@@ -97,7 +110,18 @@ export async function runAudit(rawUrl, { fetchImpl = fetch } = {}) {
     if (blockedSearch.length) add("next", "AI readability", "Some AI search crawlers are blocked", blockedSearch.join(", "), "If you want to be cited in AI answers, allow these search crawlers. This is your choice.");
     if (!/^\s*sitemap:/im.test(robots.body)) add("later", "Search basics", "robots.txt doesn't list a sitemap", "No Sitemap: line", "Add Sitemap: https://yourdomain/sitemap.xml");
   }
-  if (!sitemap.ok) add("next", "Search basics", "No sitemap.xml at the usual address", `GET /sitemap.xml → ${sitemap.status || "no answer"}`, "Publish a sitemap so new pages are found quickly.");
+  // Many sites (WordPress, for one) keep it elsewhere and name it in robots.txt.
+  const listed = ((robots.ok && robots.body.match(/^\s*sitemap:\s*(\S+)/im)) || [])[1];
+  let haveSitemap = sitemap.ok;
+  if (!haveSitemap) {
+    const tries = listed ? [listed] : ["/sitemap_index.xml", "/wp-sitemap.xml"];
+    for (const t of tries) {
+      let u;
+      try { u = safeTargetUrl(new URL(t, origin).toString()); } catch { continue; }
+      if ((await side(u, fetchImpl)).ok) { haveSitemap = true; break; }
+    }
+  }
+  if (!haveSitemap) add("next", "Search basics", "No sitemap found", `${listed ? listed.slice(0, 120) : "/sitemap.xml and two other usual addresses"} → no sitemap`, "Publish a sitemap so new pages are found quickly.");
   if (llms.ok && /^#\s+\S/m.test(llms.body)) add("ok", "AI readability", "llms.txt is published", "Starts with a # heading");
   else add("later", "AI readability", "No llms.txt", `GET /llms.txt → ${llms.status || "no answer"}`, "Optional: a short Markdown summary of the site for AI tools. Cheap to add, small effect so far.");
 
@@ -118,6 +142,21 @@ export async function runAudit(rawUrl, { fetchImpl = fetch } = {}) {
     agents,
     offer: suggestOffer(counts, words, scripts),
   };
+}
+
+async function checkCanonical(href, pageUrl, fetchImpl) {
+  let c;
+  try { c = new URL(href, pageUrl); } catch {
+    return { level: "next", title: "The canonical link isn't a valid address", evidence: href.slice(0, 120), fix: "Point rel=canonical at this page's own address." };
+  }
+  if (c.hostname.replace(/^www\./, "") === pageUrl.hostname.replace(/^www\./, "")) return {};
+  let status = 0;
+  try {
+    status = (await boundedFetch(safeTargetUrl(c.toString()), { fetchImpl, timeoutMs: 5000, maxBytes: 20_000, maxRedirects: 2 })).status;
+  } catch { /* unreachable: status stays 0 */ }
+  const evidence = `canonical → ${c.toString().slice(0, 120)} (${status || "no answer"})`;
+  if (status < 200 || status >= 400) return { level: "fix", title: "The page points Google at an address that doesn't load", evidence, fix: "Change rel=canonical to this page's own address." };
+  return { level: "next", title: "The page names a different site as the original", evidence, fix: "If this domain is the main one, point rel=canonical here." };
 }
 
 function suggestOffer(counts, words, scripts) {
@@ -193,6 +232,11 @@ function metaContent(html, name) {
   const re = new RegExp(`<meta[^>]+name=["']${name}["'][^>]*>`, "i");
   const tag = (html.match(re) || [])[0] || "";
   return match1(tag, /content=["']([^"']*)["']/i);
+}
+
+function linkHref(html, rel) {
+  const tag = (html.match(new RegExp(`<link[^>]+rel=["']?${rel}\\b[^>]*>`, "i")) || [])[0] || "";
+  return match1(tag, /href=["']([^"']*)["']/i);
 }
 
 function metaProperty(html, prop) {

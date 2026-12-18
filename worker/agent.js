@@ -10,9 +10,8 @@
 //   budget kept in D1. Used only when both env.AI and env.DB exist.
 // - "rules": keyword rules and templates. Free, deterministic, always on.
 
-import { takeBudget } from "./guard.js";
-
-export const MODEL = "@cf/meta/llama-3.1-8b-instruct";
+import { takeBoth } from "./guard.js";
+import { runModel, SMALL_MODEL } from "./ai.js";
 
 const CRM = {
   "asha@example.com": { name: "Asha", tier: "repeat", orders: [{ id: "A-1042", total: 38, status: "shipped", carrier_eta_days: 2 }] },
@@ -42,9 +41,8 @@ export async function runTriage({ from, text }, env = {}, { ipKey = "anon" } = {
 
   let mode = "rules";
   if (env.AI && env.DB) {
-    const perVisitor = await takeBudget(env, `agent:${ipKey}`, Number(env.AGENT_RUNS_PER_VISITOR || 5));
-    const global = perVisitor && (await takeBudget(env, "agent:all", Number(env.AGENT_RUNS_PER_DAY || 100)));
-    if (global) mode = "ai";
+    const granted = await takeBoth(env, "agent", ipKey, Number(env.AGENT_RUNS_PER_VISITOR || 5), Number(env.AGENT_RUNS_PER_DAY || 100));
+    if (granted) mode = "ai";
   }
 
   // 1. Classify.
@@ -83,7 +81,7 @@ export async function runTriage({ from, text }, env = {}, { ipKey = "anon" } = {
 
   return {
     mode,
-    model: mode === "ai" ? MODEL : null,
+    model: mode === "ai" ? env.AI_MODEL || SMALL_MODEL : null,
     classification: cls,
     plan,
     draft,
@@ -155,14 +153,14 @@ export function guardrails(draft, plan, order) {
 }
 
 async function classifyAI(env, message) {
-  const r = await env.AI.run(MODEL, {
+  const out = await runModel(env, env.AI_MODEL || SMALL_MODEL, {
     max_tokens: 60,
     messages: [
       { role: "system", content: "Classify a customer message for a small online shop. Answer with JSON only: {\"intent\": one of refund|order_status|sales_lead|bug_report|other, \"urgency\": low|medium|high, \"sentiment\": neutral|upset|happy}." },
       { role: "user", content: message },
     ],
   });
-  const j = JSON.parse(String(r.response || "").match(/\{[\s\S]*\}/)[0]);
+  const j = JSON.parse(out.match(/\{[\s\S]*\}/)[0]);
   const intents = ["refund", "order_status", "sales_lead", "bug_report", "other"];
   if (!intents.includes(j.intent)) return null;
   return { intent: j.intent, urgency: ["low", "medium", "high"].includes(j.urgency) ? j.urgency : "medium", sentiment: String(j.sentiment || "neutral").slice(0, 12) };
@@ -170,13 +168,12 @@ async function classifyAI(env, message) {
 
 async function draftAI(env, message, customer, order, plan) {
   const facts = JSON.stringify({ customer: customer ? { name: customer.name } : null, order, allowedActions: plan.actions, needsPerson: plan.needsPerson });
-  const r = await env.AI.run(MODEL, {
+  const out = await runModel(env, env.AI_MODEL || SMALL_MODEL, {
     max_tokens: 140,
     messages: [
       { role: "system", content: "You write short, warm replies for a small shop. Use only the facts given. Never offer money or dates beyond allowedActions. If needsPerson is true, say the owner will reply today and offer nothing else. Under 70 words. Reply text only." },
       { role: "user", content: `Facts: ${facts}\n\nCustomer message: ${message}` },
     ],
   });
-  const out = String(r.response || "").trim();
   return out ? out.slice(0, 600) : null;
 }

@@ -85,41 +85,60 @@ async function readCapped(res, maxBytes) {
   return new TextDecoder("utf-8", { fatal: false }).decode(all);
 }
 
-/** Verifies a Turnstile token when TURNSTILE_SECRET is set. */
-export async function checkTurnstile(env, token, ip, fetchImpl = fetch) {
+/**
+ * Verifies a Turnstile token when TURNSTILE_SECRET is set. Fails closed on a
+ * missing token, a network error, the wrong action, or an unexpected hostname.
+ * TURNSTILE_HOSTNAMES is a comma-separated list of the site's own hostnames;
+ * TURNSTILE_TEST=1 skips the action and hostname match for Cloudflare's
+ * published test keys, and must never be set in production.
+ */
+export async function checkTurnstile(env, token, ip, action, fetchImpl = fetch) {
   if (!env || !env.TURNSTILE_SECRET) return { ok: true, skipped: true };
-  if (!token) return { ok: false };
-  const form = new FormData();
-  form.append("secret", env.TURNSTILE_SECRET);
-  form.append("response", String(token).slice(0, 2048));
-  if (ip) form.append("remoteip", ip);
+  if (typeof token !== "string" || !token || token.length > 2048) return { ok: false };
+  const hosts = String(env.TURNSTILE_HOSTNAMES || "applair.in").split(",").map((h) => h.trim()).filter(Boolean);
+  const form = new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: token });
+  if (ip) form.set("remoteip", ip);
   try {
-    const r = await fetchImpl("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: form });
+    const r = await fetchImpl("https://challenges.cloudflare.com/turnstile/v0/siteverify", {
+      method: "POST", body: form, signal: AbortSignal.timeout(10_000),
+    });
+    if (!r.ok) return { ok: false };
     const j = await r.json();
-    return { ok: !!j.success };
+    if (j.success !== true) return { ok: false };
+    if (env.TURNSTILE_TEST === "1") return { ok: true };
+    return { ok: j.action === action && hosts.includes(j.hostname) };
   } catch {
     return { ok: false };
   }
 }
 
+export const today = () => new Date().toISOString().slice(0, 10);
+
 /**
- * Daily budget kept in D1. Returns true if the unit was granted.
- * With no DB binding it grants nothing, so paid features stay off.
+ * Daily budget kept in D1 (table in migrations/0001_usage.sql). Returns true
+ * if the unit was granted. With no DB binding, or on any error, it grants
+ * nothing, so features that cost money or storage stay off.
  */
 export async function takeBudget(env, key, limit) {
   if (!env || !env.DB) return false;
-  const day = new Date().toISOString().slice(0, 10);
+  const day = today();
   try {
-    await env.DB.prepare(
-      "CREATE TABLE IF NOT EXISTS usage (day TEXT NOT NULL, key TEXT NOT NULL, n INTEGER NOT NULL DEFAULT 0, PRIMARY KEY (day, key))"
-    ).run();
     const row = await env.DB.prepare(
       "INSERT INTO usage (day, key, n) VALUES (?1, ?2, 1) ON CONFLICT(day, key) DO UPDATE SET n = n + 1 RETURNING n"
     ).bind(day, key).first();
+    if (row && row.n === 1) {
+      const old = new Date(Date.now() - 7 * 864e5).toISOString().slice(0, 10);
+      await env.DB.prepare("DELETE FROM usage WHERE day < ?1").bind(old).run();
+    }
     return !!row && row.n <= limit;
   } catch {
     return false;
   }
+}
+
+/** Per-visitor budget first, then the shared one, so one visitor can't drain it. */
+export async function takeBoth(env, name, ipKey, perVisitor, perDay) {
+  return (await takeBudget(env, `${name}:${ipKey}`, perVisitor)) && (await takeBudget(env, `${name}:all`, perDay));
 }
 
 export function json(data, status = 200, extra = {}) {
