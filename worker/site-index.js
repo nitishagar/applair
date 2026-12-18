@@ -58,7 +58,7 @@ export const SECTIONS = [
   "url": "/services/ai-ready-websites/",
   "page": "AI-ready websites",
   "heading": "What's included",
-  "text": "Pages written in plain words, in English, Hindi or both. WhatsApp, phone and booking links where people look for them. The details Google and AI assistants need: titles, sitemap, business information, readable text. Phone-first design, tested with a screen reader in mind. Hosting set up in your own account"
+  "text": "Pages written in plain words, in English, Hindi or both. WhatsApp, phone and booking links where people look for them. The details Google and AI assistants need: titles, sitemap, business information, readable text. Designed for phones first, and easy to use with a screen reader. Hosting set up in your own account"
  },
  {
   "url": "/services/ai-ready-websites/",

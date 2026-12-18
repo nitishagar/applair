@@ -812,3 +812,6 @@ a.card .more {
   .case-grid, .offer-grid { grid-template-columns: 1fr; }
   .check-row .btn, .closing .btn { width: 100%; justify-content: center; }
 }
+
+.doc .crumbs { padding-left: 0; }
+.doc .card img { width: calc(100% + 48px); max-width: none; height: auto; margin: -28px -24px 18px; border-radius: var(--radius) var(--radius) 0 0; }
