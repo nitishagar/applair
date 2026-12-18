@@ -42,7 +42,7 @@ ${foundingBanner()}
     <div class="lab-out" id="audit-out" aria-live="polite"></div>
     ${ts("report")}
     ${ts("lead")}
-    <p class="lab-note">We don't store the result unless you press Save. Want it fixed? See <a href="/services/ai-ready-websites/">AI-ready websites</a>.</p>
+    <p class="lab-note">We don't store the result unless you press Save. Want it fixed? See <a href="/services/ai-ready-websites/">AI-ready websites</a>. Related reading: <a href="/blog/what-ai-assistants-see/">what AI assistants see when they read your website</a>.</p>
   </div>
   </section>
 

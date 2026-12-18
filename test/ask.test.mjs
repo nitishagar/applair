@@ -15,6 +15,11 @@ const CASES = [
   ["Have you built websites for doctors?", ["/for/clinics/", "/work/uro-care/", "/work/sk-health/"], "Dr."],
   ["Do you train AI on my data?", "/trust/", "never use your data"],
   ["What does COD Rulebook do?", "/work/cod-rulebook/", "COD"],
+  ["What is your phone number?", "/book/", null],
+  ["Do you do SEO?", ["/services/ai-ready-websites/", "/services/website-development/"], null],
+  // Our pages don't say, so the only right answer is "I didn't find that".
+  ["Who is the owner?", null, null],
+  ["What is your refund policy?", null, null],
   ["What is the capital of France?", null, null],
   ["Write me a poem about the sea", null, null],
   ["Who won the cricket world cup?", null, null],

@@ -8,7 +8,7 @@ Six small, working demos of what we build. They're free and need no sign-up. If 
 
 We open one page the way a search engine would, along with three small files search engines look for. You get a list sorted by what to fix first.
 
-We don't store the result unless you press Save. Want it fixed? See [AI-ready websites](https://applair.in/services/ai-ready-websites/).
+We don't store the result unless you press Save. Want it fixed? See [AI-ready websites](https://applair.in/services/ai-ready-websites/). Related reading: [what AI assistants see when they read your website](https://applair.in/blog/what-ai-assistants-see/).
 
 ## Find the mistakes in a spreadsheet before you trust the chart
 

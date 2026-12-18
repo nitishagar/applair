@@ -8,7 +8,7 @@ What only you can decide or switch on. The site works without any of it.
 - [ ] **Copy.** Read `/`, `/trust/` and the four blog posts. The trust page makes promises: clients own the code and accounts, and you never train AI on their data.
 - [ ] **Hindi.** Read the Hindi section on `/for/clinics/`.
 - [ ] **The doctors.** Make sure Dr. Keshav Agarwal and Dr. Sanjeev Agarwal are happy to be named, with a screenshot of their site.
-- [ ] **SK Health.** Its live site tells Google not to list it (`X-Robots-Tag: noindex`), and its canonical address and sitemap point to `skhealth.github.io`, which doesn't load. Fix that first: we link to it as proof, and our own checker flags both.
+- [ ] **Client sites.** Run the Lab's check on every site we link to as proof, and fix what it finds first. Prospects will do the same.
 
 ## Edit `site/config.mjs`, then `npm run build`
 
@@ -39,6 +39,7 @@ Then open the `applair` Pages project → **Settings**, and redeploy after each 
 | `AI` | Workers AI binding | AI mode for the agent, assistant and data questions |
 | `AI_GATEWAY_ID` | Variable | Caching and rate limits. Create the gateway first |
 | `TURNSTILE_SITEKEY`, `TURNSTILE_SECRET` | Variable, secret | Human check. Add both together, or every demo is refused. Use a managed widget for `applair.in` |
+| `TURNSTILE_HOSTNAMES` | Variable | Only if a form runs somewhere other than `applair.in` or `www.applair.in`. For previews, set it in the Preview environment to the preview's hostname |
 | `LEAD_WEBHOOK_URL` | Secret | Call requests and emailed reports, with an alert to you. Any URL that accepts `{"text": "…"}`, such as a Slack webhook |
 | `STATS_TOKEN` | Secret | `/api/stats`. Use a long random value |
 | `IP_SALT` | Secret | Makes the daily visitor codes impossible to guess. Use a long random value |

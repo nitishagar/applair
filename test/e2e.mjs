@@ -13,6 +13,8 @@ const TURNSTILE = process.env.E2E_TURNSTILE === "1";
 const CHECK = process.env.E2E_SITE || "uro-care.com";
 const PAGES = ["/", "/lab/", "/book/", "/trust/", "/for/clinics/", "/for/shopify-brands/", "/for/woocommerce-india/", "/services/ai-ready-websites/", "/services/agentic-workflows/", "/services/website-development/", "/work/uro-care/", "/work/sk-health/", "/work/dualunit/", "/blog/", "/blog/what-ai-assistants-see/", "/privacy/website/", "/privacy/cape/", "/apps/cape/"];
 
+const health = await (await fetch(BASE + "/api/health")).json();
+console.log("features on:", JSON.stringify(health));
 const browser = await chromium.launch();
 for (const [name, viewport] of [["phone", { width: 390, height: 844 }], ["desktop", { width: 1280, height: 900 }]]) {
   const ctx = await browser.newContext({ viewport, hasTouch: name === "phone", reducedMotion: "reduce" });
@@ -36,15 +38,19 @@ for (const [name, viewport] of [["phone", { width: 390, height: 844 }], ["deskto
   await page.click(".hero .check-form button");
   await page.waitForSelector(".audit-score", { timeout: 60000 });
   await shot("audit", false);
-  await page.click("text=Save and share this report");
-  const link = page.locator('a[href^="/lab/r/"]');
-  await link.waitFor({ timeout: 60000 });
-  const href = await link.getAttribute("href");
-  const rep = await page.goto(BASE + href);
-  assert.equal(rep.status(), 200);
-  assert.match(rep.headers()["x-robots-tag"], /noindex/);
-  await shot("report");
-  await page.click("text=Talk through these findings");
+  if (health.reports) {
+    await page.click("text=Save and share this report");
+    const link = page.locator('a[href^="/lab/r/"]');
+    await link.waitFor({ timeout: 60000 });
+    const rep = await page.goto(BASE + (await link.getAttribute("href")));
+    assert.equal(rep.status(), 200);
+    assert.match(rep.headers()["x-robots-tag"], /noindex/);
+    await shot("report");
+    await page.click("text=Talk through these findings");
+  } else {
+    await page.click("#audit-out >> text=Talk it through");
+  }
+  await page.waitForURL(/\/book\//);
   assert.match(await page.inputValue("#b-site"), new RegExp(CHECK.replace(".", "\\.")));
   assert.match(await page.inputValue("#b-note"), /website check/);
 

@@ -9,14 +9,13 @@ import { takeBoth } from "./guard.js";
 import { runModel, SMALL_MODEL } from "./ai.js";
 import { SECTIONS } from "./site-index.js";
 
-const STOP = new Set("a an and are as at be by can could do does for from give has have how i in is it its me my of on or our please show tell that the their them there they this to us was we what when where which who will with would you your about any much many take takes does get got number need want applair ive im".split(" "));
+const STOP = new Set("ai a an and are as at be by can could do does for from give has have how i in is it its me my of on or our please show tell that the their them there they this to us was we what when where which who will with would you your about any much many take takes does get got number need want applair ive im".split(" "));
 // Buyers' words on the left, our pages' words on the right.
-const SYN = { cost: "price", costs: "price", prices: "price", pricing: "price", charge: "price", fee: "price", fees: "price", budget: "price", site: "website", sites: "website", websites: "website", webpage: "website", doctor: "clinic", doctors: "clinic", hospital: "clinic", clinics: "clinic", chatbot: "assistant", bot: "assistant", assistants: "assistant", agents: "agent", agentic: "agent", spreadsheets: "spreadsheet", excel: "spreadsheet", dashboards: "dashboard", timeline: "time", long: "time", weeks: "time", week: "time", duration: "time", meeting: "call", phone: "call", contact: "call", talk: "call", email: "call", booking: "booking", apps: "app", application: "app", applications: "app", examples: "work", portfolio: "work", projects: "work", clients: "work", built: "work", shipped: "work", privacy: "data", train: "training", trained: "training", shop: "store", stores: "store", own: "own" };
+const SYN = { cost: "price", costs: "price", prices: "price", pricing: "price", charge: "price", fee: "price", fees: "price", budget: "price", seo: "website", google: "website", site: "website", sites: "website", websites: "website", webpage: "website", doctor: "clinic", doctors: "clinic", hospital: "clinic", clinics: "clinic", chatbot: "assistant", bot: "assistant", assistants: "assistant", agents: "agent", agentic: "agent", spreadsheets: "spreadsheet", excel: "spreadsheet", dashboards: "dashboard", timeline: "time", long: "time", weeks: "time", week: "time", duration: "time", meeting: "call", phone: "call", contact: "call", talk: "call", email: "call", booking: "booking", apps: "app", application: "app", applications: "app", examples: "work", portfolio: "work", projects: "work", clients: "work", built: "work", shipped: "work", privacy: "data", safely: "safe", safety: "safe", secure: "safe", security: "safe", train: "training", trained: "training", shop: "store", stores: "store", own: "own" };
 
 const singular = (w) => (w.length > 3 && /[^s]s$/.test(w) ? w.slice(0, -1) : w);
-// For price and time questions the offer page wins. Posts mention everything,
-// so they rank last unless nothing else fits.
-const weight = (url, q) => (/^\/services\/(ai|business|data|agentic)/.test(url) && (q.includes("price") || q.includes("time")) ? 1.5 : /^\/blog\//.test(url) ? 0.5 : 1);
+// For price and time questions the offer page wins. Privacy small print ranks low.
+const weight = (url, q) => (/^\/services\/(ai|business|data|agentic)/.test(url) && (q.includes("price") || q.includes("time")) ? 1.5 : /^\/services\//.test(url) ? 1.15 : /^\/privacy\//.test(url) ? 0.5 : 1);
 
 export function terms(text) {
   return (String(text).toLowerCase().replace(/[’']/g, "").match(/[a-z0-9$]+/g) || []).filter((w) => w.length > 1 && !STOP.has(w)).map((w) => (/^\$\d/.test(w) ? "price" : SYN[w] || SYN[singular(w)] || singular(w)));
@@ -30,7 +29,7 @@ const INDEX = SECTIONS.map((s) => {
   add(terms(s.page), 3);
   let len = 0;
   tf.forEach((n) => { len += n; });
-  return { s, tf, len };
+  return { s, tf, len, main: new Set([...terms(s.heading), ...terms(s.page)]) };
 });
 const AVG = INDEX.reduce((a, d) => a + d.len, 0) / INDEX.length;
 const DF = new Map();
@@ -44,14 +43,20 @@ export function search(question, k = 3) {
   return INDEX.map((d) => {
     let score = 0;
     let covered = 0;
+    let matched = 0;
     q.forEach((t) => {
       const f = d.tf.get(t);
       if (!f) return;
       covered += idf(t);
+      matched++;
       score += idf(t) * ((f * 2.2) / (f + 1.2 * (0.25 + 0.75 * (d.len / AVG))));
     });
-    return { ...d.s, score: score * weight(d.s.url, q), coverage: covered / total };
-  }).filter((d) => d.coverage >= 0.5).sort((a, b) => b.score * b.coverage - a.score * a.coverage).slice(0, k);
+    return { ...d.s, tf: d.tf, score: score * weight(d.s.url, q), coverage: covered / total, sure: matched >= 2 || (q.length === 1 && d.main.has(q[0])) };
+  })
+    // One shared word isn't an answer, unless it's what the section is about.
+    .filter((d) => d.sure && d.coverage >= 0.5)
+    // Asked about price or time? Then the section has to mention it.
+    .filter((d) => ["price", "time"].every((t) => !q.includes(t) || d.tf.has(t))).sort((a, b) => b.score * b.coverage - a.score * a.coverage).slice(0, k);
 }
 
 const REFUSE = "I can only answer from AppLair's own pages, and I didn't find that there. A free call is the quickest way to get an answer.";

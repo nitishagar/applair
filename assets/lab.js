@@ -487,11 +487,10 @@
           const ul = el("ul", "sources");
           r.sources.forEach((s) => { const li = el("li"); const a = el("a", null, s.title); a.href = s.url; li.appendChild(a); ul.appendChild(li); });
           box.appendChild(ul);
-        } else {
-          const row = el("div", "lab-row");
-          row.appendChild(bookLink("Ask us on a free call →"));
-          box.appendChild(row);
         }
+        const row = el("div", "lab-row");
+        row.appendChild(bookLink("Ask us on a free call →"));
+        box.appendChild(row);
         askOut.appendChild(box);
       } catch (err) { fail(askOut, err.message); }
       setBusy(askForm, false);

@@ -82,3 +82,10 @@ test("our own website check scores applair.in at 90 or more", async () => {
     assert.ok(r.score >= 90, `${p}: ${r.score} ${JSON.stringify(r.findings.filter((x) => x.level !== "ok"))}`);
   }
 });
+
+test("every blog post is linked from the Lab", () => {
+  const lab = html.get("lab/index.html");
+  const posts = files.filter((f) => /^blog\/.+\/index\.html$/.test(f));
+  assert.equal(posts.length, 4);
+  for (const f of posts) assert.ok(lab.includes(`href="/${f.replace("index.html", "")}"`), f);
+});

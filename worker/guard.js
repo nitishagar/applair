@@ -95,7 +95,7 @@ async function readCapped(res, maxBytes) {
 export async function checkTurnstile(env, token, ip, action, fetchImpl = fetch) {
   if (!env || !env.TURNSTILE_SECRET) return { ok: true, skipped: true };
   if (typeof token !== "string" || !token || token.length > 2048) return { ok: false };
-  const hosts = String(env.TURNSTILE_HOSTNAMES || "applair.in").split(",").map((h) => h.trim()).filter(Boolean);
+  const hosts = String(env.TURNSTILE_HOSTNAMES || "applair.in,www.applair.in").split(",").map((h) => h.trim()).filter(Boolean);
   const form = new URLSearchParams({ secret: env.TURNSTILE_SECRET, response: token });
   if (ip) form.set("remoteip", ip);
   try {
