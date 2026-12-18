@@ -1,0 +1,9 @@
+{
+  "protocol_version": "1.0",
+  "organization": {
+    "name": "AppLair",
+    "domain": "applair.in",
+    "logo_uri": "https://applair.in/favicon.svg"
+  },
+  "web": {}
+}

@@ -41,3 +41,7 @@
 
 /assets/apps/*
   Cache-Control: public, max-age=3600, must-revalidate
+
+# Personal Agent Protocol discovery (hourly freshness for agent clients)
+/.well-known/poppy.json
+  Cache-Control: public, max-age=3600
