@@ -8,7 +8,7 @@ This page covers applair.in and the demos in the [AI Lab](https://applair.in/lab
 
 ## In short
 
-- We set no cookies and use no third-party analytics or ads.
+- We run no ads and set no cookies of our own. Cloudflare Web Analytics, from our hosting provider, counts visits and measures page speed without cookies.
 - Your CSV file and your AI agent config never leave your browser.
 - We keep personal details only when you send them to us and tick the box.
 
@@ -24,7 +24,9 @@ This page covers applair.in and the demos in the [AI Lab](https://applair.in/lab
 
 ## Counting visits
 
-We count how often a page is opened and how often a demo or booking button is used. These are daily totals with nothing about you in them. If your browser sends a Do Not Track or Global Privacy Control signal, your page views and clicks are left out.
+We use Cloudflare Web Analytics, from our hosting provider, to count visits and measure page speed. Per Cloudflare's documentation, its beacon collects timing metrics from the browser, does not store or access cookies or browser storage, does not fingerprint visitors, and Cloudflare does not use it to track individual visitors across sites or collect personal data. We run no ads.
+
+We also count how often a page is opened and how often a demo or booking button is used in our own counters. These are daily totals with nothing about you in them. If your browser sends a Do Not Track or Global Privacy Control signal, your page views and clicks are left out of our own counters. That opt-out does not apply to Cloudflare's Web Analytics beacon.
 
 ## Daily limits
 

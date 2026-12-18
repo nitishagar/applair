@@ -66,6 +66,20 @@ test("clients are shown as projects, never by a doctor's name", () => {
   assert.doesNotMatch(readFileSync("worker/site-index.js", "utf8"), /keshav|sanjeev|agarwal/i);
 });
 
+test("CSP allows Cloudflare Web Analytics and never unsafe-inline", () => {
+  const headers = readFileSync("_headers", "utf8");
+  const csp = headers.split("\n").filter((l) => /^\s*Content-Security-Policy:/.test(l)).map((l) => l.split(":").slice(1).join(":"));
+  assert.equal(csp.length, 3, "expected CSP on /*, /lab/* and /book/*");
+  for (const line of csp) {
+    assert.match(line, /script-src 'self' https:\/\/static\.cloudflareinsights\.com/);
+    assert.match(line, /connect-src 'self' https:\/\/cloudflareinsights\.com/);
+  }
+  const reportCsp = readFileSync("worker/reports.js", "utf8").match(/const CSP = "([^"]+)"/)[1];
+  assert.match(reportCsp, /script-src 'self' https:\/\/static\.cloudflareinsights\.com/);
+  assert.match(reportCsp, /connect-src 'self' https:\/\/cloudflareinsights\.com/);
+  for (const line of [...csp, reportCsp]) assert.doesNotMatch(line, /unsafe-inline/, "unsafe-inline is never allowed");
+});
+
 test("source folders are kept off the public site", () => {
   for (const d of ["worker", "site", "functions", "test", "docs", "migrations"]) assert.match(redirects, new RegExp(`^/${d}/\\*\\s+/ 302`, "m"));
 });

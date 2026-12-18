@@ -127,14 +127,14 @@ ${booking.url ? `  <div class="work-cta"><a class="btn btn-primary" href="${esc(
   }),
   doc({
     path: "/privacy/website/", title: "Website and Lab privacy | AppLair",
-    description: "What applair.in and the AI Lab demos store, for how long, and what they never store. No cookies and no third-party tracking.",
+    description: "What applair.in and the AI Lab demos store, for how long, and what they never store. We run no ads; Cloudflare Web Analytics counts visits and page speed without cookies.",
     trail: [["Home", "/"], ["Privacy", "/privacy/"], ["Website and Lab", null]],
     html: `  <h1>Website and Lab privacy</h1>
   <p class="updated">Last updated: 18 December 2026</p>
   <p>This page covers applair.in and the demos in the <a href="/lab/">AI Lab</a>. Our apps have <a href="/privacy/">their own policies</a>.</p>
   <h2>In short</h2>
   <ul>
-    <li>We set no cookies and use no third-party analytics or ads.</li>
+    <li>We run no ads and set no cookies of our own. Cloudflare Web Analytics, from our hosting provider, counts visits and measures page speed without cookies.</li>
     <li>Your CSV file and your AI agent config never leave your browser.</li>
     <li>We keep personal details only when you send them to us and tick the box.</li>
   </ul>
@@ -151,7 +151,8 @@ ${booking.url ? `  <div class="work-cta"><a class="btn btn-primary" href="${esc(
     </tbody>
   </table>
   <h2>Counting visits</h2>
-  <p>We count how often a page is opened and how often a demo or booking button is used. These are daily totals with nothing about you in them. If your browser sends a Do Not Track or Global Privacy Control signal, your page views and clicks are left out.</p>
+  <p>We use Cloudflare Web Analytics, from our hosting provider, to count visits and measure page speed. Per Cloudflare's documentation, its beacon collects timing metrics from the browser, does not store or access cookies or browser storage, does not fingerprint visitors, and Cloudflare does not use it to track individual visitors across sites or collect personal data. We run no ads.</p>
+  <p>We also count how often a page is opened and how often a demo or booking button is used in our own counters. These are daily totals with nothing about you in them. If your browser sends a Do Not Track or Global Privacy Control signal, your page views and clicks are left out of our own counters. That opt-out does not apply to Cloudflare's Web Analytics beacon.</p>
   <h2>Daily limits</h2>
   <p>To stop one visitor using up a demo, we turn your network address into a scrambled code that changes every day, and count uses against it. We don't store the address. The codes are deleted after about a week.</p>
   <h2>Human check</h2>

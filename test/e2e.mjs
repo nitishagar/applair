@@ -20,7 +20,11 @@ for (const [name, viewport] of [["phone", { width: 390, height: 844 }], ["deskto
   const ctx = await browser.newContext({ viewport, hasTouch: name === "phone", reducedMotion: "reduce" });
   const page = await ctx.newPage();
   const errors = [];
-  page.on("console", (m) => m.type() === "error" && !/challenges\.cloudflare|Private Access Token/.test(m.text() + m.location().url) && errors.push(`${page.url()}: ${m.text()}`));
+  // On the live zone Cloudflare injects a bot-detection inline script; our CSP
+  // blocks it, which is harmless and logs this one exact CSP violation. Ignore
+  // only that error (never page errors or other console errors).
+  const cfBotInline = /^(?:Executing inline script violates|Refused to execute inline script because it violates) the following Content Security Policy directive ['"]script-src 'self'(?: https:\/\/static\.cloudflareinsights\.com)?(?: https:\/\/challenges\.cloudflare\.com)?['"]/;
+  page.on("console", (m) => m.type() === "error" && !/challenges\.cloudflare|Private Access Token/.test(m.text() + m.location().url) && !(m.location().url === page.url() && cfBotInline.test(m.text())) && errors.push(`${page.url()}: ${m.text()}`));
   page.on("pageerror", (e) => errors.push(`${page.url()}: ${e.message}`));
   const shot = async (n, full = true) => SHOTS && page.screenshot({ path: join(SHOTS, `${name}-${n}.png`), fullPage: full });
 
