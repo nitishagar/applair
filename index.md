@@ -9,13 +9,13 @@ See what's stopping people from finding your business online. Our free check tak
 - [1 WooCommerce plugin](https://applair.in/work/cod-rulebook/)
 - [3 Android apps](https://applair.in/#apps)
 
-## Doctors in Ghaziabad and Noida use our websites
+## Clinics in Ghaziabad and Noida use our websites
 
 Patients can read about treatments in English or Hindi, see where each doctor sits, and book on WhatsApp.
 
 ### Uro-Care
 
-Dr. Keshav Agarwal, urologist
+Urology practice
 
 Treatment pages patients can understand, a WhatsApp booking link for each clinic location, and text versions AI assistants can read.
 
@@ -27,7 +27,7 @@ Measured 18 December 2026.
 
 ### SK Health
 
-Dr. Sanjeev Agarwal's family clinic
+Family clinic
 
 One page for a clinic with two doctors. Patients pick the right doctor, see the hours, and call or message that doctor directly.
 
@@ -63,49 +63,49 @@ Adds cash-on-delivery fees and hides the option by pincode, cart or customer his
 - [Rack Power ToolkitPower calculators for data centres](https://applair.in/apps/pdutoolkit/)
 - [Tabata TimerInterval timer without ads](https://applair.in/apps/tabata/)
 
-## Five things we build, and what they cost
+## Five things we build
 
-Each one starts with a small fixed-price step. You see a working result before you decide on the rest.
+Each one starts with a small step, quoted before we begin. You see a working result before you decide on the rest.
 
 ### AI-ready websites
 
 A fast site that people, Google and AI assistants can all read, trust and book from.
 
-**Start with:** site tune-up, from $400
+**Start with:** site tune-up
 
-Full project $600 – $2,500 · 1–2 weeks
+Full project: 1–2 weeks. [Contact us for a quote](https://applair.in/book/)
 
 ### Business applications
 
 Booking, enquiry, stock or approval apps that replace the spreadsheet and the WhatsApp group.
 
-**Start with:** one-workflow app, from $2,000
+**Start with:** one-workflow app
 
-Full project $4,000 – $15,000 · 3–6 weeks
+Full project: 3–6 weeks. [Contact us for a quote](https://applair.in/book/)
 
 ### Data platforms
 
 Sales, ads and operations data in one place, checked every night, with a dashboard people use.
 
-**Start with:** data health check and dashboard, from $1,500
+**Start with:** data health check and dashboard
 
-Full project $5,000 – $20,000 · 4–8 weeks
+Full project: 4–8 weeks. [Contact us for a quote](https://applair.in/book/)
 
 ### AI-enabled applications
 
 Assistants that answer from your documents, with sources, and forms that sort themselves.
 
-**Start with:** an assistant over your documents, from $2,500
+**Start with:** an assistant over your documents
 
-Full project $5,000 – $20,000 · 3–6 weeks
+Full project: 3–6 weeks. [Contact us for a quote](https://applair.in/book/)
 
 ### Agentic workflows
 
 Agents that finish a job end to end, with a written policy, cost limits and a person who approves.
 
-**Start with:** one workflow with an approval step, from $3,500
+**Start with:** one workflow with an approval step
 
-Full project $8,000 – $30,000 · 4–10 weeks
+Full project: 4–10 weeks. [Contact us for a quote](https://applair.in/book/)
 
 Not sure which one fits?
 
@@ -119,11 +119,11 @@ Run the website check or any demo in the [Lab](https://applair.in/lab/). No sign
 
 ### Talk for 30 minutes
 
-Free. You describe the problem. We tell you what we'd build, what it would cost, and whether it's worth doing at all.
+Free. You describe the problem. We tell you what we'd build and whether it's worth doing at all. If it is, you get a quote.
 
 ### Take one small step
 
-One fixed price, agreed before work starts. You get something that works, and then you decide about the rest.
+You agree the quote before work starts. You get something that works, and then you decide about the rest.
 
 ## Open source we built
 

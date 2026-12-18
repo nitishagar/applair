@@ -24,13 +24,13 @@ If you sit at two hospitals, patients need to know which days and which number. 
 
 ### Uro-Care
 
-Dr. Keshav Agarwal, urologist in Ghaziabad and Noida. 13 pages in English and Hindi, with WhatsApp booking for each clinic.
+A urology practice in Ghaziabad and Noida. 13 pages in English and Hindi, with WhatsApp booking for each clinic.
 
 [Visit the live site](https://uro-care.com/)
 
 ### SK Health
 
-Dr. Sanjeev Agarwal's family clinic in Nehru Nagar, Ghaziabad. Two doctors, one page, one tap between English and Hindi.
+A family clinic in Ghaziabad. Two doctors, one page, one tap between English and Hindi.
 
 [Visit the live site](https://skhealth.co.in/)
 
@@ -48,7 +48,7 @@ You approve every medical statement before it goes live. We don't write claims a
 
 ## How to start
 
-If you already have a site, start with a tune-up from $400. We fix what's hiding you or losing patients. If you need a new one, it usually takes one to two weeks. The price is agreed before we start. See [what's included in AI-ready websites](https://applair.in/services/ai-ready-websites/).
+If you already have a site, start with a tune-up. We fix what's hiding you or losing patients. If you need a new one, it usually takes one to two weeks. Contact us for a quote. You agree it before we start. See [what's included in AI-ready websites](https://applair.in/services/ai-ready-websites/).
 
 ---
 Book a free 30-minute call: https://applair.in/book/

@@ -471,7 +471,7 @@
   const askForm = document.getElementById("ask-form");
   const askOut = document.getElementById("ask-out");
   if (askForm && askOut) {
-    ["How much does a website cost?", "How long does a data platform take?", "Have you built websites for doctors?", "What's the capital of France?"]
+    ["What's included in a website?", "How long does a data platform take?", "Have you built websites for doctors?", "What's the capital of France?"]
       .forEach((q) => chip(document.getElementById("ask-examples"), q, () => { askForm.elements.question.value = q; askForm.requestSubmit(); }));
     askForm.addEventListener("submit", async (e) => {
       e.preventDefault();

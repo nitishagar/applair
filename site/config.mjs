@@ -17,7 +17,7 @@ export const booking = {
 // Founding-client banner on / and /lab/. Needs every field, and hides itself after `ends`.
 export const founding = {
   on: false,
-  text: null, // e.g. "First step at half price, in exchange for a case study and a quote."
+  text: null, // e.g. "A free first step, in exchange for a case study."
   places: null, // total, e.g. 3
   left: null, // update by hand
   ends: null, // "2027-01-31"
@@ -32,39 +32,39 @@ export const person = {
   links: [], // [{ label: "GitHub", url: "https://github.com/…" }]
 };
 
-// Prices are in US dollars. Proposed in PR #4 and not yet approved by the owner.
+// No prices on the site, by the owner's decision (18 December 2026). Every
+// offer says "contact us for a quote"; test/site.test.mjs checks that.
 export const OFFERS = [
   {
     slug: "ai-ready-websites", id: "offer-websites", name: "AI-ready websites",
     line: "A fast site that people, Google and AI assistants can all read, trust and book from.",
-    low: 600, high: 2500, time: "1–2 weeks", firstName: "Site tune-up", first: 400,
+    time: "1–2 weeks", firstName: "Site tune-up",
     demo: { href: "/lab/#site-check", label: "Check your current site" },
   },
   {
     slug: "business-applications", id: "offer-apps", name: "Business applications",
     line: "Booking, enquiry, stock or approval apps that replace the spreadsheet and the WhatsApp group.",
-    low: 4000, high: 15000, time: "3–6 weeks", firstName: "One-workflow app", first: 2000,
+    time: "3–6 weeks", firstName: "One-workflow app",
     demo: { href: "/lab/#board-demo", label: "Send a request to the live board" },
   },
   {
     slug: "data-platforms", id: "offer-data", name: "Data platforms",
     line: "Sales, ads and operations data in one place, checked every night, with a dashboard people use.",
-    low: 5000, high: 20000, time: "4–8 weeks", firstName: "Data health check and dashboard", first: 1500,
+    time: "4–8 weeks", firstName: "Data health check and dashboard",
     demo: { href: "/lab/#data-demo", label: "Check a spreadsheet" },
   },
   {
     slug: "ai-applications", id: "offer-ai", name: "AI-enabled applications",
     line: "Assistants that answer from your documents, with sources, and forms that sort themselves.",
-    low: 5000, high: 20000, time: "3–6 weeks", firstName: "An assistant over your documents", first: 2500,
+    time: "3–6 weeks", firstName: "An assistant over your documents",
     demo: { href: "/lab/#ask-demo", label: "Ask our assistant a question" },
   },
   {
     slug: "agentic-workflows", id: "offer-agents", name: "Agentic workflows",
     line: "Agents that finish a job end to end, with a written policy, cost limits and a person who approves.",
-    low: 8000, high: 30000, time: "4–10 weeks", firstName: "One workflow with an approval step", first: 3500,
+    time: "4–10 weeks", firstName: "One workflow with an approval step",
     demo: { href: "/lab/#agent-demo", label: "Run the inbox agent" },
   },
 ];
 
-export const usd = (n) => "$" + n.toLocaleString("en-US");
-export const range = (o) => `${usd(o.low)} – ${usd(o.high)}`;
+export const QUOTE = "Contact us for a quote";

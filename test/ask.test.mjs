@@ -3,16 +3,13 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { labDb } from "./helpers.mjs";
 import { ask } from "../worker/ask.js";
-import { OFFERS, usd } from "../site/config.mjs";
-
-const price = (slug) => usd(OFFERS.find((o) => o.slug === slug).first);
 const CASES = [
   // question, page (or pages) allowed as the first source, text that must be in the answer
-  ["How much does a website cost?", "/services/ai-ready-websites/", price("ai-ready-websites")],
-  ["What is the price of a data platform?", "/services/data-platforms/", price("data-platforms")],
-  ["How much would an AI agent cost?", "/services/agentic-workflows/", price("agentic-workflows")],
+  ["How much does a website cost?", "/services/ai-ready-websites/", "quote"],
+  ["What is the price of a data platform?", "/services/data-platforms/", "quote"],
+  ["How much would an AI agent cost?", "/services/agentic-workflows/", "quote"],
   ["How long does a business application take?", "/services/business-applications/", "3"],
-  ["Have you built websites for doctors?", ["/for/clinics/", "/work/uro-care/", "/work/sk-health/"], "Dr."],
+  ["Have you built websites for doctors?", ["/for/clinics/", "/work/uro-care/", "/work/sk-health/"], "linic"],
   ["Do you train AI on my data?", "/trust/", "never use your data"],
   ["What does COD Rulebook do?", "/work/cod-rulebook/", "COD"],
   ["What is your phone number?", "/book/", null],

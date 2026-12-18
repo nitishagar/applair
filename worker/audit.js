@@ -166,7 +166,7 @@ function suggestOffer(counts, words, scripts) {
   if (counts.fix + counts.next <= 2) {
     return { line: "ai-apps", text: "The basics are in good shape. The next step up is an AI feature on top: an assistant over your content, or an intake form that sorts itself." };
   }
-  return { line: "websites", text: "Most of these fit a fixed-price website tune-up, usually one to two weeks." };
+  return { line: "websites", text: "Most of these fit a website tune-up, which is our smallest first step." };
 }
 
 async function side(url, fetchImpl) {

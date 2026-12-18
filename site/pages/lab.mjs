@@ -100,13 +100,13 @@ ${foundingBanner()}
     <div class="section-inner">
     <div class="section-head">
       <h2 id="ask-demo-h">An assistant that shows its sources</h2>
-      <p>Ask about our prices, time frames or past work. It answers from this website only, links to the page it used, and says so when it doesn't know.</p>
+      <p>Ask about our services, time frames or past work. It answers from this website only, links to the page it used, and says so when it doesn't know.</p>
     </div>
     <div class="lab-samples" id="ask-examples" role="group" aria-label="Example questions"></div>
     <form class="lab-form" id="ask-form">
       <label for="ask-q">Your question</label>
       <div class="lab-row">
-        <input id="ask-q" name="question" type="text" maxlength="300" placeholder="How much does a website cost?" required>
+        <input id="ask-q" name="question" type="text" maxlength="300" placeholder="How long does a website take?" required>
         <button class="btn btn-primary" type="submit">Ask</button>
       </div>
       ${ts("ask")}
@@ -161,7 +161,7 @@ ${foundingBanner()}
     <div class="section-inner">
     <div class="section-head">
       <h2 id="offers-h">Want one of these for your business?</h2>
-      <p>Each starts with a small fixed-price step. A free call turns the range into one number.</p>
+      <p>Each starts with a small step. Tell us what you need and we'll send you a quote.</p>
     </div>
     ${offerCards()}
     <div class="work-cta">

@@ -9,14 +9,14 @@ export const SECTIONS = [
  {
   "url": "/",
   "page": "AppLair",
-  "heading": "Doctors in Ghaziabad and Noida use our websites",
-  "text": "Patients can read about treatments in English or Hindi, see where each doctor sits, and book on WhatsApp. Uro-Care. Dr. Keshav Agarwal, urologist. Treatment pages patients can understand, a WhatsApp booking link for each clinic location, and text versions AI assistants can read. Pages: 13, in English and Hindi. Google Lighthouse, mobile: 100 for accessibility, 100 for SEO. Our own website check: 100 / 100. Measured 18 December 2026. SK Health. Dr. Sanjeev Agarwal's family clinic. One page for a clinic with two doctors. Patients pick the right doctor, see the hours, and call or message that doctor directly. Languages: English and Hindi, one tap to switch. Booking: Phone and WhatsApp for each doctor. Answers up front: Hours, walk-ins, conditions treated, directions. Run a clinic? See what we'd do for yours. Products for online shops. DualUnit. Shopify app. Shows the price per kilo, litre or ounce that EU and US shelf-price rules ask for, worked out from one quantity. PriceAnchor. Shopify app. Tracks the lowest price of the last 30 days, so a sale price shown in the EU can be backed up. COD Rulebook. WooCommerce plugin, free. Adds cash-on-delivery fees and hides the option by pincode, cart or customer history. Android apps. capeNicotine taper tracker, 18+. Rack Power ToolkitPower calculators for data centres. Tabata TimerInterval timer without ads"
+  "heading": "Clinics in Ghaziabad and Noida use our websites",
+  "text": "Patients can read about treatments in English or Hindi, see where each doctor sits, and book on WhatsApp. Uro-Care. Urology practice. Treatment pages patients can understand, a WhatsApp booking link for each clinic location, and text versions AI assistants can read. Pages: 13, in English and Hindi. Google Lighthouse, mobile: 100 for accessibility, 100 for SEO. Our own website check: 100 / 100. Measured 18 December 2026. SK Health. Family clinic. One page for a clinic with two doctors. Patients pick the right doctor, see the hours, and call or message that doctor directly. Languages: English and Hindi, one tap to switch. Booking: Phone and WhatsApp for each doctor. Answers up front: Hours, walk-ins, conditions treated, directions. Run a clinic? See what we'd do for yours. Products for online shops. DualUnit. Shopify app. Shows the price per kilo, litre or ounce that EU and US shelf-price rules ask for, worked out from one quantity. PriceAnchor. Shopify app. Tracks the lowest price of the last 30 days, so a sale price shown in the EU can be backed up. COD Rulebook. WooCommerce plugin, free. Adds cash-on-delivery fees and hides the option by pincode, cart or customer history. Android apps. capeNicotine taper tracker, 18+. Rack Power ToolkitPower calculators for data centres. Tabata TimerInterval timer without ads"
  },
  {
   "url": "/",
   "page": "AppLair",
   "heading": "How it starts",
-  "text": "Try it. Run the website check or any demo in the Lab. No sign-up. Talk for 30 minutes. Free. You describe the problem. We tell you what we'd build, what it would cost, and whether it's worth doing at all. Take one small step. One fixed price, agreed before work starts. You get something that works, and then you decide about the rest."
+  "text": "Try it. Run the website check or any demo in the Lab. No sign-up. Talk for 30 minutes. Free. You describe the problem. We tell you what we'd build and whether it's worth doing at all. If it is, you get a quote. Take one small step. You agree the quote before work starts. You get something that works, and then you decide about the rest."
  },
  {
   "url": "/",
@@ -40,7 +40,7 @@ export const SECTIONS = [
   "url": "/services/ai-ready-websites/",
   "page": "AI-ready websites",
   "heading": "A website that brings people in",
-  "text": "Someone searches for what you do, finds you, understands you in a few seconds, and gets in touch. If any of those steps is broken today, that's what we fix. First step: Site tune-up, from $400. Full project: $600 – $2,500. Typical time: 1–2 weeks"
+  "text": "Someone searches for what you do, finds you, understands you in a few seconds, and gets in touch. If any of those steps is broken today, that's what we fix. First step: Site tune-up. Full project: 1–2 weeks. Price: Contact us for a quote"
  },
  {
   "url": "/services/ai-ready-websites/",
@@ -51,8 +51,8 @@ export const SECTIONS = [
  {
   "url": "/services/ai-ready-websites/",
   "page": "AI-ready websites",
-  "heading": "The first step: site tune-up, from $400",
-  "text": "We run the full check on your site, fix the things that cost you the most visitors, and show you the before and after. This step costs from $400, and the price is fixed before we start. A full project usually runs $600 to $2,500 over 1 to 2 weeks, and you decide on it after you've seen the first step work."
+  "heading": "The first step: site tune-up",
+  "text": "We run the full check on your site, fix the things that cost you the most visitors, and show you the before and after. For the price, contact us for a quote. You agree it before any work starts. A full project usually takes 1 to 2 weeks, and you decide on it after you've seen the first step work."
  },
  {
   "url": "/services/ai-ready-websites/",
@@ -70,7 +70,7 @@ export const SECTIONS = [
   "url": "/services/business-applications/",
   "page": "Business applications",
   "heading": "An app for the job your spreadsheet can't do any more",
-  "text": "Requests arrive in one place, go to the right person and don't get lost. You can see what's waiting without asking anyone. First step: One-workflow app, from $2,000. Full project: $4,000 – $15,000. Typical time: 3–6 weeks"
+  "text": "Requests arrive in one place, go to the right person and don't get lost. You can see what's waiting without asking anyone. First step: One-workflow app. Full project: 3–6 weeks. Price: Contact us for a quote"
  },
  {
   "url": "/services/business-applications/",
@@ -81,8 +81,8 @@ export const SECTIONS = [
  {
   "url": "/services/business-applications/",
   "page": "Business applications",
-  "heading": "The first step: one-workflow app, from $2,000",
-  "text": "We pick the one workflow that hurts most and build it: a form, a board, the rules that sort it and a daily summary. Your team uses it for real. This step costs from $2,000, and the price is fixed before we start. A full project usually runs $4,000 to $15,000 over 3 to 6 weeks, and you decide on it after you've seen the first step work."
+  "heading": "The first step: one-workflow app",
+  "text": "We pick the one workflow that hurts most and build it: a form, a board, the rules that sort it and a daily summary. Your team uses it for real. For the price, contact us for a quote. You agree it before any work starts. A full project usually takes 3 to 6 weeks, and you decide on it after you've seen the first step work."
  },
  {
   "url": "/services/business-applications/",
@@ -100,7 +100,7 @@ export const SECTIONS = [
   "url": "/services/data-platforms/",
   "page": "Data platforms",
   "heading": "Numbers your whole team agrees on",
-  "text": "One dashboard, fed by your real systems, where a mistake in the data is caught before it reaches a decision. First step: Data health check and dashboard, from $1,500. Full project: $5,000 – $20,000. Typical time: 4–8 weeks"
+  "text": "One dashboard, fed by your real systems, where a mistake in the data is caught before it reaches a decision. First step: Data health check and dashboard. Full project: 4–8 weeks. Price: Contact us for a quote"
  },
  {
   "url": "/services/data-platforms/",
@@ -111,8 +111,8 @@ export const SECTIONS = [
  {
   "url": "/services/data-platforms/",
   "page": "Data platforms",
-  "heading": "The first step: data health check and dashboard, from $1,500",
-  "text": "We take your exports, report what's wrong with them (duplicates, blanks, mismatched dates), and give you one working dashboard. This step costs from $1,500, and the price is fixed before we start. A full project usually runs $5,000 to $20,000 over 4 to 8 weeks, and you decide on it after you've seen the first step work."
+  "heading": "The first step: data health check and dashboard",
+  "text": "We take your exports, report what's wrong with them (duplicates, blanks, mismatched dates), and give you one working dashboard. For the price, contact us for a quote. You agree it before any work starts. A full project usually takes 4 to 8 weeks, and you decide on it after you've seen the first step work."
  },
  {
   "url": "/services/data-platforms/",
@@ -130,7 +130,7 @@ export const SECTIONS = [
   "url": "/services/ai-applications/",
   "page": "AI-enabled applications",
   "heading": "An assistant that answers from your documents, not from thin air",
-  "text": "Customers and staff get a correct answer in seconds, with a link to where it came from. When the answer isn't in your documents, it says so. First step: An assistant over your documents, from $2,500. Full project: $5,000 – $20,000. Typical time: 3–6 weeks"
+  "text": "Customers and staff get a correct answer in seconds, with a link to where it came from. When the answer isn't in your documents, it says so. First step: An assistant over your documents. Full project: 3–6 weeks. Price: Contact us for a quote"
  },
  {
   "url": "/services/ai-applications/",
@@ -141,8 +141,8 @@ export const SECTIONS = [
  {
   "url": "/services/ai-applications/",
   "page": "AI-enabled applications",
-  "heading": "The first step: an assistant over your documents, from $2,500",
-  "text": "We take one set of documents, build an assistant over them, and test it with real questions your customers ask. You see the score before it goes live. This step costs from $2,500, and the price is fixed before we start. A full project usually runs $5,000 to $20,000 over 3 to 6 weeks, and you decide on it after you've seen the first step work."
+  "heading": "The first step: an assistant over your documents",
+  "text": "We take one set of documents, build an assistant over them, and test it with real questions your customers ask. You see the score before it goes live. For the price, contact us for a quote. You agree it before any work starts. A full project usually takes 3 to 6 weeks, and you decide on it after you've seen the first step work."
  },
  {
   "url": "/services/ai-applications/",
@@ -160,7 +160,7 @@ export const SECTIONS = [
   "url": "/services/agentic-workflows/",
   "page": "Agentic workflows",
   "heading": "Hand over the routine work and keep the final say",
-  "text": "The agent does the reading, looking up and drafting. A person approves anything that spends money or reaches a customer. First step: One workflow with an approval step, from $3,500. Full project: $8,000 – $30,000. Typical time: 4–10 weeks"
+  "text": "The agent does the reading, looking up and drafting. A person approves anything that spends money or reaches a customer. First step: One workflow with an approval step. Full project: 4–10 weeks. Price: Contact us for a quote"
  },
  {
   "url": "/services/agentic-workflows/",
@@ -171,8 +171,8 @@ export const SECTIONS = [
  {
   "url": "/services/agentic-workflows/",
   "page": "Agentic workflows",
-  "heading": "The first step: one workflow with an approval step, from $3,500",
-  "text": "We take one repeated job, write its policy down with you, and build the agent with an approval step. You run it next to your current process until you trust it. This step costs from $3,500, and the price is fixed before we start. A full project usually runs $8,000 to $30,000 over 4 to 10 weeks, and you decide on it after you've seen the first step work."
+  "heading": "The first step: one workflow with an approval step",
+  "text": "We take one repeated job, write its policy down with you, and build the agent with an approval step. You run it next to your current process until you trust it. For the price, contact us for a quote. You agree it before any work starts. A full project usually takes 4 to 10 weeks, and you decide on it after you've seen the first step work."
  },
  {
   "url": "/services/agentic-workflows/",
@@ -202,7 +202,7 @@ export const SECTIONS = [
   "url": "/for/clinics/",
   "page": "Websites for doctors and clinics, in English and Hindi",
   "heading": "Two clinics already using our work",
-  "text": "Uro-Care. Dr. Keshav Agarwal, urologist in Ghaziabad and Noida. 13 pages in English and Hindi, with WhatsApp booking for each clinic. Visit the live site. SK Health. Dr. Sanjeev Agarwal's family clinic in Nehru Nagar, Ghaziabad. Two doctors, one page, one tap between English and Hindi. Visit the live site"
+  "text": "Uro-Care. A urology practice in Ghaziabad and Noida. 13 pages in English and Hindi, with WhatsApp booking for each clinic. Visit the live site. SK Health. A family clinic in Ghaziabad. Two doctors, one page, one tap between English and Hindi. Visit the live site"
  },
  {
   "url": "/for/clinics/",
@@ -220,7 +220,7 @@ export const SECTIONS = [
   "url": "/for/clinics/",
   "page": "Websites for doctors and clinics, in English and Hindi",
   "heading": "How to start",
-  "text": "If you already have a site, start with a tune-up from $400. We fix what's hiding you or losing patients. If you need a new one, it usually takes one to two weeks. The price is agreed before we start. See what's included in AI-ready websites."
+  "text": "If you already have a site, start with a tune-up. We fix what's hiding you or losing patients. If you need a new one, it usually takes one to two weeks. Contact us for a quote. You agree it before we start. See what's included in AI-ready websites."
  },
  {
   "url": "/for/shopify-brands/",
@@ -244,7 +244,7 @@ export const SECTIONS = [
   "url": "/for/shopify-brands/",
   "page": "For Shopify brands selling in the EU and US",
   "heading": "How to start",
-  "text": "Start with a data health check and one dashboard, from $1,500. If it's the storefront that needs work, see Shopify app development. See what's included in Data platforms."
+  "text": "Start with a data health check and one dashboard. Contact us for a quote. If it's the storefront that needs work, see Shopify app development. See what's included in Data platforms."
  },
  {
   "url": "/for/woocommerce-india/",
@@ -268,25 +268,25 @@ export const SECTIONS = [
   "url": "/for/woocommerce-india/",
   "page": "For WooCommerce stores in India: fewer COD returns",
   "heading": "How to start",
-  "text": "The plugin is free. If you'd like the rules set up for you along with a faster checkout, start with a site tune-up from $400. See what's included in AI-ready websites."
+  "text": "The plugin is free. If you'd like the rules set up for you along with a faster checkout, start with a site tune-up. Contact us for a quote. See what's included in AI-ready websites."
  },
  {
   "url": "/book/",
   "page": "Book a free 30-minute call",
   "heading": "Book a free 30-minute call",
-  "text": "Tell us what's not working. You'll leave with a clear next step and a price range, whether or not you hire us. Prefer to write it yourself? projects@applair.in"
+  "text": "Tell us what's not working. You'll leave with a clear next step, whether or not you hire us. If you'd like us to do the work, we'll send a quote. Prefer to write it yourself? projects@applair.in"
  },
  {
   "url": "/book/",
   "page": "Book a free 30-minute call",
   "heading": "What happens on the call",
-  "text": "You describe the problem and what it costs you in time, money or lost customers. We tell you what we'd do first, roughly what it costs, and what could go wrong. If you don't need us, we say so and point you to something simpler."
+  "text": "You describe the problem and what it costs you in time, money or lost customers. We tell you what we'd do first and what could go wrong, and follow up with a quote if you want one. If you don't need us, we say so and point you to something simpler."
  },
  {
   "url": "/book/",
   "page": "Book a free 30-minute call",
   "heading": "Before you book",
-  "text": "Running the free website check first gives us both something concrete to talk about. You can also look through the five offers and their prices."
+  "text": "Running the free website check first gives us both something concrete to talk about. You can also look through the five offers."
  },
  {
   "url": "/trust/",
@@ -340,13 +340,13 @@ export const SECTIONS = [
   "url": "/work/sk-health/",
   "page": "SK Health",
   "heading": "SK Health",
-  "text": "A one-page website for Dr. Sanjeev Agarwal's family clinic in Nehru Nagar, Ghaziabad. Type: Clinic website. Languages: English and Hindi. Built with: Hand-written HTML on Cloudflare. The problem. The clinic has a general physician and a visiting urologist, each with different days and a different phone number. Patients need to reach the right one without calling twice. What we built. One page that loads without a page builder or a heavy framework. A card for each doctor with qualifications, days, phone and WhatsApp. A Hindi version one tap away. Answers to the questions patients ask most: hours, walk-ins, conditions treated and how to get there. How it grew. The site went up in October 2025 for one doctor. In April 2026 it became a page for two doctors when the urologist joined, and in May 2026 we added Hindi."
+  "text": "A one-page website for a family clinic in Ghaziabad. Type: Clinic website. Languages: English and Hindi. Built with: Hand-written HTML on Cloudflare. The problem. The clinic has a general physician and a visiting urologist, each with different days and a different phone number. Patients need to reach the right one without calling twice. What we built. One page that loads without a page builder or a heavy framework. A card for each doctor with qualifications, days, phone and WhatsApp. A Hindi version one tap away. Answers to the questions patients ask most: hours, walk-ins, conditions treated and how to get there. How it grew. The site went up in October 2025 for one doctor. In April 2026 it became a page for two doctors when the urologist joined, and in May 2026 we added Hindi."
  },
  {
   "url": "/work/uro-care/",
   "page": "Uro-Care",
   "heading": "Uro-Care",
-  "text": "The website of Dr. Keshav Agarwal, a urologist who sees patients in Ghaziabad and Noida. Pages: 13, in English and Hindi. Lighthouse, mobile: Accessibility 100, SEO 100. Our website check: 100 / 100. Measured on the live home page on 18 December 2026. Run the check yourself. The problem. Patients with a kidney stone or a prostate problem are often worried and searching on a phone, sometimes in Hindi. They need to understand the treatment, trust the doctor and know where to go on which day. What we built. A separate page for each main treatment, in plain words, in both languages. A WhatsApp button for each clinic, with the message already filled in. Clear days and addresses for Ghaziabad and Noida. Details Google can read about the doctor, the clinics and the common questions. A plain-text version of every page for AI assistants. How we keep it right. The site has its own set of automatic checks. They confirm that the English and Hindi pages point to each other correctly, and that the facts Google reads are the same as the ones patients see."
+  "text": "The website of a urologist who sees patients in Ghaziabad and Noida. Pages: 13, in English and Hindi. Lighthouse, mobile: Accessibility 100, SEO 100. Our website check: 100 / 100. Measured on the live home page on 18 December 2026. Run the check yourself. The problem. Patients with a kidney stone or a prostate problem are often worried and searching on a phone, sometimes in Hindi. They need to understand the treatment, trust the doctor and know where to go on which day. What we built. A separate page for each main treatment, in plain words, in both languages. A WhatsApp button for each clinic, with the message already filled in. Clear days and addresses for Ghaziabad and Noida. Details Google can read about the doctor, the clinics and the common questions. A plain-text version of every page for AI assistants. How we keep it right. The site has its own set of automatic checks. They confirm that the English and Hindi pages point to each other correctly, and that the facts Google reads are the same as the ones patients see."
  },
  {
   "url": "/privacy/website/",

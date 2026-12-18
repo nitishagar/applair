@@ -59,7 +59,7 @@ If the answers are vague, the agent isn't ready for your customers. Clear answer
 
 **Try it:** [Run the inbox agent](https://applair.in/lab/#agent-demo). It's free and needs no sign-up.
 
-If it turns up something you'd like fixed, our first step is small and has a fixed price. [See the offers](https://applair.in/#offers), or talk it through with us.
+If it turns up something you'd like fixed, our first step is small, and you get a quote before we begin. [See the offers](https://applair.in/#offers), or talk it through with us.
 
 ---
 Book a free 30-minute call: https://applair.in/book/

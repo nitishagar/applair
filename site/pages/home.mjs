@@ -1,4 +1,4 @@
-import { OFFERS, SITE, EMAIL, usd } from "../config.mjs";
+import { OFFERS, SITE, EMAIL } from "../config.mjs";
 import { bookBtn, checkForm, offerCards, offerLd, foundingBanner, personSection, personLd } from "../parts.mjs";
 
 const oss = [
@@ -9,7 +9,7 @@ const oss = [
   ["SoberAI", "https://github.com/nitishagar/sober-ai", "Scores how well a website works for AI assistants.", "ai-ready-websites"],
 ];
 
-const desc = "Fast websites, business apps and AI agents for clinics, shops and small teams. Try a live demo of each, see the prices and start with one small step.";
+const desc = "Fast websites, business apps and AI agents for clinics, shops and small teams. Try a live demo of each, then start with one small step.";
 
 export default {
   path: "/", md: true, title: "AppLair | Websites, apps and AI agents for small businesses", description: desc,
@@ -17,7 +17,6 @@ export default {
     {
       "@type": "ProfessionalService", "@id": SITE + "/#org", name: "AppLair", url: SITE + "/", email: "hello@applair.in",
       logo: SITE + "/apple-touch-icon.png", image: SITE + "/assets/og-image.png", description: desc,
-      priceRange: `${usd(Math.min(...OFFERS.map((o) => o.first)))} - ${usd(Math.max(...OFFERS.map((o) => o.high)))}`,
       makesOffer: OFFERS.map(offerLd),
       sameAs: ["https://dualunit.applair.in/", "https://priceanchor.applair.in/", "https://codrulebook.applair.in/", "https://github.com/nitishagar/cod-rulebook"],
     },
@@ -48,14 +47,14 @@ ${foundingBanner()}
 <section id="work">
   <div class="section-inner">
     <div class="section-head" id="clinics">
-      <h2>Doctors in Ghaziabad and Noida use our websites</h2>
+      <h2>Clinics in Ghaziabad and Noida use our websites</h2>
       <p>Patients can read about treatments in English or Hindi, see where each doctor sits, and book on WhatsApp.</p>
     </div>
     <div class="case-grid">
       <article class="case">
         <a class="case-shot" href="/work/uro-care/" tabindex="-1" aria-hidden="true"><img src="/assets/work/uro-care.webp" alt="" width="960" height="600" loading="lazy"></a>
         <h3><a href="/work/uro-care/">Uro-Care</a></h3>
-        <p class="app-tag">Dr. Keshav Agarwal, urologist</p>
+        <p class="app-tag">Urology practice</p>
         <p>Treatment pages patients can understand, a WhatsApp booking link for each clinic location, and text versions AI assistants can read.</p>
         <dl class="facts">
           <div><dt>Pages</dt><dd>13, in English and Hindi</dd></div>
@@ -68,7 +67,7 @@ ${foundingBanner()}
       <article class="case">
         <a class="case-shot" href="/work/sk-health/" tabindex="-1" aria-hidden="true"><img src="/assets/work/sk-health.webp" alt="" width="960" height="600" loading="lazy"></a>
         <h3><a href="/work/sk-health/">SK Health</a></h3>
-        <p class="app-tag">Dr. Sanjeev Agarwal's family clinic</p>
+        <p class="app-tag">Family clinic</p>
         <p>One page for a clinic with two doctors. Patients pick the right doctor, see the hours, and call or message that doctor directly.</p>
         <dl class="facts">
           <div><dt>Languages</dt><dd>English and Hindi, one tap to switch</dd></div>
@@ -112,8 +111,8 @@ ${[["cape", "/apps/cape/", "cape", "Nicotine taper tracker, 18+"], ["pdu", "/app
 <section id="offers">
   <div class="section-inner">
     <div class="section-head">
-      <h2>Five things we build, and what they cost</h2>
-      <p>Each one starts with a small fixed-price step. You see a working result before you decide on the rest.</p>
+      <h2>Five things we build</h2>
+      <p>Each one starts with a small step, quoted before we begin. You see a working result before you decide on the rest.</p>
     </div>
     ${offerCards()}
   </div>
@@ -126,8 +125,8 @@ ${[["cape", "/apps/cape/", "cape", "Nicotine taper tracker, 18+"], ["pdu", "/app
     </div>
     <ol class="steps">
       <li><h3>Try it</h3><p>Run the website check or any demo in the <a href="/lab/">Lab</a>. No sign-up.</p></li>
-      <li><h3>Talk for 30 minutes</h3><p>Free. You describe the problem. We tell you what we'd build, what it would cost, and whether it's worth doing at all.</p></li>
-      <li><h3>Take one small step</h3><p>One fixed price, agreed before work starts. You get something that works, and then you decide about the rest.</p></li>
+      <li><h3>Talk for 30 minutes</h3><p>Free. You describe the problem. We tell you what we'd build and whether it's worth doing at all. If it is, you get a quote.</p></li>
+      <li><h3>Take one small step</h3><p>You agree the quote before work starts. You get something that works, and then you decide about the rest.</p></li>
     </ol>
   </div>
 </section>

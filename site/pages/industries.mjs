@@ -1,4 +1,4 @@
-import { OFFERS, SITE, usd } from "../config.mjs";
+import { OFFERS, SITE } from "../config.mjs";
 import { bookBtn, checkForm, orgRef } from "../parts.mjs";
 import { crumbs, crumbsLd } from "../layout.mjs";
 
@@ -53,8 +53,8 @@ export default [
     ],
     proofH: "Two clinics already using our work",
     proof: `<div class="cards two">
-    <article class="card"><img src="/assets/work/uro-care.webp" alt="" width="960" height="600" loading="lazy"><h3><a href="/work/uro-care/">Uro-Care</a></h3><p>Dr. Keshav Agarwal, urologist in Ghaziabad and Noida. 13 pages in English and Hindi, with WhatsApp booking for each clinic.</p><p><a class="more" href="https://uro-care.com/">Visit the live site →</a></p></article>
-    <article class="card"><img src="/assets/work/sk-health.webp" alt="" width="960" height="600" loading="lazy"><h3><a href="/work/sk-health/">SK Health</a></h3><p>Dr. Sanjeev Agarwal's family clinic in Nehru Nagar, Ghaziabad. Two doctors, one page, one tap between English and Hindi.</p><p><a class="more" href="https://skhealth.co.in/">Visit the live site →</a></p></article>
+    <article class="card"><img src="/assets/work/uro-care.webp" alt="" width="960" height="600" loading="lazy"><h3><a href="/work/uro-care/">Uro-Care</a></h3><p>A urology practice in Ghaziabad and Noida. 13 pages in English and Hindi, with WhatsApp booking for each clinic.</p><p><a class="more" href="https://uro-care.com/">Visit the live site →</a></p></article>
+    <article class="card"><img src="/assets/work/sk-health.webp" alt="" width="960" height="600" loading="lazy"><h3><a href="/work/sk-health/">SK Health</a></h3><p>A family clinic in Ghaziabad. Two doctors, one page, one tap between English and Hindi.</p><p><a class="more" href="https://skhealth.co.in/">Visit the live site →</a></p></article>
   </div>`,
     sample: "uro-care.com", sampleName: "a urologist's site",
     extra: `
@@ -66,7 +66,7 @@ export default [
   </section>
   <h2>What we leave to you</h2>
   <p>You approve every medical statement before it goes live. We don't write claims about cures or results, and we don't publish patient details or photos.</p>`,
-    start: `If you already have a site, start with a tune-up from ${usd(400)}. We fix what's hiding you or losing patients. If you need a new one, it usually takes one to two weeks. The price is agreed before we start.`,
+    start: `If you already have a site, start with a tune-up. We fix what's hiding you or losing patients. If you need a new one, it usually takes one to two weeks. Contact us for a quote. You agree it before we start.`,
   }),
   make({
     slug: "shopify-brands", name: "For Shopify brands", offerSlug: "data-platforms",
@@ -86,7 +86,7 @@ export default [
   </div>
   <p class="dim">We build software. We don't give legal advice, so please check the rules for your products with a lawyer.</p>`,
     sample: "dualunit.applair.in", sampleName: "one of our own product sites",
-    start: `Start with a data health check and one dashboard, from ${usd(1500)}. If it's the storefront that needs work, see <a href="/services/shopify-app-development/">Shopify app development</a>.`,
+    start: `Start with a data health check and one dashboard. Contact us for a quote. If it's the storefront that needs work, see <a href="/services/shopify-app-development/">Shopify app development</a>.`,
   }),
   make({
     slug: "woocommerce-india", name: "For WooCommerce stores in India", offerSlug: "ai-ready-websites",
@@ -103,6 +103,6 @@ export default [
     proof: `<p><a href="/work/cod-rulebook/">COD Rulebook</a> is our free WooCommerce plugin. It adds COD fees, hides COD by pincode, cart or customer history, and works with both the classic and the new block checkout. Every decision is noted on the order, so your team can see why COD was or wasn't offered.</p>
   <p><a href="https://codrulebook.applair.in/">Product site</a> · <a href="https://github.com/nitishagar/cod-rulebook">Source code on GitHub</a></p>`,
     sample: "codrulebook.applair.in", sampleName: "our plugin's site",
-    start: `The plugin is free. If you'd like the rules set up for you along with a faster checkout, start with a site tune-up from ${usd(400)}.`,
+    start: `The plugin is free. If you'd like the rules set up for you along with a faster checkout, start with a site tune-up. Contact us for a quote.`,
   }),
 ];

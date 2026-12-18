@@ -1,8 +1,8 @@
 # AppLair
 
-> AppLair is a small software studio that builds websites, business apps, data dashboards, AI assistants and AI agents for small businesses. Every offer starts with a small fixed-price step. Contact: projects@applair.in. Book a free 30-minute call: https://applair.in/book/
+> AppLair is a small software studio that builds websites, business apps, data dashboards, AI assistants and AI agents for small businesses. Every offer starts with one small step. Contact: projects@applair.in. Book a free 30-minute call: https://applair.in/book/
 
-Prices are in US dollars. Links below go to Markdown copies of each page. Remove `index.md` for the normal page.
+For prices, contact us for a quote. Links below go to Markdown copies of each page. Remove `index.md` for the normal page.
 
 ## Try it live
 
@@ -10,11 +10,11 @@ Prices are in US dollars. Links below go to Markdown copies of each page. Remove
 
 ## Offers
 
-- [AI-ready websites](https://applair.in/services/ai-ready-websites/index.md): A fast site that people, Google and AI assistants can all read, trust and book from. Full project $600 – $2,500, 1–2 weeks. First step: site tune-up, from $400.
-- [Business applications](https://applair.in/services/business-applications/index.md): Booking, enquiry, stock or approval apps that replace the spreadsheet and the WhatsApp group. Full project $4,000 – $15,000, 3–6 weeks. First step: one-workflow app, from $2,000.
-- [Data platforms](https://applair.in/services/data-platforms/index.md): Sales, ads and operations data in one place, checked every night, with a dashboard people use. Full project $5,000 – $20,000, 4–8 weeks. First step: data health check and dashboard, from $1,500.
-- [AI-enabled applications](https://applair.in/services/ai-applications/index.md): Assistants that answer from your documents, with sources, and forms that sort themselves. Full project $5,000 – $20,000, 3–6 weeks. First step: an assistant over your documents, from $2,500.
-- [Agentic workflows](https://applair.in/services/agentic-workflows/index.md): Agents that finish a job end to end, with a written policy, cost limits and a person who approves. Full project $8,000 – $30,000, 4–10 weeks. First step: one workflow with an approval step, from $3,500.
+- [AI-ready websites](https://applair.in/services/ai-ready-websites/index.md): A fast site that people, Google and AI assistants can all read, trust and book from. Full project: 1–2 weeks. First step: site tune-up. Contact us for a quote.
+- [Business applications](https://applair.in/services/business-applications/index.md): Booking, enquiry, stock or approval apps that replace the spreadsheet and the WhatsApp group. Full project: 3–6 weeks. First step: one-workflow app. Contact us for a quote.
+- [Data platforms](https://applair.in/services/data-platforms/index.md): Sales, ads and operations data in one place, checked every night, with a dashboard people use. Full project: 4–8 weeks. First step: data health check and dashboard. Contact us for a quote.
+- [AI-enabled applications](https://applair.in/services/ai-applications/index.md): Assistants that answer from your documents, with sources, and forms that sort themselves. Full project: 3–6 weeks. First step: an assistant over your documents. Contact us for a quote.
+- [Agentic workflows](https://applair.in/services/agentic-workflows/index.md): Agents that finish a job end to end, with a written policy, cost limits and a person who approves. Full project: 4–10 weeks. First step: one workflow with an approval step. Contact us for a quote.
 
 ## Who we work with
 
@@ -32,7 +32,7 @@ Prices are in US dollars. Links below go to Markdown copies of each page. Remove
 
 ## How we work
 
-- [Book a free 30-minute call](https://applair.in/book/index.md): Thirty minutes, free. Tell us what's not working and leave with a clear next step, a price range, and an honest view on whether you need us.
+- [Book a free 30-minute call](https://applair.in/book/index.md): Thirty minutes, free. Tell us what's not working and leave with a clear next step and an honest view on whether you need us.
 - [How we use AI safely with your data](https://applair.in/trust/index.md): Where your data lives, what AI may and may not do with it, who approves what, and how costs are capped. Each point links to a demo you can test.
 
 ## Blog

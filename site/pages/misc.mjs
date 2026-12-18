@@ -9,10 +9,10 @@ const wa = booking.whatsapp ? `<a class="btn btn-ghost" href="https://wa.me/${bo
 export default [
   doc({
     path: "/book/", title: "Book a free 30-minute call | AppLair", css: ["/assets/lab.css"], js: ["/assets/turnstile.js", "/assets/book.js"],
-    description: "Thirty minutes, free. Tell us what's not working and leave with a clear next step, a price range, and an honest view on whether you need us.",
+    description: "Thirty minutes, free. Tell us what's not working and leave with a clear next step and an honest view on whether you need us.",
     trail: [["Home", "/"], ["Book a call", null]], jsonld: [{ "@type": "ContactPage", name: "Book a free 30-minute call", url: SITE + "/book/", publisher: orgRef }, ...personLd()],
     html: `  <h1>Book a free 30-minute call</h1>
-  <p class="lede">Tell us what's not working. You'll leave with a clear next step and a price range, whether or not you hire us.</p>
+  <p class="lede">Tell us what's not working. You'll leave with a clear next step, whether or not you hire us. If you'd like us to do the work, we'll send a quote.</p>
 ${booking.url ? `  <div class="work-cta"><a class="btn btn-primary" href="${esc(booking.url)}" data-ev="book_click" id="book-tool">Pick a time →</a>${wa}</div>
   <p>Can't find a time that suits? Send us the details below instead.</p>` : wa ? `  <div class="work-cta">${wa}</div>` : ""}
   <form class="lab-form book-form" id="book-form">
@@ -33,11 +33,11 @@ ${booking.url ? `  <div class="work-cta"><a class="btn btn-primary" href="${esc(
   <h2>What happens on the call</h2>
   <ol>
     <li>You describe the problem and what it costs you in time, money or lost customers.</li>
-    <li>We tell you what we'd do first, roughly what it costs, and what could go wrong.</li>
+    <li>We tell you what we'd do first and what could go wrong, and follow up with a quote if you want one.</li>
     <li>If you don't need us, we say so and point you to something simpler.</li>
   </ol>
   <h2>Before you book</h2>
-  <p>Running the free <a href="/lab/#site-check">website check</a> first gives us both something concrete to talk about. You can also look through the <a href="/#offers">five offers and their prices</a>.</p>`,
+  <p>Running the free <a href="/lab/#site-check">website check</a> first gives us both something concrete to talk about. You can also look through the <a href="/#offers">five offers</a>.</p>`,
     after: personSection(),
   }),
   doc({
@@ -70,13 +70,13 @@ ${booking.url ? `  <div class="work-cta"><a class="btn btn-primary" href="${esc(
     description: "A one-page website for a two-doctor family clinic in Ghaziabad, in English and Hindi, with phone and WhatsApp booking for each doctor.",
     trail: [["Home", "/"], ["Work", "/#work"], ["SK Health", null]],
     html: `  <h1>SK Health</h1>
-  <p class="lede">A one-page website for Dr. Sanjeev Agarwal's family clinic in Nehru Nagar, Ghaziabad.</p>
+  <p class="lede">A one-page website for a family clinic in Ghaziabad.</p>
   <div class="fact-grid">
     <div class="fact"><div class="k">Type</div><div class="v">Clinic website</div></div>
     <div class="fact"><div class="k">Languages</div><div class="v">English and Hindi</div></div>
     <div class="fact"><div class="k">Built with</div><div class="v">Hand-written HTML on Cloudflare</div></div>
   </div>
-  <img class="case-img" src="/assets/work/sk-health.webp" alt="The SK Health home page, with a photo of Dr. Sanjeev Agarwal and a button for Hindi" width="960" height="600">
+  <img class="case-img" src="/assets/work/sk-health.webp" alt="The SK Health page, showing eight cards for the conditions the clinic treats" width="960" height="600">
   <h2>The problem</h2>
   <p>The clinic has a general physician and a visiting urologist, each with different days and a different phone number. Patients need to reach the right one without calling twice.</p>
   <h2>What we built</h2>
@@ -99,14 +99,14 @@ ${booking.url ? `  <div class="work-cta"><a class="btn btn-primary" href="${esc(
     description: "A 13-page urologist's website in English and Hindi, with WhatsApp booking for each clinic and text versions AI assistants can read. Live at uro-care.com.",
     trail: [["Home", "/"], ["Work", "/#work"], ["Uro-Care", null]],
     html: `  <h1>Uro-Care</h1>
-  <p class="lede">The website of Dr. Keshav Agarwal, a urologist who sees patients in Ghaziabad and Noida.</p>
+  <p class="lede">The website of a urologist who sees patients in Ghaziabad and Noida.</p>
   <div class="fact-grid">
     <div class="fact"><div class="k">Pages</div><div class="v">13, in English and Hindi</div></div>
     <div class="fact"><div class="k">Lighthouse, mobile</div><div class="v">Accessibility 100, SEO 100</div></div>
     <div class="fact"><div class="k">Our website check</div><div class="v">100 / 100</div></div>
   </div>
   <p class="measured">Measured on the live home page on 18 December 2026. <a href="/lab/?url=uro-care.com#site-check">Run the check yourself</a>.</p>
-  <img class="case-img" src="/assets/work/uro-care.webp" alt="The Uro-Care home page, with a photo of Dr. Keshav Agarwal and buttons to book and see locations" width="960" height="600">
+  <img class="case-img" src="/assets/work/uro-care.webp" alt="The Uro-Care site, showing a card for each area of treatment" width="960" height="600">
   <h2>The problem</h2>
   <p>Patients with a kidney stone or a prostate problem are often worried and searching on a phone, sometimes in Hindi. They need to understand the treatment, trust the doctor and know where to go on which day.</p>
   <h2>What we built</h2>

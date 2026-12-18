@@ -1,11 +1,11 @@
-import { OFFERS, SITE, range, usd } from "../config.mjs";
-import { bookBtn, offerLd, orgRef } from "../parts.mjs";
+import { OFFERS, QUOTE, SITE } from "../config.mjs";
+import { bookBtn, firstStep, offerLd, orgRef } from "../parts.mjs";
 import { crumbs, crumbsLd, esc } from "../layout.mjs";
 
 const COPY = {
   "ai-ready-websites": {
     title: "Website design and repair for small businesses | AppLair",
-    desc: "A fast website that Google and AI assistants can read. Tune-up from $400, full site $600 to $2,500, one to two weeks. Check your current site free.",
+    desc: "A fast website that Google and AI assistants can read. Start with a small tune-up. A full site takes one to two weeks. Check your current site free.",
     h1: "A website that brings people in",
     outcome: "Someone searches for what you do, finds you, understands you in a few seconds, and gets in touch. If any of those steps is broken today, that's what we fix.",
     who: ["Clinics, shops and local services whose site is slow, dated or hard to find", "Businesses that get work by word of mouth and want the website to help", "Anyone who asked ChatGPT about their own business and got a wrong answer"],
@@ -17,7 +17,7 @@ const COPY = {
   },
   "business-applications": {
     title: "Booking, enquiry and approval apps built for you | AppLair",
-    desc: "Replace the spreadsheet and the WhatsApp group with one small app. First workflow from $2,000, full projects $4,000 to $15,000. Try a live board.",
+    desc: "Replace the spreadsheet and the WhatsApp group with one small app. Start with a single workflow, and try a live board now.",
     h1: "An app for the job your spreadsheet can't do any more",
     outcome: "Requests arrive in one place, go to the right person and don't get lost. You can see what's waiting without asking anyone.",
     who: ["Teams that run bookings, stock or approvals from a shared sheet or a WhatsApp group", "Clinics and service businesses that lose enquiries when one person is away", "Owners who can't answer \"what's still open?\" without phoning around"],
@@ -29,7 +29,7 @@ const COPY = {
   },
   "data-platforms": {
     title: "Sales and operations dashboards you can trust | AppLair",
-    desc: "Bring sales, ads and operations data together, checked every night. Data health check and dashboard from $1,500. Try it on a sample or your own CSV.",
+    desc: "Bring sales, ads and operations data together, checked every night. Start with a data health check. Try it on a sample or your own CSV.",
     h1: "Numbers your whole team agrees on",
     outcome: "One dashboard, fed by your real systems, where a mistake in the data is caught before it reaches a decision.",
     who: ["Shops that sell on their own site, on Amazon and on Instagram, and total it by hand", "Teams where two people bring two different revenue figures to the same meeting", "Businesses about to put AI on top of data nobody has checked"],
@@ -41,7 +41,7 @@ const COPY = {
   },
   "ai-applications": {
     title: "AI assistants over your own documents | AppLair",
-    desc: "An assistant that answers from your documents, shows its sources and says when it doesn't know. From $2,500. Ask ours a question now.",
+    desc: "An assistant that answers from your documents, shows its sources and says when it doesn't know. Ask ours a question now.",
     h1: "An assistant that answers from your documents, not from thin air",
     outcome: "Customers and staff get a correct answer in seconds, with a link to where it came from. When the answer isn't in your documents, it says so.",
     who: ["Businesses that answer the same twenty questions every day", "Teams with manuals, policies or price lists nobody can search", "Anyone who tried a chatbot and stopped because it made things up"],
@@ -53,7 +53,7 @@ const COPY = {
   },
   "agentic-workflows": {
     title: "AI agents with approval steps and cost limits | AppLair",
-    desc: "Automate one job end to end with a written policy, a spending limit and a person who approves. From $3,500. Run our inbox agent now.",
+    desc: "Automate one job end to end with a written policy, a spending limit and a person who approves. Run our inbox agent now.",
     h1: "Hand over the routine work and keep the final say",
     outcome: "The agent does the reading, looking up and drafting. A person approves anything that spends money or reaches a customer.",
     who: ["Support inboxes where most messages follow a pattern", "Teams that copy data between two systems all day", "Companies already running AI agents that want to know they're set up safely"],
@@ -84,9 +84,9 @@ ${crumbs(trail)}
   <h1>${c.h1}</h1>
   <p class="lede">${c.outcome}</p>
   <div class="fact-grid">
-    <div class="fact"><div class="k">First step</div><div class="v">${o.firstName}, from ${usd(o.first)}</div></div>
-    <div class="fact"><div class="k">Full project</div><div class="v">${range(o)}</div></div>
-    <div class="fact"><div class="k">Typical time</div><div class="v">${o.time}</div></div>
+    <div class="fact"><div class="k">First step</div><div class="v">${o.firstName}</div></div>
+    <div class="fact"><div class="k">Full project</div><div class="v">${o.time}</div></div>
+    <div class="fact"><div class="k">Price</div><div class="v"><a href="/book/" data-ev="book_click">${QUOTE}</a></div></div>
   </div>
   <div class="work-cta">
     ${bookBtn()}
@@ -94,9 +94,9 @@ ${crumbs(trail)}
   </div>
   <h2>Who it's for</h2>
   ${ul(c.who)}
-  <h2>The first step: ${o.firstName.toLowerCase().replace("ai", "AI")}, from ${usd(o.first)}</h2>
+  <h2>The first step: ${firstStep(o)}</h2>
   <p>${c.firstText}</p>
-  <p>This step costs from ${usd(o.first)}, and the price is fixed before we start. A full project usually runs ${usd(o.low)} to ${usd(o.high)} over ${o.time.replace("–", " to ")}, and you decide on it after you've seen the first step work.</p>
+  <p>For the price, <a href="/book/" data-ev="book_click">contact us for a quote</a>. You agree it before any work starts. A full project usually takes ${o.time.replace("–", " to ")}, and you decide on it after you've seen the first step work.</p>
   <h2>What's included</h2>
   ${ul(c.included)}
   <h2>When we'd tell you not to</h2>

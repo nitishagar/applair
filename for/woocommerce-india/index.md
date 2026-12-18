@@ -28,7 +28,7 @@ Every extra plugin adds weight. Most of your buyers are on mobile data, and a sl
 
 ## How to start
 
-The plugin is free. If you'd like the rules set up for you along with a faster checkout, start with a site tune-up from $400. See [what's included in AI-ready websites](https://applair.in/services/ai-ready-websites/).
+The plugin is free. If you'd like the rules set up for you along with a faster checkout, start with a site tune-up. Contact us for a quote. See [what's included in AI-ready websites](https://applair.in/services/ai-ready-websites/).
 
 ---
 Book a free 30-minute call: https://applair.in/book/

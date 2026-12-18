@@ -6,9 +6,9 @@ Agentic workflows
 
 The agent does the reading, looking up and drafting. A person approves anything that spends money or reaches a customer.
 
-- **First step:** One workflow with an approval step, from $3,500
-- **Full project:** $8,000 – $30,000
-- **Typical time:** 4–10 weeks
+- **First step:** One workflow with an approval step
+- **Full project:** 4–10 weeks
+- **Price:** [Contact us for a quote](https://applair.in/book/)
 
 ## Who it's for
 
@@ -16,11 +16,11 @@ The agent does the reading, looking up and drafting. A person approves anything 
 - Teams that copy data between two systems all day
 - Companies already running AI agents that want to know they're set up safely
 
-## The first step: one workflow with an approval step, from $3,500
+## The first step: one workflow with an approval step
 
 We take one repeated job, write its policy down with you, and build the agent with an approval step. You run it next to your current process until you trust it.
 
-This step costs from $3,500, and the price is fixed before we start. A full project usually runs $8,000 to $30,000 over 4 to 10 weeks, and you decide on it after you've seen the first step work.
+For the price, [contact us for a quote](https://applair.in/book/). You agree it before any work starts. A full project usually takes 4 to 10 weeks, and you decide on it after you've seen the first step work.
 
 ## What's included
 

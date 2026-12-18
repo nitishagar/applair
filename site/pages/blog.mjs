@@ -164,7 +164,7 @@ ${crumbs(trail)}
   <p class="updated">${nice} · ${Math.max(1, Math.round(p.words / 220))} minute read</p>${p.html}
   <aside class="post-end">
     <p><strong>Try it:</strong> <a href="${p.demo[0]}">${p.demo[1]}</a>. It's free and needs no sign-up.</p>
-    <p>If it turns up something you'd like fixed, our first step is small and has a fixed price. <a href="/#offers">See the offers</a>, or talk it through with us.</p>
+    <p>If it turns up something you'd like fixed, our first step is small, and you get a quote before we begin. <a href="/#offers">See the offers</a>, or talk it through with us.</p>
     ${bookBtn()}
   </aside>
 </main>`,

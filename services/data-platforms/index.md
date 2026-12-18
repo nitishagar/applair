@@ -6,9 +6,9 @@ Data platforms
 
 One dashboard, fed by your real systems, where a mistake in the data is caught before it reaches a decision.
 
-- **First step:** Data health check and dashboard, from $1,500
-- **Full project:** $5,000 – $20,000
-- **Typical time:** 4–8 weeks
+- **First step:** Data health check and dashboard
+- **Full project:** 4–8 weeks
+- **Price:** [Contact us for a quote](https://applair.in/book/)
 
 ## Who it's for
 
@@ -16,11 +16,11 @@ One dashboard, fed by your real systems, where a mistake in the data is caught b
 - Teams where two people bring two different revenue figures to the same meeting
 - Businesses about to put AI on top of data nobody has checked
 
-## The first step: data health check and dashboard, from $1,500
+## The first step: data health check and dashboard
 
 We take your exports, report what's wrong with them (duplicates, blanks, mismatched dates), and give you one working dashboard.
 
-This step costs from $1,500, and the price is fixed before we start. A full project usually runs $5,000 to $20,000 over 4 to 8 weeks, and you decide on it after you've seen the first step work.
+For the price, [contact us for a quote](https://applair.in/book/). You agree it before any work starts. A full project usually takes 4 to 8 weeks, and you decide on it after you've seen the first step work.
 
 ## What's included
 

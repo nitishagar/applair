@@ -6,9 +6,9 @@ Business applications
 
 Requests arrive in one place, go to the right person and don't get lost. You can see what's waiting without asking anyone.
 
-- **First step:** One-workflow app, from $2,000
-- **Full project:** $4,000 – $15,000
-- **Typical time:** 3–6 weeks
+- **First step:** One-workflow app
+- **Full project:** 3–6 weeks
+- **Price:** [Contact us for a quote](https://applair.in/book/)
 
 ## Who it's for
 
@@ -16,11 +16,11 @@ Requests arrive in one place, go to the right person and don't get lost. You can
 - Clinics and service businesses that lose enquiries when one person is away
 - Owners who can't answer "what's still open?" without phoning around
 
-## The first step: one-workflow app, from $2,000
+## The first step: one-workflow app
 
 We pick the one workflow that hurts most and build it: a form, a board, the rules that sort it and a daily summary. Your team uses it for real.
 
-This step costs from $2,000, and the price is fixed before we start. A full project usually runs $4,000 to $15,000 over 3 to 6 weeks, and you decide on it after you've seen the first step work.
+For the price, [contact us for a quote](https://applair.in/book/). You agree it before any work starts. A full project usually takes 3 to 6 weeks, and you decide on it after you've seen the first step work.
 
 ## What's included
 

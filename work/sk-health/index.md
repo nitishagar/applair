@@ -2,7 +2,7 @@
 
 # SK Health
 
-A one-page website for Dr. Sanjeev Agarwal's family clinic in Nehru Nagar, Ghaziabad.
+A one-page website for a family clinic in Ghaziabad.
 
 - **Type:** Clinic website
 - **Languages:** English and Hindi

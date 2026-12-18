@@ -1,5 +1,5 @@
 // Blocks used on more than one page.
-import { OFFERS, SITE, booking, founding, person, range, usd } from "./config.mjs";
+import { OFFERS, QUOTE, SITE, booking, founding, person } from "./config.mjs";
 import { esc } from "./layout.mjs";
 
 export const bookBtn = (label = "Book a free 30-minute call →", cls = "btn-primary", q = "") => `<a class="btn ${cls}" href="/book/${q}" data-ev="book_click">${label}</a>`;
@@ -12,12 +12,15 @@ export const checkForm = (id, { value = "", label = "Your website address", butt
         </div>
       </form>`;
 
+/** "Site tune-up" → "site tune-up", keeping AI in capitals. */
+export const firstStep = (o) => o.firstName[0].toLowerCase() + o.firstName.slice(1);
+
 export const offerCards = (h = "h3") => `<div class="offer-grid">
 ${OFFERS.map((o) => `      <article class="offer" id="${o.id}">
         <${h}><a href="/services/${o.slug}/">${o.name}</a></${h}>
         <p>${o.line}</p>
-        <p class="first"><strong>Start with:</strong> ${o.firstName.toLowerCase().replace("ai", "AI")}, from ${usd(o.first)}</p>
-        <p class="price">Full project ${range(o)} · ${o.time}</p>
+        <p class="first"><strong>Start with:</strong> ${firstStep(o)}</p>
+        <p class="price">Full project: ${o.time}. <a href="/book/" data-ev="book_click">${QUOTE}</a></p>
         <p class="offer-links"><a href="/services/${o.slug}/">What's included</a> <a href="${o.demo.href}">Try the demo</a></p>
       </article>`).join("\n")}
       <aside class="offer offer-ask">
@@ -52,7 +55,6 @@ export const personLd = () => (!person.on || !person.name ? [] : [{ "@type": "Pe
 
 export const offerLd = (o) => ({
   "@type": "Offer", url: `${SITE}/services/${o.slug}/`, itemOffered: { "@type": "Service", name: o.name, description: o.line },
-  priceSpecification: { "@type": "PriceSpecification", priceCurrency: "USD", minPrice: o.low, maxPrice: o.high },
 });
 
 export const orgRef = { "@id": SITE + "/#org" };

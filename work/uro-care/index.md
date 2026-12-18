@@ -2,7 +2,7 @@
 
 # Uro-Care
 
-The website of Dr. Keshav Agarwal, a urologist who sees patients in Ghaziabad and Noida.
+The website of a urologist who sees patients in Ghaziabad and Noida.
 
 - **Pages:** 13, in English and Hindi
 - **Lighthouse, mobile:** Accessibility 100, SEO 100

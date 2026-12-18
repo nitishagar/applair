@@ -28,7 +28,7 @@ Yours would use your inbox, your customer list and your policy. See [agentic wor
 
 ## An assistant that shows its sources
 
-Ask about our prices, time frames or past work. It answers from this website only, links to the page it used, and says so when it doesn't know.
+Ask about our services, time frames or past work. It answers from this website only, links to the page it used, and says so when it doesn't know.
 
 Yours would answer from your documents. See [AI-enabled applications](https://applair.in/services/ai-applications/). We don't store the questions.
 
@@ -46,47 +46,47 @@ It reads settings only. It is not a penetration test. The scanner is [open sourc
 
 ## Want one of these for your business?
 
-Each starts with a small fixed-price step. A free call turns the range into one number.
+Each starts with a small step. Tell us what you need and we'll send you a quote.
 
 ### AI-ready websites
 
 A fast site that people, Google and AI assistants can all read, trust and book from.
 
-**Start with:** site tune-up, from $400
+**Start with:** site tune-up
 
-Full project $600 – $2,500 · 1–2 weeks
+Full project: 1–2 weeks. [Contact us for a quote](https://applair.in/book/)
 
 ### Business applications
 
 Booking, enquiry, stock or approval apps that replace the spreadsheet and the WhatsApp group.
 
-**Start with:** one-workflow app, from $2,000
+**Start with:** one-workflow app
 
-Full project $4,000 – $15,000 · 3–6 weeks
+Full project: 3–6 weeks. [Contact us for a quote](https://applair.in/book/)
 
 ### Data platforms
 
 Sales, ads and operations data in one place, checked every night, with a dashboard people use.
 
-**Start with:** data health check and dashboard, from $1,500
+**Start with:** data health check and dashboard
 
-Full project $5,000 – $20,000 · 4–8 weeks
+Full project: 4–8 weeks. [Contact us for a quote](https://applair.in/book/)
 
 ### AI-enabled applications
 
 Assistants that answer from your documents, with sources, and forms that sort themselves.
 
-**Start with:** an assistant over your documents, from $2,500
+**Start with:** an assistant over your documents
 
-Full project $5,000 – $20,000 · 3–6 weeks
+Full project: 3–6 weeks. [Contact us for a quote](https://applair.in/book/)
 
 ### Agentic workflows
 
 Agents that finish a job end to end, with a written policy, cost limits and a person who approves.
 
-**Start with:** one workflow with an approval step, from $3,500
+**Start with:** one workflow with an approval step
 
-Full project $8,000 – $30,000 · 4–10 weeks
+Full project: 4–10 weeks. [Contact us for a quote](https://applair.in/book/)
 
 Not sure which one fits?
 

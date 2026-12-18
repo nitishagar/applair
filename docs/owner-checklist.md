@@ -4,10 +4,10 @@ What only you can decide or switch on. The site works without any of it.
 
 ## Before merging
 
-- [ ] **Prices.** Check the five offers in `site/config.mjs`. They are in US dollars, including on the pages aimed at India.
+- [x] **Prices.** None are shown. Every offer says "Contact us for a quote".
 - [ ] **Copy.** Read `/`, `/trust/` and the four blog posts. The trust page makes promises: clients own the code and accounts, and you never train AI on their data.
 - [ ] **Hindi.** Read the Hindi section on `/for/clinics/`.
-- [ ] **The doctors.** Make sure Dr. Keshav Agarwal and Dr. Sanjeev Agarwal are happy to be named, with a screenshot of their site.
+- [x] **Client names.** Projects are shown as Uro-Care and SK Health, without the doctors' names or photos.
 - [ ] **Client sites.** Run the Lab's check on every site we link to as proof, and fix what it finds first. Prospects will do the same.
 
 ## Edit `site/config.mjs`, then `npm run build`
@@ -20,7 +20,7 @@ What only you can decide or switch on. The site works without any of it.
 
 ## In the Cloudflare dashboard
 
-Create the databases once, from a terminal that is logged in to Cloudflare:
+Both databases were created and loaded on 18 December 2026. To rebuild them from scratch:
 
 ```sh
 npx wrangler d1 create applair-lab

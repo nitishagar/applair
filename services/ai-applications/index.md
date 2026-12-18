@@ -6,9 +6,9 @@ AI-enabled applications
 
 Customers and staff get a correct answer in seconds, with a link to where it came from. When the answer isn't in your documents, it says so.
 
-- **First step:** An assistant over your documents, from $2,500
-- **Full project:** $5,000 – $20,000
-- **Typical time:** 3–6 weeks
+- **First step:** An assistant over your documents
+- **Full project:** 3–6 weeks
+- **Price:** [Contact us for a quote](https://applair.in/book/)
 
 ## Who it's for
 
@@ -16,11 +16,11 @@ Customers and staff get a correct answer in seconds, with a link to where it cam
 - Teams with manuals, policies or price lists nobody can search
 - Anyone who tried a chatbot and stopped because it made things up
 
-## The first step: an assistant over your documents, from $2,500
+## The first step: an assistant over your documents
 
 We take one set of documents, build an assistant over them, and test it with real questions your customers ask. You see the score before it goes live.
 
-This step costs from $2,500, and the price is fixed before we start. A full project usually runs $5,000 to $20,000 over 3 to 6 weeks, and you decide on it after you've seen the first step work.
+For the price, [contact us for a quote](https://applair.in/book/). You agree it before any work starts. A full project usually takes 3 to 6 weeks, and you decide on it after you've seen the first step work.
 
 ## What's included
 

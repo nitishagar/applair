@@ -38,7 +38,7 @@ We build software. We don't give legal advice, so please check the rules for you
 
 ## How to start
 
-Start with a data health check and one dashboard, from $1,500. If it's the storefront that needs work, see [Shopify app development](https://applair.in/services/shopify-app-development/). See [what's included in Data platforms](https://applair.in/services/data-platforms/).
+Start with a data health check and one dashboard. Contact us for a quote. If it's the storefront that needs work, see [Shopify app development](https://applair.in/services/shopify-app-development/). See [what's included in Data platforms](https://applair.in/services/data-platforms/).
 
 ---
 Book a free 30-minute call: https://applair.in/book/

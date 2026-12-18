@@ -44,7 +44,7 @@ Take the one spreadsheet you use to make decisions. Look for duplicates, blanks 
 
 **Try it:** [Check a spreadsheet](https://applair.in/lab/#data-demo). It's free and needs no sign-up.
 
-If it turns up something you'd like fixed, our first step is small and has a fixed price. [See the offers](https://applair.in/#offers), or talk it through with us.
+If it turns up something you'd like fixed, our first step is small, and you get a quote before we begin. [See the offers](https://applair.in/#offers), or talk it through with us.
 
 ---
 Book a free 30-minute call: https://applair.in/book/

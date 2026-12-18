@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
-import { OFFERS, usd } from "../site/config.mjs";
+import { OFFERS } from "../site/config.mjs";
 import { runAudit } from "../worker/audit.js";
 
 const files = execFileSync("git", ["ls-files", "-co", "--exclude-standard", "*.html"], { encoding: "utf8" }).split("\n").filter((f) => f && !f.startsWith("gym/") && existsSync(f));
@@ -51,13 +51,19 @@ test("sitemap lists real pages once, and no saved reports", () => {
   for (const o of OFFERS) assert.ok(locs.includes(`/services/${o.slug}/`));
 });
 
-test("prices on hand-written pages match the config", () => {
-  for (const [f, h] of html) {
-    if (!/^services\/(website|mobile|shopify|woo)/.test(f)) continue;
-    const o = OFFERS.find((x) => h.includes(`falls under <a href="/services/${x.slug}/"`));
-    assert.ok(o, f);
-    for (const n of [o.first, o.low, o.high]) assert.ok(h.includes(usd(n)), `${f}: ${usd(n)}`);
+test("no prices anywhere, and every offer asks for a quote", () => {
+  const texts = new Map([...html, ["llms.txt", readFileSync("llms.txt", "utf8")], ["index", readFileSync("worker/site-index.js", "utf8")]]);
+  for (const [f, h] of texts) {
+    // The demo shop's $50 limit and $129 order are part of a made-up story.
+    const own = h.replace(/\$(50|129)\b/g, "");
+    assert.ok(!/\$\s?\d|priceRange|priceSpecification/.test(own), f);
   }
+  for (const o of OFFERS) assert.match(html.get(`services/${o.slug}/index.html`), /Contact us for a quote/);
+});
+
+test("clients are shown as projects, never by a doctor's name", () => {
+  for (const [f, h] of html) assert.doesNotMatch(h, /keshav|sanjeev|agarwal/i, f);
+  assert.doesNotMatch(readFileSync("worker/site-index.js", "utf8"), /keshav|sanjeev|agarwal/i);
 });
 
 test("source folders are kept off the public site", () => {

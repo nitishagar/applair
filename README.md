@@ -4,13 +4,13 @@ Source for **[applair.in](https://applair.in)**: the AppLair studio site, the AI
 Lab demos, and the privacy policies for apps published under AppLair.
 
 - `/` home · `/lab/` six live demos · `/book/` free call
-- `/services/<offer>/` five priced offers, plus four older platform pages
+- `/services/<offer>/` five offers, plus four older platform pages
 - `/for/clinics/` · `/for/shopify-brands/` · `/for/woocommerce-india/`
 - `/work/…` case studies · `/blog/…` posts · `/trust/` · `/privacy/…`
 
 ## Changing the site
 
-Prices, the booking link, the founding-client banner and the "who builds this"
+Offers, the booking link, the founding-client banner and the "who builds this"
 section are all set in **`site/config.mjs`**. Copy for generated pages is in
 `site/pages/`.
 

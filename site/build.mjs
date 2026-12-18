@@ -8,8 +8,9 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
-import { SITE, UPDATED, ASSET_V, OFFERS, EMAIL, range, usd } from "./config.mjs";
+import { SITE, UPDATED, ASSET_V, OFFERS, EMAIL, QUOTE } from "./config.mjs";
 import { page, header, footer } from "./layout.mjs";
+import { firstStep } from "./parts.mjs";
 import { toMarkdown, sections } from "./markdown.mjs";
 import { orderFiles } from "./orders.mjs";
 import home from "./pages/home.mjs";
@@ -59,9 +60,9 @@ out.set("_redirects", missing.length ? red.replace("# Clean URLs\n", `# Clean UR
 const link = (p, text) => `- [${p.title.split(" | ")[0]}](${SITE}${p.path}index.md): ${text || p.description}`;
 out.set("llms.txt", `# AppLair
 
-> AppLair is a small software studio that builds websites, business apps, data dashboards, AI assistants and AI agents for small businesses. Every offer starts with a small fixed-price step. Contact: ${EMAIL}. Book a free 30-minute call: ${SITE}/book/
+> AppLair is a small software studio that builds websites, business apps, data dashboards, AI assistants and AI agents for small businesses. Every offer starts with one small step. Contact: ${EMAIL}. Book a free 30-minute call: ${SITE}/book/
 
-Prices are in US dollars. Links below go to Markdown copies of each page. Remove \`index.md\` for the normal page.
+For prices, contact us for a quote. Links below go to Markdown copies of each page. Remove \`index.md\` for the normal page.
 
 ## Try it live
 
@@ -69,7 +70,7 @@ ${link(lab)}
 
 ## Offers
 
-${OFFERS.map((o) => `- [${o.name}](${SITE}/services/${o.slug}/index.md): ${o.line} Full project ${range(o)}, ${o.time}. First step: ${o.firstName.toLowerCase().replace("ai", "AI")}, from ${usd(o.first)}.`).join("\n")}
+${OFFERS.map((o) => `- [${o.name}](${SITE}/services/${o.slug}/index.md): ${o.line} Full project: ${o.time}. First step: ${firstStep(o)}. ${QUOTE}.`).join("\n")}
 
 ## Who we work with
 

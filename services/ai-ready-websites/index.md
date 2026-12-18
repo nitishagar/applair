@@ -6,9 +6,9 @@ AI-ready websites
 
 Someone searches for what you do, finds you, understands you in a few seconds, and gets in touch. If any of those steps is broken today, that's what we fix.
 
-- **First step:** Site tune-up, from $400
-- **Full project:** $600 – $2,500
-- **Typical time:** 1–2 weeks
+- **First step:** Site tune-up
+- **Full project:** 1–2 weeks
+- **Price:** [Contact us for a quote](https://applair.in/book/)
 
 ## Who it's for
 
@@ -16,11 +16,11 @@ Someone searches for what you do, finds you, understands you in a few seconds, a
 - Businesses that get work by word of mouth and want the website to help
 - Anyone who asked ChatGPT about their own business and got a wrong answer
 
-## The first step: site tune-up, from $400
+## The first step: site tune-up
 
 We run the full check on your site, fix the things that cost you the most visitors, and show you the before and after.
 
-This step costs from $400, and the price is fixed before we start. A full project usually runs $600 to $2,500 over 1 to 2 weeks, and you decide on it after you've seen the first step work.
+For the price, [contact us for a quote](https://applair.in/book/). You agree it before any work starts. A full project usually takes 1 to 2 weeks, and you decide on it after you've seen the first step work.
 
 ## What's included
 
