@@ -52,7 +52,7 @@ ${foundingBanner()}
     </div>
     <div class="case-grid">
       <article class="case">
-        <a class="case-shot" href="/work/uro-care/" tabindex="-1" aria-hidden="true"><img src="/assets/work/uro-care.webp" alt="" width="960" height="600" loading="lazy"></a>
+        <a class="case-shot" href="/work/uro-care/" tabindex="-1" aria-hidden="true"><img src="/assets/work/uro-care-hero.webp" alt="" width="960" height="600" loading="lazy"></a>
         <h3><a href="/work/uro-care/">Uro-Care</a></h3>
         <p class="app-tag">Urology practice</p>
         <p>Treatment pages patients can understand, a WhatsApp booking link for each clinic location, and text versions AI assistants can read.</p>
@@ -65,7 +65,7 @@ ${foundingBanner()}
         <p class="app-links"><a class="more" href="/work/uro-care/">Case study</a><a href="https://uro-care.com/">Live site</a></p>
       </article>
       <article class="case">
-        <a class="case-shot" href="/work/sk-health/" tabindex="-1" aria-hidden="true"><img src="/assets/work/sk-health.webp" alt="" width="960" height="600" loading="lazy"></a>
+        <a class="case-shot" href="/work/sk-health/" tabindex="-1" aria-hidden="true"><img src="/assets/work/sk-health-hero.webp" alt="" width="960" height="600" loading="lazy"></a>
         <h3><a href="/work/sk-health/">SK Health</a></h3>
         <p class="app-tag">Family clinic</p>
         <p>One page for a clinic with two doctors. Patients pick the right doctor, see the hours, and call or message that doctor directly.</p>
