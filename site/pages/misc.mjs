@@ -76,7 +76,7 @@ ${booking.url ? `  <div class="work-cta"><a class="btn btn-primary" href="${esc(
     <div class="fact"><div class="k">Languages</div><div class="v">English and Hindi</div></div>
     <div class="fact"><div class="k">Built with</div><div class="v">Hand-written HTML on Cloudflare</div></div>
   </div>
-  <img class="case-img" src="/assets/work/sk-health.webp" alt="The SK Health page, showing eight cards for the conditions the clinic treats" width="960" height="600">
+  <img class="case-img" src="/assets/work/sk-health-hero.webp" alt="Home page of the SK Health clinic website, with a portrait of the doctor and the clinic's contact links" width="960" height="600">
   <h2>The problem</h2>
   <p>The clinic has a general physician and a visiting urologist, each with different days and a different phone number. Patients need to reach the right one without calling twice.</p>
   <h2>What we built</h2>
@@ -106,7 +106,7 @@ ${booking.url ? `  <div class="work-cta"><a class="btn btn-primary" href="${esc(
     <div class="fact"><div class="k">Our website check</div><div class="v">100 / 100</div></div>
   </div>
   <p class="measured">Measured on the live home page on 18 December 2026. <a href="/lab/?url=uro-care.com#site-check">Run the check yourself</a>.</p>
-  <img class="case-img" src="/assets/work/uro-care.webp" alt="The Uro-Care site, showing a card for each area of treatment" width="960" height="600">
+  <img class="case-img" src="/assets/work/uro-care-hero.webp" alt="Home page of the Uro-Care clinic website, with a portrait of the doctor and a Book Consultation button" width="960" height="600">
   <h2>The problem</h2>
   <p>Patients with a kidney stone or a prostate problem are often worried and searching on a phone, sometimes in Hindi. They need to understand the treatment, trust the doctor and know where to go on which day.</p>
   <h2>What we built</h2>
