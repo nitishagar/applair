@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Lab: try our work live | AppLair</title>
+  <meta name="description" content="Three working demos from AppLair: check how AI-ready your website is, turn a spreadsheet into a dashboard, and watch an inbox agent work with a human approval step.">
+  <meta name="theme-color" content="#0a0b0f">
+  <link rel="canonical" href="https://applair.in/lab/">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/style.css?v=5">
+  <link rel="stylesheet" href="/assets/lab.css?v=1">
+  <meta property="og:title" content="AI Lab: try our work live | AppLair">
+  <meta property="og:description" content="Check your website, profile a spreadsheet, and watch an inbox agent work. Free, no sign-up.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://applair.in/lab/">
+  <meta property="og:image" content="https://applair.in/assets/og-image.png">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": "https://applair.in/lab/",
+  "name": "AppLair AI Lab",
+  "isPartOf": { "@id": "https://applair.in/#org" },
+  "description": "Live demos of AppLair's website, data, AI and agent work."
+}
+  </script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/">
+      <span class="mark" aria-hidden="true"></span>
+      <span>AppLair</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/lab/" aria-current="page">Lab</a>
+      <a href="/#work">Work</a>
+      <a href="/#services">Services</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero lab-hero">
+    <div class="hero-inner">
+      <span class="eyebrow"><span class="dot" aria-hidden="true"></span> AI Lab</span>
+      <h1>Try the work <span class="grad">before you talk to us.</span></h1>
+      <p class="lead">Three small, real demos of what we build. They run on our own site, cost you nothing, and need no sign-up. When one looks like your problem, the same thing built on your systems has a fixed price.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#site-check">Check my website →</a>
+        <a class="btn btn-ghost" href="#offers">See the five offers</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Demo 1: website check -->
+  <section class="lab-demo" id="site-check" aria-labelledby="site-check-h">
+    <div class="section-inner">
+    <div class="section-head">
+      <span class="kicker">Demo 1 · Websites</span>
+      <h2 id="site-check-h">How ready is your site for search and AI assistants?</h2>
+      <p>We fetch one page plus robots.txt, llms.txt and sitemap.xml, the way a crawler would, and sort what we find into three piles. Nothing is stored.</p>
+    </div>
+    <form class="lab-form" id="audit-form" autocomplete="off">
+      <label for="audit-url">Website address</label>
+      <div class="lab-row">
+        <input id="audit-url" name="url" type="text" inputmode="url" placeholder="yourbusiness.com" required maxlength="300">
+        <button class="btn btn-primary" type="submit">Check it</button>
+      </div>
+      <div class="ts-slot" data-turnstile></div>
+    </form>
+    <div class="lab-out" id="audit-out" aria-live="polite"></div>
+    <p class="lab-note">For a client this becomes the <a href="#offer-websites">AI-ready website</a> offer, or the free findings call that turns this list into one fixed price.</p>
+  </div>
+  </section>
+
+  <!-- Demo 2: data -->
+  <section class="lab-demo" id="data-demo" aria-labelledby="data-demo-h">
+    <div class="section-inner">
+    <div class="section-head">
+      <span class="kicker">Demo 2 · Data platforms</span>
+      <h2 id="data-demo-h">From a messy spreadsheet to a dashboard you can trust</h2>
+      <p>Load our sample shop orders, or pick a CSV of your own. It is read in your browser and never leaves your device. You get a health check of the data first, then a chart.</p>
+    </div>
+    <div class="lab-row">
+      <button class="btn btn-ghost" type="button" id="data-sample">Use sample orders</button>
+      <label class="btn btn-ghost lab-file">Choose my CSV<input type="file" id="data-file" accept=".csv,text/csv"></label>
+    </div>
+    <div class="lab-out" id="data-out" aria-live="polite"></div>
+    <p class="lab-note">For a client this becomes the <a href="#offer-data">data platform</a> offer: the same checks run every night on your real sources, with a dashboard and plain-English questions on top.</p>
+  </div>
+  </section>
+
+  <!-- Demo 3: agent -->
+  <section class="lab-demo" id="agent-demo" aria-labelledby="agent-demo-h">
+    <div class="section-inner">
+    <div class="section-head">
+      <span class="kicker">Demo 3 · Agentic workflows</span>
+      <h2 id="agent-demo-h">An inbox agent that knows when to stop</h2>
+      <p>A small shop's support inbox. The agent reads a message, looks the customer up, applies the shop's written policy, drafts a reply, checks it, and waits for a person. Every step is shown. The customer data is fake and nothing is sent.</p>
+    </div>
+    <div class="lab-samples" id="agent-samples" role="group" aria-label="Sample messages"></div>
+    <form class="lab-form" id="agent-form">
+      <label for="agent-text">Customer message</label>
+      <textarea id="agent-text" rows="4" maxlength="1200" placeholder="Pick a sample above, or write your own."></textarea>
+      <input type="hidden" id="agent-from" value="">
+      <div class="lab-row">
+        <button class="btn btn-primary" type="submit">Run the agent</button>
+      </div>
+      <div class="ts-slot" data-turnstile></div>
+    </form>
+    <div class="lab-out" id="agent-out" aria-live="polite"></div>
+    <p class="lab-note">For a client this becomes the <a href="#offer-agents">agentic workflow</a> offer: your inbox, your CRM, your policy, with tests that run before every change.</p>
+  </div>
+  </section>
+
+  <!-- Offers -->
+  <section class="lab-demo" id="offers" aria-labelledby="offers-h">
+    <div class="section-inner">
+    <div class="section-head">
+      <span class="kicker">Five offers</span>
+      <h2 id="offers-h">One studio, from website to agent.</h2>
+      <p>Each offer has a small fixed-price first step, so you can see results before you commit to more. Prices are starting ranges; a free 30-minute call turns them into one number.</p>
+    </div>
+    <div class="offer-grid">
+      <article class="offer" id="offer-websites">
+        <h3>AI-ready websites</h3>
+        <p>Fast sites that search engines and AI assistants can read, cite and book from.</p>
+        <p class="price">$600 – $2,500 · 1–2 weeks</p>
+        <p class="first">First step: site tune-up from $400</p>
+      </article>
+      <article class="offer" id="offer-apps">
+        <h3>Business applications</h3>
+        <p>Booking, intake, inventory or approval apps that replace the spreadsheet and the WhatsApp group.</p>
+        <p class="price">$4,000 – $15,000 · 3–6 weeks</p>
+        <p class="first">First step: one-workflow app from $2,000</p>
+      </article>
+      <article class="offer" id="offer-data">
+        <h3>Data platforms</h3>
+        <p>Your sales, ads and operations data in one place, checked nightly, with a dashboard people use.</p>
+        <p class="price">$5,000 – $20,000 · 4–8 weeks</p>
+        <p class="first">First step: data health check and dashboard from $1,500</p>
+      </article>
+      <article class="offer" id="offer-ai">
+        <h3>AI-enabled applications</h3>
+        <p>Assistants over your documents, forms that read themselves, search that understands questions.</p>
+        <p class="price">$5,000 – $20,000 · 3–6 weeks</p>
+        <p class="first">First step: an assistant over your docs from $2,500</p>
+      </article>
+      <article class="offer" id="offer-agents">
+        <h3>Agentic workflows</h3>
+        <p>Agents that do a job end to end, with written policy, tests, cost limits and a person who approves.</p>
+        <p class="price">$8,000 – $30,000 · 4–10 weeks</p>
+        <p class="first">First step: one workflow with an approval step from $3,500</p>
+      </article>
+    </div>
+    <div class="work-cta">
+      <a class="btn btn-primary" href="mailto:projects@applair.in?subject=Free%2030-minute%20call">Book a free 30-minute call →</a>
+      <a class="btn btn-ghost" href="/#work">See shipped work</a>
+    </div>
+  </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span>© <span data-year>2026</span> AppLair.</span>
+    <span>
+      <a href="/">Home</a>
+      · <a href="/privacy/">Privacy</a>
+      · <a href="mailto:projects@applair.in">Start a project →</a>
+    </span>
+  </div>
+</footer>
+
+<script src="/assets/main.js?v=5" defer></script>
+<script src="/assets/lab.js?v=1" defer></script>
+</body>
+</html>

@@ -1,0 +1,22 @@
+# AppLair
+
+> AppLair is a small software studio. We build AI-ready websites, business applications, data platforms, AI-enabled applications and agentic workflows, each with a small fixed-price first step. Contact: projects@applair.in
+
+## Try it live
+
+- [AI Lab](https://applair.in/lab/): website readiness check, spreadsheet health check and dashboard, and an inbox agent with a human approval step.
+
+## Offers
+
+- [AI-ready websites](https://applair.in/lab/#offer-websites): $600 to $2,500, 1 to 2 weeks.
+- [Business applications](https://applair.in/lab/#offer-apps): $4,000 to $15,000, 3 to 6 weeks.
+- [Data platforms](https://applair.in/lab/#offer-data): $5,000 to $20,000, 4 to 8 weeks.
+- [AI-enabled applications](https://applair.in/lab/#offer-ai): $5,000 to $20,000, 3 to 6 weeks.
+- [Agentic workflows](https://applair.in/lab/#offer-agents): $8,000 to $30,000, 4 to 10 weeks.
+
+## Shipped work
+
+- [DualUnit](https://applair.in/work/dualunit/): Shopify app for EU and US unit pricing.
+- [PriceAnchor](https://applair.in/work/priceanchor/): Shopify app for EU and US discount compliance.
+- [COD Rulebook](https://applair.in/work/cod-rulebook/): free WooCommerce plugin for cash-on-delivery rules.
+- [Uro-Care](https://applair.in/work/uro-care/): bilingual clinic website on Cloudflare.
