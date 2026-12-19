@@ -2,7 +2,7 @@
 
 # Website and Lab privacy
 
-Last updated: 18 December 2026
+Last updated: 19 December 2026
 
 This page covers applair.in and the demos in the [AI Lab](https://applair.in/lab/). Our apps have [their own policies](https://applair.in/privacy/).
 
@@ -11,6 +11,8 @@ This page covers applair.in and the demos in the [AI Lab](https://applair.in/lab
 - We run no ads and set no cookies of our own. Cloudflare Web Analytics, from our hosting provider, counts visits and measures page speed without cookies.
 - Your CSV file and your AI agent config never leave your browser.
 - We keep personal details only when you send them to us and tick the box.
+
+The WhatsApp button opens WhatsApp, whose own privacy policy applies to messages you send there.
 
 ## What each demo stores
 

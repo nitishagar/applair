@@ -3,15 +3,15 @@
 // unconfirmed is ever published.
 
 export const SITE = "https://applair.in";
-export const UPDATED = "2026-12-18"; // lastmod for generated pages; bump when copy changes
+export const UPDATED = "2026-12-19"; // lastmod for generated pages; bump when copy changes
 export const ASSET_V = "7"; // bump when style.css, main.js, lab.css or lab.js change
 
 export const EMAIL = "projects@applair.in";
 
 export const booking = {
   url: null, // e.g. "https://cal.com/applair/30min". Until set, /book/ uses the form and email.
-  whatsapp: null, // digits only with country code, e.g. "919800000000"
-  replyPromise: null, // e.g. "We reply within one working day." Only if you will keep it.
+  whatsapp: true, // boolean: show the WhatsApp buttons. The number is the Cloudflare secret WHATSAPP_NUMBER (digits only with country code, 8-15 digits), never in this repo.
+  replyPromise: "We reply within 24 hours.", // shown on /book/ and beside the home closing call to action. Only if you will keep it.
 };
 
 // Founding-client banner on / and /lab/. Needs every field, and hides itself after `ends`.

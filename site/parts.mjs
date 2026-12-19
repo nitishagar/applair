@@ -4,6 +4,8 @@ import { esc } from "./layout.mjs";
 
 export const bookBtn = (label = "Book a free 30-minute call →", cls = "btn-primary", q = "") => `<a class="btn ${cls}" href="/book/${q}" data-ev="book_click">${label}</a>`;
 
+export const waBtn = (cls = "btn-ghost") => booking.whatsapp ? `<a class="btn ${cls}" href="/whatsapp" rel="nofollow" data-ev="whatsapp_click">Message us on WhatsApp</a>` : "";
+
 export const checkForm = (id, { value = "", label = "Your website address", button = "Check my site, free" } = {}) => `<form class="check-form" action="/lab/" method="get">
         <label for="${id}">${label}</label>
         <div class="check-row">

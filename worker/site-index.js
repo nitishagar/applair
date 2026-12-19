@@ -34,7 +34,7 @@ export const SECTIONS = [
   "url": "/",
   "page": "AppLair",
   "heading": "Tell us what's not working",
-  "text": "Thirty minutes, free. If a smaller fix or an off-the-shelf tool would do, we'll say so."
+  "text": "Thirty minutes, free. If a smaller fix or an off-the-shelf tool would do, we'll say so. We reply within 24 hours."
  },
  {
   "url": "/services/ai-ready-websites/",
@@ -274,7 +274,7 @@ export const SECTIONS = [
   "url": "/book/",
   "page": "Book a free 30-minute call",
   "heading": "Book a free 30-minute call",
-  "text": "Tell us what's not working. You'll leave with a clear next step, whether or not you hire us. If you'd like us to do the work, we'll send a quote. Prefer to write it yourself? projects@applair.in"
+  "text": "Tell us what's not working. You'll leave with a clear next step, whether or not you hire us. If you'd like us to do the work, we'll send a quote. Prefer to write it yourself? projects@applair.in. We reply within 24 hours."
  },
  {
   "url": "/book/",
@@ -352,13 +352,13 @@ export const SECTIONS = [
   "url": "/privacy/website/",
   "page": "Website and Lab privacy",
   "heading": "Website and Lab privacy",
-  "text": "Last updated: 18 December 2026. This page covers applair.in and the demos in the AI Lab. Our apps have their own policies."
+  "text": "Last updated: 19 December 2026. This page covers applair.in and the demos in the AI Lab. Our apps have their own policies."
  },
  {
   "url": "/privacy/website/",
   "page": "Website and Lab privacy",
   "heading": "In short",
-  "text": "We run no ads and set no cookies of our own. Cloudflare Web Analytics, from our hosting provider, counts visits and measures page speed without cookies. Your CSV file and your AI agent config never leave your browser. We keep personal details only when you send them to us and tick the box."
+  "text": "We run no ads and set no cookies of our own. Cloudflare Web Analytics, from our hosting provider, counts visits and measures page speed without cookies. Your CSV file and your AI agent config never leave your browser. We keep personal details only when you send them to us and tick the box. The WhatsApp button opens WhatsApp, whose own privacy policy applies to messages you send there."
  },
  {
   "url": "/privacy/website/",

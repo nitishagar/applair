@@ -2,7 +2,7 @@
 
 # Three data problems hiding in most spreadsheets
 
-18 December 2026 · 3 minute read
+19 December 2026 · 3 minute read
 
 A chart looks certain. It has clean bars and round numbers, and it goes straight into a decision. The spreadsheet behind it might have the same order in it twice, and the chart will never tell you.
 

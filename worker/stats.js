@@ -1,7 +1,7 @@
 // Anonymous daily counters. No cookies, no visitor ids, no raw IPs.
 import { takeBudget, today } from "./guard.js";
 
-const EVENTS = new Set(["view", "book_click", "call_request", "audit_run", "csv_run", "agent_run", "ask_run", "data_run", "scan_run", "board_run", "report_saved"]);
+const EVENTS = new Set(["view", "book_click", "whatsapp_click", "call_request", "audit_run", "csv_run", "agent_run", "ask_run", "data_run", "scan_run", "board_run", "report_saved"]);
 const cleanPath = (p) => (/^\/[a-z0-9\-/]{0,80}$/.test(String(p)) ? String(p).replace(/^\/lab\/r\/.*/, "/lab/r/") : "/other");
 
 export async function count(env, name, page) {

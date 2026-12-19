@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /whatsapp
 
 Sitemap: https://applair.in/sitemap.xml

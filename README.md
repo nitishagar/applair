@@ -37,10 +37,11 @@ headers or redirects.
 
 ## The demo API
 
-`functions/` holds two thin Pages Functions that call `worker/`.
+`functions/` holds thin Pages Functions that call `worker/`.
 
 | Endpoint | What it does | Needs |
 |---|---|---|
+| `GET /whatsapp` | Redirects our own visitors to WhatsApp, everyone else to `/book/` | `WHATSAPP_NUMBER` secret (digits only, 8-15) |
 | `POST /api/audit` | Website check | nothing |
 | `POST /api/agent` | Inbox agent | nothing; `AI` + `DB` for AI mode |
 | `POST /api/ask` | Assistant over our own pages | nothing; `AI` + `DB` for AI mode |
