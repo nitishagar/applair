@@ -78,7 +78,7 @@ ${industries.map((p) => link(p)).join("\n")}
 
 ## Shipped work
 
-- [Uro-Care](${SITE}/work/uro-care/index.md): a 13-page urologist's website in English and Hindi.
+- [Uro-Care](${SITE}/work/uro-care/index.md): a urologist's website with 13 pages (8 English, 5 Hindi).
 - [SK Health](${SITE}/work/sk-health/index.md): a one-page website for a two-doctor clinic.
 - [DualUnit](${SITE}/work/dualunit/): Shopify app for EU and US unit prices.
 - [PriceAnchor](${SITE}/work/priceanchor/): Shopify app for EU and US discount rules.

@@ -24,7 +24,7 @@ If you sit at two hospitals, patients need to know which days and which number. 
 
 ### Uro-Care
 
-A urology practice in Ghaziabad and Noida. 13 pages in English and Hindi, with WhatsApp booking for each clinic.
+A urology practice in Ghaziabad and Noida. 13 pages (8 English, 5 Hindi), with WhatsApp booking for each clinic.
 
 [Visit the live site](https://uro-care.com/)
 

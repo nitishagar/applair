@@ -78,7 +78,9 @@ ${booking.url ? `  <div class="work-cta"><a class="btn btn-primary" href="${esc(
     <div class="fact"><div class="k">Type</div><div class="v">Clinic website</div></div>
     <div class="fact"><div class="k">Languages</div><div class="v">English and Hindi</div></div>
     <div class="fact"><div class="k">Built with</div><div class="v">Hand-written HTML on Cloudflare</div></div>
+    <div class="fact"><div class="k">Lighthouse test, mobile</div><div class="v">Accessibility 98/100, SEO 100/100</div></div>
   </div>
+  <p class="measured">Lighthouse test run on the live home page on mobile on 19 December 2026.</p>
   <img class="case-img" src="/assets/work/sk-health-hero.webp" alt="Home page of the SK Health clinic website, with a portrait of the doctor and the clinic's contact links" width="960" height="600">
   <h2>The problem</h2>
   <p>The clinic has a general physician and a visiting urologist, each with different days and a different phone number. Patients need to reach the right one without calling twice.</p>
@@ -99,22 +101,21 @@ ${booking.url ? `  <div class="work-cta"><a class="btn btn-primary" href="${esc(
   }),
   doc({
     path: "/work/uro-care/", title: "Uro-Care | Clinic website case study | AppLair",
-    description: "A 13-page urologist's website in English and Hindi, with WhatsApp booking for each clinic and text versions AI assistants can read. Live at uro-care.com.",
+    description: "A urologist's website with 13 pages (8 English, 5 Hindi), WhatsApp booking for each clinic and text versions AI assistants can read. Live at uro-care.com.",
     trail: [["Home", "/"], ["Work", "/#work"], ["Uro-Care", null]],
     html: `  <h1>Uro-Care</h1>
   <p class="lede">The website of a urologist who sees patients in Ghaziabad and Noida.</p>
   <div class="fact-grid">
-    <div class="fact"><div class="k">Pages</div><div class="v">13, in English and Hindi</div></div>
-    <div class="fact"><div class="k">Lighthouse, mobile</div><div class="v">Accessibility 100, SEO 100</div></div>
-    <div class="fact"><div class="k">Our website check</div><div class="v">100 / 100</div></div>
+    <div class="fact"><div class="k">Pages</div><div class="v">13 pages (8 English, 5 Hindi)</div></div>
+    <div class="fact"><div class="k">Lighthouse test, mobile</div><div class="v">Accessibility 100/100, SEO 100/100</div></div>
   </div>
-  <p class="measured">Measured on the live home page on 18 December 2026. <a href="/lab/?url=uro-care.com#site-check">Run the check yourself</a>.</p>
+  <p class="measured">Lighthouse test run on the live home page on mobile on 19 December 2026. <a href="/lab/?url=uro-care.com#site-check">Run the check yourself</a>.</p>
   <img class="case-img" src="/assets/work/uro-care-hero.webp" alt="Home page of the Uro-Care clinic website, with a portrait of the doctor and a Book Consultation button" width="960" height="600">
   <h2>The problem</h2>
   <p>Patients with a kidney stone or a prostate problem are often worried and searching on a phone, sometimes in Hindi. They need to understand the treatment, trust the doctor and know where to go on which day.</p>
   <h2>What we built</h2>
   <ul>
-    <li>A separate page for each main treatment, in plain words, in both languages.</li>
+    <li>Plain-word pages for the main treatments, in English, with Hindi pages where patients prefer it.</li>
     <li>A WhatsApp button for each clinic, with the message already filled in.</li>
     <li>Clear days and addresses for Ghaziabad and Noida.</li>
     <li>Details Google can read about the doctor, the clinics and the common questions.</li>
@@ -151,9 +152,10 @@ ${booking.url ? `  <div class="work-cta"><a class="btn btn-primary" href="${esc(
       <tr><td>Spreadsheet check and agent scan</td><td>Nothing. They run in your browser</td><td>Not stored</td></tr>
       <tr><td>Inbox agent, assistant, data questions</td><td>We don't save your text. When AI mode is on, the text goes to an AI model at Cloudflare, our hosting provider, to write the answer, and an identical request may be answered from a cached copy</td><td>Up to 1 hour in the cache</td></tr>
       <tr><td>Request board</td><td>Initials, request type, column and time. The message is dropped after sorting</td><td>Until the day ends (UTC)</td></tr>
-      <tr><td>Call request or emailed report</td><td>Your email and anything else you type in, plus when you agreed</td><td>90 days, or longer if you become a client</td></tr>
+      <tr><td>Call request or emailed report</td><td>The name, email, website and note you type in on the booking form, or your email and the report you ask for by email, plus when you ticked consent</td><td>90 days, or longer if you become a client</td></tr>
     </tbody>
   </table>
+  <p>When a call request or emailed report arrives, the owner gets an alert. It carries only the kind of request, the lead ID and, for an emailed report, the report ID. It never includes your name, email, website or note.</p>
   <h2>Counting visits</h2>
   <p>We use Cloudflare Web Analytics, from our hosting provider, to count visits and measure page speed. Per Cloudflare's documentation, its beacon collects timing metrics from the browser, does not store or access cookies or browser storage, does not fingerprint visitors, and Cloudflare does not use it to track individual visitors across sites or collect personal data. We run no ads.</p>
   <p>We also count how often a page is opened and how often a demo or booking button is used in our own counters. These are daily totals with nothing about you in them. If your browser sends a Do Not Track or Global Privacy Control signal, your page views and clicks are left out of our own counters. That opt-out does not apply to Cloudflare's Web Analytics beacon.</p>

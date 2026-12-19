@@ -112,6 +112,23 @@ export async function checkTurnstile(env, token, ip, action, fetchImpl = fetch) 
   }
 }
 
+/** Constant-time comparison of two secrets, hashed to equal length first. */
+export async function tokenMatches(given, expected) {
+  if (typeof given !== "string" || typeof expected !== "string" || !expected) return false;
+  const h = async (s) => new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)));
+  const [a, b] = await Promise.all([h(given), h(expected)]);
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) diff |= a[i] ^ b[i];
+  return diff === 0;
+}
+
+/** True when the request has "Authorization: Bearer <expected>". */
+export async function bearerMatches(request, expected) {
+  if (!expected) return false;
+  const m = (request.headers.get("authorization") || "").match(/^Bearer\s+(.+)$/i);
+  return m ? tokenMatches(m[1], expected) : false;
+}
+
 export const today = () => new Date().toISOString().slice(0, 10);
 
 /**

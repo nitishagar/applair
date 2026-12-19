@@ -37,7 +37,7 @@ If you sell a handful of products and have no unusual needs, a standard Shopify 
 ## See it working
 
 - [Check your current site](https://applair.in/lab/#site-check) in the Lab. It's free and needs no sign-up.
-- [Uro-Care](https://applair.in/work/uro-care/): A 13-page urologist's site in English and Hindi.
+- [Uro-Care](https://applair.in/work/uro-care/): A urologist's site with 13 pages (8 English, 5 Hindi).
 - [SK Health](https://applair.in/work/sk-health/): A one-page site for a two-doctor clinic.
 
 ## Related

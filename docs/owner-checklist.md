@@ -40,7 +40,9 @@ Then open the `applair` Pages project → **Settings**, and redeploy after each 
 | `AI_GATEWAY_ID` | Variable | Caching and rate limits. Create the gateway first |
 | `TURNSTILE_SITEKEY`, `TURNSTILE_SECRET` | Variable, secret | Human check. Add both together, or every demo is refused. Use a managed widget for `applair.in` |
 | `TURNSTILE_HOSTNAMES` | Variable | Only if a form runs somewhere other than `applair.in` or `www.applair.in`. For previews, set it in the Preview environment to the preview's hostname |
-| `LEAD_WEBHOOK_URL` | Secret | Call requests and emailed reports, with an alert to you. Any URL that accepts `{"text": "…"}`, such as a Slack webhook |
+| `LEAD_WEBHOOK_URL` | Secret | Call requests and emailed reports, with an alert to you. Any URL that accepts `{"text": "…"}`, such as a Slack webhook. Leave this alternative off if you use polling |
+| `LEAD_ALERTS` | Variable | Set to `poll` to switch call-request and emailed-report alerts to polling instead of a webhook. Add `LEAD_POLL_TOKEN` too |
+| `LEAD_POLL_TOKEN` | Secret | Bearer token for `/api/leads/pending` and `/api/leads/ack`, and for `scripts/lead-alerts.sh`. Use a long random value. It does not open `/api/stats` |
 | `STATS_TOKEN` | Secret | `/api/stats`. Use a long random value |
 | `IP_SALT` | Secret | Makes the daily visitor codes impossible to guess. Use a long random value |
 | `WHATSAPP_NUMBER` | Secret | WhatsApp button. Digits only with country code, 8 to 15 digits. Never put it in the repo |
@@ -55,6 +57,26 @@ curl -H "Authorization: Bearer $STATS_TOKEN" https://applair.in/api/stats
 
 Reports asked for by email are not sent automatically. The alert tells you, and
 you send the link yourself.
+
+**Alerts by polling, without a webhook:** set `LEAD_ALERTS=poll` and
+`LEAD_POLL_TOKEN` (a long random secret), and leave `LEAD_WEBHOOK_URL` unset. New
+leads are stored unnotified and no webhook is sent. On your computer, create an
+alerts env file with mode 600 containing `LEAD_POLL_TOKEN` and `ALERT_CMD` (the
+command to run for each alert; it receives one message argument), then run
+`scripts/lead-alerts.sh /path/to/alerts.env` from a scheduler. A line looks like:
+
+```sh
+LEAD_POLL_TOKEN=your-long-random-token
+ALERT_CMD=/path/to/your-alert-command
+```
+
+The script uses curl and Python 3 only, holds a lock so runs do not overlap, fetches
+up to 20 pending leads at a time, alerts oldest first, and acknowledges each lead
+only after `ALERT_CMD` succeeds. It leaves the token out of argv, output and logs,
+stays quiet when there is nothing new, and exits non-zero on failure. After 30
+failed runs in a row it sends one "can't reach applair.in" message and resets after
+a successful run. You can check `/api/health` for `"leads": true`; no D1 migration
+is needed.
 
 **AI use on the free plan.** The daily limits are 100 agent runs, 100 assistant
 answers and 50 data questions. By Cloudflare's published prices that is roughly
