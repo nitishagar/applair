@@ -2,7 +2,7 @@
 
 # How we run live AI demos on a free plan
 
-18 December 2026 · 3 minute read
+19 December 2026 · 3 minute read
 
 Putting a live AI demo on a public website sounds like a good way to get a surprising bill. Anyone can use it, including a script that calls it ten thousand times overnight. Ours is designed to run on Cloudflare's free plan, and the same four rules work for a paid product.
 

@@ -13,8 +13,8 @@ What only you can decide or switch on. The site works without any of it.
 ## Edit `site/config.mjs`, then `npm run build`
 
 - [ ] **Booking link** (`booking.url`): sign up for a free booking tool with a name, email, website and "what to fix" form. Until then `/book/` writes an email for the visitor.
-- [ ] **WhatsApp** (`booking.whatsapp`): most clinics and shops in India will prefer it to email.
-- [ ] **Reply promise** (`booking.replyPromise`): only if you will keep it.
+- [x] **WhatsApp button** (`booking.whatsapp`): boolean switch. `true` shows the button on /book/, the home closing call to action and the five offer pages. The number itself is the secret `WHATSAPP_NUMBER` in Cloudflare, never in the repo.
+- [x] **Reply promise** (`booking.replyPromise`): shown on `/book/` and beside the home closing call to action. Only keep it if you will keep it.
 - [ ] **Who builds this** (`person`): name, three-line bio, photo, links.
 - [ ] **Founding offer** (`founding`): price, number of places, end date. The banner hides itself after the end date.
 
@@ -43,6 +43,7 @@ Then open the `applair` Pages project → **Settings**, and redeploy after each 
 | `LEAD_WEBHOOK_URL` | Secret | Call requests and emailed reports, with an alert to you. Any URL that accepts `{"text": "…"}`, such as a Slack webhook |
 | `STATS_TOKEN` | Secret | `/api/stats`. Use a long random value |
 | `IP_SALT` | Secret | Makes the daily visitor codes impossible to guess. Use a long random value |
+| `WHATSAPP_NUMBER` | Secret | WhatsApp button. Digits only with country code, 8 to 15 digits. Never put it in the repo |
 
 Check the result at `/api/health`. Never set `TURNSTILE_TEST` in production.
 

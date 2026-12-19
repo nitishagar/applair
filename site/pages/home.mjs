@@ -1,5 +1,6 @@
-import { OFFERS, SITE, EMAIL } from "../config.mjs";
-import { bookBtn, checkForm, offerCards, offerLd, foundingBanner, personSection, personLd } from "../parts.mjs";
+import { OFFERS, SITE, EMAIL, booking } from "../config.mjs";
+import { bookBtn, waBtn, checkForm, offerCards, offerLd, foundingBanner, personSection, personLd } from "../parts.mjs";
+import { esc } from "../layout.mjs";
 
 const oss = [
   ["receipta", "https://github.com/nitishagar/receipta", "Signed, tamper-evident records of what an AI system was given and what it decided.", "agentic-workflows"],
@@ -161,8 +162,10 @@ ${oss.map(([n, u, d, s]) => `      <li><a href="${u}"><strong>${n}</strong></a><
     <p>Thirty minutes, free. If a smaller fix or an off-the-shelf tool would do, we'll say so.</p>
     <div class="cta-row">
       ${bookBtn()}
+      ${waBtn()}
       <a class="btn btn-ghost" href="mailto:${EMAIL}">${EMAIL}</a>
     </div>
+    ${booking.replyPromise ? `<p>${esc(booking.replyPromise)}</p>` : ""}
   </div>
 </section>
 </main>`,

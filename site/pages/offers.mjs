@@ -1,5 +1,5 @@
 import { OFFERS, QUOTE, SITE } from "../config.mjs";
-import { bookBtn, firstStep, offerLd, orgRef } from "../parts.mjs";
+import { bookBtn, waBtn, firstStep, offerLd, orgRef } from "../parts.mjs";
 import { crumbs, crumbsLd, esc } from "../layout.mjs";
 
 const COPY = {
@@ -90,6 +90,7 @@ ${crumbs(trail)}
   </div>
   <div class="work-cta">
     ${bookBtn()}
+    ${waBtn()}
     <a class="btn btn-ghost" href="${o.demo.href}">${o.demo.label}</a>
   </div>
   <h2>Who it's for</h2>

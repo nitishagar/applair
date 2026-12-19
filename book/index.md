@@ -4,7 +4,7 @@
 
 Tell us what's not working. You'll leave with a clear next step, whether or not you hire us. If you'd like us to do the work, we'll send a quote.
 
-Prefer to write it yourself? [projects@applair.in](mailto:projects@applair.in?subject=Free%2030-minute%20call)
+Prefer to write it yourself? [projects@applair.in](mailto:projects@applair.in?subject=Free%2030-minute%20call). We reply within 24 hours.
 
 ## What happens on the call
 

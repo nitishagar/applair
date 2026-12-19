@@ -12,6 +12,7 @@ import { saveReport, reportPage } from "./reports.js";
 import { saveLead, leadsOn } from "./leads.js";
 import { count, countFromVisitor, isOwner, stats } from "./stats.js";
 import { checkTurnstile, json, today } from "./guard.js";
+import { whatsappRedirect } from "./whatsapp.js";
 
 // Each POST route: the Turnstile action, the counter it adds to, the handler.
 const ROUTES = {
@@ -93,6 +94,7 @@ async function hashKey(ip, env) {
 export default {
   async fetch(request, env) {
     const { pathname } = new URL(request.url);
+    if (pathname === "/whatsapp" || pathname === "/whatsapp/") return whatsappRedirect(request, env);
     if (pathname === "/api" || pathname.startsWith("/api/")) return handleApi(request, env);
     const report = pathname.match(/^\/lab\/r\/([^/]*)\/?$/);
     if (report) return reportPage(env, report[1]);

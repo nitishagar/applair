@@ -1,10 +1,10 @@
 import { SITE, EMAIL, booking } from "../config.mjs";
-import { bookBtn, orgRef, personSection, personLd } from "../parts.mjs";
+import { bookBtn, waBtn, orgRef, personSection, personLd } from "../parts.mjs";
 import { crumbs, crumbsLd, esc } from "../layout.mjs";
 
 const doc = (p) => ({ md: true, ...p, jsonld: [...(p.jsonld || []), crumbsLd(p.trail, p.path)], body: `\n<main class="doc">\n${crumbs(p.trail)}\n${p.html}\n</main>${p.after || ""}` });
 
-const wa = booking.whatsapp ? `<a class="btn btn-ghost" href="https://wa.me/${booking.whatsapp}?text=${encodeURIComponent("Hello AppLair, I'd like to talk about ")}" data-ev="book_click">Message us on WhatsApp</a>` : "";
+const wa = waBtn();
 
 export default [
   doc({
@@ -14,7 +14,7 @@ export default [
     html: `  <h1>Book a free 30-minute call</h1>
   <p class="lede">Tell us what's not working. You'll leave with a clear next step, whether or not you hire us. If you'd like us to do the work, we'll send a quote.</p>
 ${booking.url ? `  <div class="work-cta"><a class="btn btn-primary" href="${esc(booking.url)}" data-ev="book_click" id="book-tool">Pick a time →</a>${wa}</div>
-  <p>Can't find a time that suits? Send us the details below instead.</p>` : wa ? `  <div class="work-cta">${wa}</div>` : ""}
+  <p>Can't find a time that suits? Send us the details below instead.</p>` : ""}
   <form class="lab-form book-form" id="book-form">
     <label for="b-name">Your name</label>
     <input id="b-name" name="name" type="text" autocomplete="name" maxlength="100" required>
@@ -26,7 +26,10 @@ ${booking.url ? `  <div class="work-cta"><a class="btn btn-primary" href="${esc(
     <textarea id="b-note" name="note" rows="4" maxlength="1000" required></textarea>
     <div id="book-consent" hidden><label class="check"><input type="checkbox" name="consent"> <span>You may reply to me about this request. Details are kept for 90 days. <a href="/privacy/website/">How we handle them</a>.</span></label></div>
     <div class="ts-slot" data-turnstile="lead"></div>
-    <div><button class="btn btn-primary" type="submit" id="book-submit">Write the email for me →</button></div>
+    <div class="lab-row">
+      <button class="btn btn-primary" type="submit" id="book-submit">Write the email for me →</button>
+      ${booking.url ? "" : wa}
+    </div>
     <p class="lab-status" id="book-status" role="status"></p>
   </form>
   <p>Prefer to write it yourself? <a href="mailto:${EMAIL}?subject=Free%2030-minute%20call" data-ev="book_click">${EMAIL}</a>${booking.replyPromise ? `. ${esc(booking.replyPromise)}` : ""}</p>
@@ -130,7 +133,7 @@ ${booking.url ? `  <div class="work-cta"><a class="btn btn-primary" href="${esc(
     description: "What applair.in and the AI Lab demos store, for how long, and what they never store. We run no ads; Cloudflare Web Analytics counts visits and page speed without cookies.",
     trail: [["Home", "/"], ["Privacy", "/privacy/"], ["Website and Lab", null]],
     html: `  <h1>Website and Lab privacy</h1>
-  <p class="updated">Last updated: 18 December 2026</p>
+  <p class="updated">Last updated: 19 December 2026</p>
   <p>This page covers applair.in and the demos in the <a href="/lab/">AI Lab</a>. Our apps have <a href="/privacy/">their own policies</a>.</p>
   <h2>In short</h2>
   <ul>
@@ -138,6 +141,7 @@ ${booking.url ? `  <div class="work-cta"><a class="btn btn-primary" href="${esc(
     <li>Your CSV file and your AI agent config never leave your browser.</li>
     <li>We keep personal details only when you send them to us and tick the box.</li>
   </ul>
+  <p>The WhatsApp button opens WhatsApp, whose own privacy policy applies to messages you send there.</p>
   <h2>What each demo stores</h2>
   <table>
     <thead><tr><th>Feature</th><th>What we store</th><th>For how long</th></tr></thead>

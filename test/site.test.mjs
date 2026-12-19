@@ -9,6 +9,8 @@ import { runAudit } from "../worker/audit.js";
 const files = execFileSync("git", ["ls-files", "-co", "--exclude-standard", "*.html"], { encoding: "utf8" }).split("\n").filter((f) => f && !f.startsWith("gym/") && existsSync(f));
 const html = new Map(files.map((f) => [f, readFileSync(f, "utf8")]));
 const redirects = readFileSync("_redirects", "utf8");
+// Paths served by a Pages Function rather than a static file.
+const dynamicRoutes = new Set(["/whatsapp"]);
 
 test("every internal link and anchor goes somewhere", () => {
   const bad = [];
@@ -17,6 +19,7 @@ test("every internal link and anchor goes somewhere", () => {
       const [path, hash] = raw.split("#");
       const p = path.split("?")[0];
       const target = !p ? f : p.endsWith("/") ? p.slice(1) + "index.html" : existsSync(p.slice(1)) ? p.slice(1) : p.slice(1) + ".html";
+      if (dynamicRoutes.has(p)) continue;
       if (!existsSync(target)) { bad.push(`${f} → ${raw}`); continue; }
       if (hash && target.endsWith(".html") && !readFileSync(target, "utf8").includes(`id="${hash}"`)) bad.push(`${f} → ${raw} (no such anchor)`);
     }

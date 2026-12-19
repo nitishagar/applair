@@ -146,5 +146,7 @@ The code is public, so your developer can judge it before you hire us.
 
 Thirty minutes, free. If a smaller fix or an off-the-shelf tool would do, we'll say so.
 
+We reply within 24 hours.
+
 ---
 Book a free 30-minute call: https://applair.in/book/
