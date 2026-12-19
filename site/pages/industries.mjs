@@ -53,7 +53,7 @@ export default [
     ],
     proofH: "Two clinics already using our work",
     proof: `<div class="cards two">
-    <article class="card"><img src="/assets/work/uro-care-hero.webp" alt="" width="960" height="600" loading="lazy"><h3><a href="/work/uro-care/">Uro-Care</a></h3><p>A urology practice in Ghaziabad and Noida. 13 pages in English and Hindi, with WhatsApp booking for each clinic.</p><p><a class="more" href="https://uro-care.com/">Visit the live site →</a></p></article>
+    <article class="card"><img src="/assets/work/uro-care-hero.webp" alt="" width="960" height="600" loading="lazy"><h3><a href="/work/uro-care/">Uro-Care</a></h3><p>A urology practice in Ghaziabad and Noida. 13 pages (8 English, 5 Hindi), with WhatsApp booking for each clinic.</p><p><a class="more" href="https://uro-care.com/">Visit the live site →</a></p></article>
     <article class="card"><img src="/assets/work/sk-health-hero.webp" alt="" width="960" height="600" loading="lazy"><h3><a href="/work/sk-health/">SK Health</a></h3><p>A family clinic in Ghaziabad. Two doctors, one page, one tap between English and Hindi.</p><p><a class="more" href="https://skhealth.co.in/">Visit the live site →</a></p></article>
   </div>`,
     sample: "uro-care.com", sampleName: "a urologist's site",

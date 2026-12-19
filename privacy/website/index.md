@@ -22,7 +22,9 @@ The WhatsApp button opens WhatsApp, whose own privacy policy applies to messages
 - Spreadsheet check and agent scan | Nothing. They run in your browser | Not stored
 - Inbox agent, assistant, data questions | We don't save your text. When AI mode is on, the text goes to an AI model at Cloudflare, our hosting provider, to write the answer, and an identical request may be answered from a cached copy | Up to 1 hour in the cache
 - Request board | Initials, request type, column and time. The message is dropped after sorting | Until the day ends (UTC)
-- Call request or emailed report | Your email and anything else you type in, plus when you agreed | 90 days, or longer if you become a client
+- Call request or emailed report | The name, email, website and note you type in on the booking form, or your email and the report you ask for by email, plus when you ticked consent | 90 days, or longer if you become a client
+
+When a call request or emailed report arrives, the owner gets an alert. It carries only the kind of request, the lead ID and, for an emailed report, the report ID. It never includes your name, email, website or note.
 
 ## Counting visits
 

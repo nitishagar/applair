@@ -4,11 +4,10 @@
 
 The website of a urologist who sees patients in Ghaziabad and Noida.
 
-- **Pages:** 13, in English and Hindi
-- **Lighthouse, mobile:** Accessibility 100, SEO 100
-- **Our website check:** 100 / 100
+- **Pages:** 13 pages (8 English, 5 Hindi)
+- **Lighthouse test, mobile:** Accessibility 100/100, SEO 100/100
 
-Measured on the live home page on 18 December 2026. [Run the check yourself](https://applair.in/lab/?url=uro-care.com#site-check).
+Lighthouse test run on the live home page on mobile on 19 December 2026. [Run the check yourself](https://applair.in/lab/?url=uro-care.com#site-check).
 
 ## The problem
 
@@ -16,7 +15,7 @@ Patients with a kidney stone or a prostate problem are often worried and searchi
 
 ## What we built
 
-- A separate page for each main treatment, in plain words, in both languages.
+- Plain-word pages for the main treatments, in English, with Hindi pages where patients prefer it.
 - A WhatsApp button for each clinic, with the message already filled in.
 - Clear days and addresses for Ghaziabad and Noida.
 - Details Google can read about the doctor, the clinics and the common questions.

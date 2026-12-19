@@ -9,7 +9,7 @@ import { ask } from "./ask.js";
 import { askData } from "./data.js";
 import { listBoard, addRequest } from "./board.js";
 import { saveReport, reportPage } from "./reports.js";
-import { saveLead, leadsOn } from "./leads.js";
+import { saveLead, leadsOn, isPoller, pendingLeads, ackLeads } from "./leads.js";
 import { count, countFromVisitor, isOwner, stats } from "./stats.js";
 import { checkTurnstile, json, today } from "./guard.js";
 import { whatsappRedirect } from "./whatsapp.js";
@@ -39,11 +39,13 @@ export async function handleApi(request, env = {}) {
     }
     if (path === "/api/agent/samples") return json({ samples: SAMPLES });
     if (path === "/api/board") return json({ result: await listBoard(env).catch(() => listBoard({})) });
+    if (path === "/api/leads/pending") return (await isPoller(request, env)) ? json({ leads: await pendingLeads(env) }) : json({ error: "Not found." }, 404);
     if (path === "/api/stats") return (await isOwner(request, env)) ? json(await stats(env)) : json({ error: "Not found." }, 404);
     if (!ROUTES[path]) return json({ error: "Not found." }, 404);
   }
 
   if (request.method !== "POST") return json({ error: "Use POST." }, 405, { allow: "POST" });
+  if (path === "/api/leads/ack" && !(await isPoller(request, env))) return json({ error: "Not found." }, 404);
   const ct = request.headers.get("content-type") || "";
   if (!ct.includes("application/json")) return json({ error: "Send JSON." }, 415);
   if (Number(request.headers.get("content-length") || 0) > 8000) return json({ error: "Request too large." }, 413);
@@ -56,6 +58,11 @@ export async function handleApi(request, env = {}) {
   if (path === "/api/event") {
     await countFromVisitor(env, body, ipKey);
     return new Response(null, { status: 204 });
+  }
+
+  if (path === "/api/leads/ack") {
+    try { return json({ result: await ackLeads(env, body) }); }
+    catch (e) { return json({ error: e && e.message ? e.message : "Bad lead ids." }, 400); }
   }
 
   const route = ROUTES[path];

@@ -19,11 +19,10 @@ Urology practice
 
 Treatment pages patients can understand, a WhatsApp booking link for each clinic location, and text versions AI assistants can read.
 
-- **Pages:** 13, in English and Hindi
-- **Google Lighthouse, mobile:** 100 for accessibility, 100 for SEO
-- **Our own website check:** 100 / 100
+- **Pages:** 13 pages (8 English, 5 Hindi)
+- **Lighthouse test, mobile:** Accessibility 100/100, SEO 100/100
 
-Measured 18 December 2026.
+Lighthouse test run on mobile on 19 December 2026.
 
 ### SK Health
 
@@ -32,8 +31,11 @@ Family clinic
 One page for a clinic with two doctors. Patients pick the right doctor, see the hours, and call or message that doctor directly.
 
 - **Languages:** English and Hindi, one tap to switch
+- **Lighthouse test, mobile:** Accessibility 98/100, SEO 100/100
 - **Booking:** Phone and WhatsApp for each doctor
 - **Answers up front:** Hours, walk-ins, conditions treated, directions
+
+Lighthouse test run on mobile on 19 December 2026.
 
 Run a clinic? [See what we'd do for yours](https://applair.in/for/clinics/).
 

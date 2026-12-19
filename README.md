@@ -48,10 +48,19 @@ headers or redirects.
 | `POST /api/data/ask` | Questions about the sample orders | nothing for the four examples; `AI` + `DB` + `ORDERS_DB` for free questions |
 | `GET/POST /api/board` | Request board | nothing; `DB` to share it between visitors |
 | `POST /api/report`, `/lab/r/<id>` | Saved reports, 30 days | `DB` |
-| `POST /api/lead` | Call requests, emailed reports | `DB` + `TURNSTILE_SECRET` + `LEAD_WEBHOOK_URL` |
+| `POST /api/lead` | Call requests, emailed reports | `DB` + `TURNSTILE_SECRET` + either `LEAD_WEBHOOK_URL` or `LEAD_ALERTS=poll` with `LEAD_POLL_TOKEN` |
+| `GET /api/leads/pending` | Up to 20 eldest unnotified leads: only `{id, kind, report_id}` | Poll mode; `Authorization: Bearer LEAD_POLL_TOKEN` |
+| `POST /api/leads/ack` | Marks up to 20 lead ids notified: `{ids:[...]}` | Poll mode; same Bearer token |
 | `POST /api/event`, `GET /api/stats` | Anonymous daily totals, owner's view | `DB`; `STATS_TOKEN` to read |
 
 Anything that costs money or stores something is off until its binding exists.
+
+With `LEAD_ALERTS=poll` and `LEAD_POLL_TOKEN` set, leads are saved unnotified and no
+webhook is sent. The owner's computer runs **`scripts/lead-alerts.sh`** with the path
+to a mode-600 env file holding `LEAD_POLL_TOKEN` and `ALERT_CMD`. It fetches pending
+leads, runs `ALERT_CMD` with one message argument for each, and acknowledges each only
+after the command succeeds. The token is read from curl's config on stdin, never in
+argv, output or logs. No D1 migration is needed.
 
 ## Switching features on
 

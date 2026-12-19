@@ -7,6 +7,9 @@ A one-page website for a family clinic in Ghaziabad.
 - **Type:** Clinic website
 - **Languages:** English and Hindi
 - **Built with:** Hand-written HTML on Cloudflare
+- **Lighthouse test, mobile:** Accessibility 98/100, SEO 100/100
+
+Lighthouse test run on the live home page on mobile on 19 December 2026.
 
 ## The problem
 

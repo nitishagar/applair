@@ -24,7 +24,7 @@ Contact us for a quote. Links below go to Markdown copies of each page. Remove `
 
 ## Shipped work
 
-- [Uro-Care](https://applair.in/work/uro-care/index.md): a 13-page urologist's website in English and Hindi.
+- [Uro-Care](https://applair.in/work/uro-care/index.md): a urologist's website with 13 pages (8 English, 5 Hindi).
 - [SK Health](https://applair.in/work/sk-health/index.md): a one-page website for a two-doctor clinic.
 - [DualUnit](https://applair.in/work/dualunit/): Shopify app for EU and US unit prices.
 - [PriceAnchor](https://applair.in/work/priceanchor/): Shopify app for EU and US discount rules.

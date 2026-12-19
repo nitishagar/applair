@@ -12,7 +12,7 @@ const COPY = {
     firstText: "We run the full check on your site, fix the things that cost you the most visitors, and show you the before and after.",
     included: ["Pages written in plain words, in English, Hindi or both", "WhatsApp, phone and booking links where people look for them", "The details Google and AI assistants need: titles, sitemap, business information, readable text", "Designed for phones first, and easy to use with a screen reader", "Hosting set up in your own account"],
     not: "If you sell a handful of products and have no unusual needs, a standard Shopify or Wix site will cost you less. If your current site passes our check, spend the money on photos and reviews instead.",
-    work: [["Uro-Care", "/work/uro-care/", "A 13-page urologist's site in English and Hindi."], ["SK Health", "/work/sk-health/", "A one-page site for a two-doctor clinic."]],
+    work: [["Uro-Care", "/work/uro-care/", "A urologist's site with 13 pages (8 English, 5 Hindi)."], ["SK Health", "/work/sk-health/", "A one-page site for a two-doctor clinic."]],
     related: [["For clinics", "/for/clinics/"], ["For Shopify brands", "/for/shopify-brands/"], ["For WooCommerce stores", "/for/woocommerce-india/"], ["Website development", "/services/website-development/"]],
   },
   "business-applications": {
