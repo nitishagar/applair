@@ -154,7 +154,7 @@
   line-height: .94; font-variant-numeric: tabular-nums;
 }
 .price small { display: block; margin-top: 9px; font-weight: 560; }
-.unit { font-size: 17px; white-space: nowrap; }
+.unit { font-size: 17px; line-height: 1.2; white-space: nowrap; }
 .reel { display: inline-block; height: 1.2em; overflow: hidden; vertical-align: bottom; }
 .reel-track { display: block; transform: translateY(-2.4em); will-change: transform; }
 .reel-track span { display: block; height: 1.2em; line-height: 1.2em; }
