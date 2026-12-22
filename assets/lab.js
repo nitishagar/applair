@@ -59,6 +59,8 @@
 
   const auditForm = document.getElementById("audit-form");
   const auditOut = document.getElementById("audit-out");
+  const auditMode = document.getElementById("audit-mode");
+  const modeOf = () => (auditMode && auditMode.value === "shop" ? "shop" : "");
   if (auditForm && auditOut) {
     auditForm.addEventListener("submit", async (e) => {
       e.preventDefault();
@@ -67,14 +69,16 @@
       busy(auditOut, "Checking " + url + " …");
       setBusy(auditForm, true);
       try {
-        renderAudit(await api.post("/api/audit", "audit", { url: url }));
+        renderAudit(await api.post("/api/audit", "audit", { url: url, mode: modeOf() }));
       } catch (err) {
         fail(auditOut, err.message);
       }
       setBusy(auditForm, false);
     });
-    // /lab/?url=example.com fills the form and runs it.
-    const asked = new URLSearchParams(location.search).get("url");
+    // /lab/?url=example.com fills the form and runs it; ?mode=shop picks the EU shop check.
+    const params = new URLSearchParams(location.search);
+    const asked = params.get("url");
+    if (params.get("mode") === "shop" && auditMode) auditMode.value = "shop";
     if (asked) {
       auditForm.elements.url.value = asked.slice(0, 300);
       document.getElementById("site-check").scrollIntoView();
@@ -83,6 +87,7 @@
   }
 
   function renderAudit(r) {
+    if (r.checks) return renderShop(r);
     clear(auditOut);
     const head = el("div", "audit-head");
     const score = el("div", "audit-score");
@@ -130,6 +135,58 @@
     api.health().then((h) => { if (h && h.reports) addSave(r, row, status, o, h.leads); });
   }
 
+  // The EU shop check: four three-valued checks, the pages read, no score.
+  const SHOP_CLASS = { found: "lvl-ok", "not found": "lvl-next", "could not tell": "lvl-later" };
+  function renderShop(r) {
+    clear(auditOut);
+    const head = el("div", "audit-head");
+    const meta = el("div", "audit-meta");
+    meta.appendChild(el("p", "audit-url", r.url));
+    meta.appendChild(el("p", "audit-sub", "EU shop check · " + many(r.checks.length, "check") + " · observations, not legal advice · HTML in " + r.ms + " ms"));
+    head.appendChild(meta);
+    auditOut.appendChild(head);
+
+    r.checks.forEach((c) => {
+      const box = el("div", "audit-group " + (SHOP_CLASS[c.status] || "lvl-later"));
+      box.appendChild(el("h3", null, c.title + " · " + c.status));
+      const ul = el("ul");
+      const li = el("li");
+      li.appendChild(el("span", "f-ev", c.evidence));
+      li.appendChild(el("span", "f-fix", "On " + c.page));
+      if (c.note) li.appendChild(el("span", "f-fix", c.note));
+      ul.appendChild(li);
+      box.appendChild(ul);
+      auditOut.appendChild(box);
+    });
+
+    if (r.observations && r.observations.length) {
+      r.observations.forEach((o) => {
+        const box = el("div", "audit-group lvl-later");
+        box.appendChild(el("h3", null, o.title + " (counts, not a verdict)"));
+        const ul = el("ul");
+        const li = el("li");
+        li.appendChild(el("span", "f-ev", o.evidence));
+        li.appendChild(el("span", "f-fix", "On " + o.page));
+        ul.appendChild(li);
+        box.appendChild(ul);
+        auditOut.appendChild(box);
+      });
+    }
+
+    if (r.pages && r.pages.length) auditOut.appendChild(el("p", "audit-sub", "Pages read: " + r.pages.join(", ")));
+
+    const o = el("div", "lab-offer");
+    if (r.offer) o.appendChild(el("p", null, r.offer.text));
+    const row = el("div", "lab-row");
+    row.appendChild(bookLink("Talk it through, free →", r.url));
+    o.appendChild(row);
+    const status = el("p", "lab-status");
+    status.setAttribute("role", "status");
+    o.appendChild(status);
+    auditOut.appendChild(o);
+    api.health().then((h) => { if (h && h.reports) addSave(r, row, status, o, h.leads); });
+  }
+
   function addSave(r, row, status, box, canEmail) {
     const save = el("button", "btn btn-ghost", "Save and share this report");
     save.type = "button";
@@ -137,7 +194,7 @@
       save.disabled = true;
       status.textContent = "Saving …";
       try {
-        const rep = await api.post("/api/report", "report", { url: r.url });
+        const rep = await api.post("/api/report", "report", { url: r.url, mode: r.mode || "" });
         const full = location.origin + rep.path;
         clear(status);
         status.append("Saved for " + rep.days + " days: ");

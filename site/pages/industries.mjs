@@ -4,7 +4,7 @@ import { crumbs, crumbsLd } from "../layout.mjs";
 
 const offer = (slug) => OFFERS.find((o) => o.slug === slug);
 
-function make({ slug, name, title, desc, h1, lede, problems, offerSlug, start, proofH, proof, sample, sampleName, extra = "" }) {
+function make({ slug, name, title, desc, h1, lede, problems, offerSlug, start, proofH, proof, sample, sampleName, checkMode = "", extra = "" }) {
   const path = `/for/${slug}/`;
   const trail = [["Home", "/"], [name, null]];
   const o = offer(offerSlug);
@@ -20,8 +20,8 @@ ${crumbs(trail)}
   <h1>${h1}</h1>
   <p class="lede">${lede}</p>
   <div class="check-box">
-      ${checkForm("industry-url", { label: "Check your website, free", button: "Check my site" })}
-    <p>No site yet, or just curious? <a href="/lab/?url=${encodeURIComponent(sample)}#site-check">See the check on ${sampleName}</a>.</p>
+      ${checkForm("industry-url", { label: "Check your website, free", button: "Check my site", mode: checkMode })}
+    ${sample ? `<p>No site yet, or just curious? <a href="/lab/?url=${encodeURIComponent(sample)}#site-check">See the check on ${sampleName}</a>.</p>` : ""}
   </div>
   <h2>Three problems we see most</h2>
   <ol class="problems">
@@ -104,5 +104,29 @@ export default [
   <p><a href="https://codrulebook.applair.in/">Product site</a> · <a href="https://github.com/nitishagar/cod-rulebook">Source code on GitHub</a></p>`,
     sample: "codrulebook.applair.in", sampleName: "our plugin's site",
     start: `The plugin is free. If you'd like the rules set up for you along with a faster checkout, start with a site tune-up. Contact us for a quote.`,
+  }),
+  make({
+    slug: "agencies", name: "For agencies", offerSlug: "business-applications", checkMode: "shop",
+    title: "EU shop checks and white-label hours for agencies | AppLair",
+    desc: "Run the free EU shop check on a client's store, pass on the three-valued result, and talk to us about white-label hours if the fixes need building.",
+    h1: "An EU shop check you can hand to a client",
+    lede: "A client's store sells into the EU, and it is not always clear whether the withdrawal route, the discount label or the returns page holds up. The check reads the public pages and answers found, not found or could not tell for each one. The third answer matters: a page behind JavaScript or a bot wall is never reported as a clean pass.",
+    problems: [
+      ["A result you can explain", "Each check says what was looked for, what was seen and on which page. When a page could not be read, it says so instead of guessing."],
+      ["The client wants the fix, not a list", "If the fixes are more than you want to take on, we can agree white-label hours and do the build under your name. You keep the client, and the scope is agreed in writing first."],
+      ["No numbers to defend", "The check is free. The result is only stored if you save it, and a saved link expires after 30 days."],
+    ],
+    proofH: "What the check looks at",
+    proof: `<ul class="problems">
+    <li><h3>Withdrawal link or wording</h3><p>Is there a link or button to withdraw, and does the wording match the page's language? The order status page, the account area and the confirmation email are named as not checked.</p></li>
+    <li><h3>Prior price</h3><p>Is a crossed-out price shown on the same page as the lowest price of the last 30 days?</p></li>
+    <li><h3>Returns and withdrawal page</h3><p>Is there a returns link, and does it answer?</p></li>
+    <li><h3>Accessibility signals</h3><p>Counts of images without alt, unlabelled fields, links without a name and a missing lang. A count, not a verdict on the European Accessibility Act.</p></li>
+  </ul>`,
+    sample: "", sampleName: "",
+    extra: `
+  <h2>Run it now</h2>
+  <p><a href="/lab/?mode=shop#site-check">Open the EU shop check</a> and paste a client's store address. It is free and needs no sign-up.</p>`,
+    start: `Run the check on one store first. If the fixes are more than you want to take on, talk to us about white-label hours. Contact us for a quote.`,
   }),
 ];
