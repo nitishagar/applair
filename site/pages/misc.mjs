@@ -87,7 +87,7 @@ ${booking.url ? `  <div class="work-cta"><a class="btn btn-primary" href="${esc(
     <li>If you don't need us, we say so and point you to something simpler.</li>
   </ol>
   <h2>Before you book</h2>
-  <p>Running the free <a href="/lab/#site-check">website check</a> first gives us both something concrete to talk about. You can also look through the <a href="/#offers">five offers</a>.</p>`,
+  <p>Running the free <a href="/lab/#site-check">website check</a> first gives us both something concrete to talk about. You can also look through <a href="/#services">our services</a>.</p>`,
     after: personSection(),
   }),
   doc({

@@ -1,5 +1,5 @@
 import { OFFERS, SITE } from "../config.mjs";
-import { bookBtn, checkForm, pourSteps, orgRef } from "../parts.mjs";
+import { bookBtn, checkForm, pourSteps, orgRef, serviceRows } from "../parts.mjs";
 import { crumbs, crumbsLd } from "../layout.mjs";
 
 const offer = (slug) => OFFERS.find((o) => o.slug === slug);
@@ -42,16 +42,16 @@ ${extra}
 
 const consultingPage = {
   path: "/consulting/", md: true, name: "Consulting",
-  title: "Consulting for Shopify and WooCommerce shops | AppLair",
-  description: "We find what's wrong with your online shop, help you decide what to fix first, and build the fix. Shopify and WooCommerce consulting for shops, and for agencies too.",
+  title: "Consulting for websites, apps, shops, data and AI | AppLair",
+  description: "Bring us a website, an app, a shop, a spreadsheet or a process that isn't working. We find the problem, plan the fix and build it.",
   jsonld: [
     {
       "@type": "Service",
-      name: "Shopify and WooCommerce consulting",
-      description: "Consulting and development for online shops: pricing rules, checkout fixes, unit prices, discount history and accessibility.",
+      name: "Consulting and development",
+      description: "Consulting and development for websites, mobile apps, online shops, business applications, data platforms and AI, with support for agencies.",
       url: SITE + "/consulting/",
       provider: orgRef,
-      audience: { "@type": "BusinessAudience", name: "Online shops and agencies" },
+      audience: { "@type": "BusinessAudience", name: "Small businesses and agencies" },
     },
     crumbsLd([["Home", "/"], ["Consulting", null]], "/consulting/"),
   ],
@@ -61,13 +61,13 @@ const consultingPage = {
   <div class="wrap hero-inner">
     <div class="hero-head">
       <div>
-        <h1>Consulting for online shops.</h1>
+        <h1>We find it, <br>plan it <br>and fix it.</h1>
       </div>
       <div class="hero-side">
-        <p class="lead">We find what's wrong with your shop, help you decide what to fix first, and build the fix.</p>
+        <p class="lead">Bring us a website, an app, a shop, a spreadsheet or a process that isn't working. We look at it with you, agree what to do first, and build it.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="/check/">Check your shop, free</a>
-          <a class="btn btn-ghost" href="/book/">Book a free 30-minute call</a>
+          <a class="btn btn-primary" href="/book/" data-ev="book_click">Book a free 30-minute call</a>
+          <a class="btn btn-ghost" href="#services">See our services</a>
         </div>
       </div>
     </div>
@@ -75,21 +75,16 @@ const consultingPage = {
   </div>
 </section>
 
-<section class="a-band is-blush"><div class="a-row">
-  <h2>What we fix.</h2>
-  <ul class="a-list">
-    <li>Checkout problems and unit prices</li>
-    <li>Sale labels that match the 30-day history</li>
-    <li>Apps installed, configured and handed over</li>
-    <li>Accessibility, one template at a time</li>
-  </ul>
+<section class="a-band is-white" id="services"><div class="svc-wrap">
+  <h2>What we do.</h2>
+  ${serviceRows({ tone: "light", place: "consulting" })}
 </div></section>
 
-<section class="a-band is-white"><div class="a-row">
+<section class="a-band is-blush"><div class="a-row">
   <h2>How it works.</h2>
   <div>
     <ol class="a-list">
-      <li>A free call about your shop</li>
+      <li>A free call about the problem</li>
       <li>A quote you agree first</li>
       <li>One task at a time, with written updates</li>
     </ol>
@@ -98,19 +93,18 @@ const consultingPage = {
   </div>
 </div></section>
 
-<section class="a-band is-plum"><div class="a-row">
+<section class="a-band is-plum" id="agencies"><div class="a-row">
   <h2>We work with agencies too.</h2>
   <div>
-    <p>If a client's shop needs Shopify or WooCommerce work, bring us in. We agree the work with you, and we do not contact your client unless you ask.</p>
+    <p>If a client needs a website, an app, shop work or AI, bring us in. We agree the work with you, and we do not contact your client unless you ask.</p>
     <p>We are a two-person team in India, with no account manager in between.</p>
   </div>
 </div></section>
 
 <section class="a-band"><div class="a-row">
-  <h2>Start with your shop.</h2>
+  <h2>Tell us what's not working.</h2>
   <div>
-    <p>Paste the address. The free EU shop check answers <strong>found</strong>, <strong>not found</strong> or <strong>could not tell</strong>. If it can't read a page, it says so.</p>
-    ${checkForm("consulting-url", { label: "Shop address", button: "Check it", mode: "shop", action: "/check/" })}
+    <p>Bring the problem on a free call. If we are not the right fit, we will say so.</p>
     <p>${bookBtn()}</p>
   </div>
 </div></section>

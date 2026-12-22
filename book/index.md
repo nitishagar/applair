@@ -14,7 +14,7 @@ Prefer to write it yourself? [projects@applair.in](mailto:projects@applair.in?su
 
 ## Before you book
 
-Running the free [website check](https://applair.in/lab/#site-check) first gives us both something concrete to talk about. You can also look through the [five offers](https://applair.in/#offers).
+Running the free [website check](https://applair.in/lab/#site-check) first gives us both something concrete to talk about. You can also look through [our services](https://applair.in/#services).
 
 ---
 Book a free 30-minute call: https://applair.in/book/

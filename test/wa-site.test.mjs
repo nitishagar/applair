@@ -32,7 +32,7 @@ test("WhatsApp: buttons on /book/, home closing CTA and the five offers point to
       assert.match(l, /data-ev="whatsapp_click"/, p);
     }
   }
-  const homeClosing = read("index.html").split('id="more"')[1];
+  const homeClosing = read("index.html").split('class="close"')[1];
   assert.match(homeClosing, /href="\/book\/"/);
   assert.match(homeClosing, /href="\/whatsapp"/);
   const offersHtml = OFFERS.map((o) => read(`services/${o.slug}/index.html`));

@@ -65,7 +65,7 @@ out.set("_redirects", missing.length ? red.replace("# Clean URLs\n", `# Clean UR
 const link = (p, text) => `- [${p.title.split(" | ")[0]}](${SITE}${p.path}index.md): ${text || p.description}`;
 out.set("llms.txt", `# AppLair
 
-> AppLair is a small software studio that builds websites, business apps, data dashboards, AI assistants and AI agents for small businesses. Every offer starts with one small step. Contact: ${EMAIL}. Book a free 30-minute call: ${SITE}/book/
+> AppLair is a consulting firm that builds websites, mobile apps, online shops, business applications, data platforms and AI for small businesses. Every service starts with one small step. Contact: ${EMAIL}. Book a free 30-minute call: ${SITE}/book/
 
 Contact us for a quote. Links below go to Markdown copies of each page. Remove \`index.md\` for the normal page.
 
@@ -74,11 +74,11 @@ Contact us for a quote. Links below go to Markdown copies of each page. Remove \
 ${link(lab)}
 - [Check your shop, free](${SITE}/check/index.md): the EU shop check on its own page.
 
-## The studio
+## The team
 
 - [Two people, no layers](${SITE}/about/index.md): AppLair is Nitish Agarwal and Neha Agarwal, a two-person team in India.
 
-## Offers
+## Services
 
 ${OFFERS.map((o) => `- [${o.name}](${SITE}/services/${o.slug}/index.md): ${o.line} Full project: ${o.time}. First step: ${firstStep(o)}. ${QUOTE}.`).join("\n")}
 
