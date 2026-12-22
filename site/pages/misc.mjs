@@ -81,7 +81,7 @@ ${booking.url ? `  <div class="work-cta"><a class="btn btn-primary" href="${esc(
     <div class="fact"><div class="k">Lighthouse test, mobile</div><div class="v">Accessibility 98/100, SEO 100/100</div></div>
   </div>
   <p class="measured">Lighthouse test run on the live home page on mobile on 19 December 2026.</p>
-  <img class="case-img" src="/assets/work/sk-health-hero.webp" alt="Home page of the SK Health clinic website, with a portrait of the doctor and the clinic's contact links" width="960" height="600">
+  
   <h2>The problem</h2>
   <p>The clinic has a general physician and a visiting urologist, each with different days and a different phone number. Patients need to reach the right one without calling twice.</p>
   <h2>What we built</h2>
@@ -110,7 +110,7 @@ ${booking.url ? `  <div class="work-cta"><a class="btn btn-primary" href="${esc(
     <div class="fact"><div class="k">Lighthouse test, mobile</div><div class="v">Accessibility 100/100, SEO 100/100</div></div>
   </div>
   <p class="measured">Lighthouse test run on the live home page on mobile on 19 December 2026. <a href="/lab/?url=uro-care.com#site-check">Run the check yourself</a>.</p>
-  <img class="case-img" src="/assets/work/uro-care-hero.webp" alt="Home page of the Uro-Care clinic website, with a portrait of the doctor and a Book Consultation button" width="960" height="600">
+  
   <h2>The problem</h2>
   <p>Patients with a kidney stone or a prostate problem are often worried and searching on a phone, sometimes in Hindi. They need to understand the treatment, trust the doctor and know where to go on which day.</p>
   <h2>What we built</h2>

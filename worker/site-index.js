@@ -3,38 +3,44 @@ export const SECTIONS = [
  {
   "url": "/",
   "page": "AppLair",
-  "heading": "Websites, apps and AI agents for small businesses, with a live demo of each.",
-  "text": "See what's stopping people from finding your business online. Our free check takes a few seconds and gives you a plain list of what to fix first. 2 clinic websites. 2 Shopify apps. 1 WooCommerce plugin. 3 Android apps"
+  "heading": "Shop work, with the evidence attached.",
+  "text": "White-label development hours for UK agencies, from the studio that builds DualUnit, PriceAnchor and COD Rulebook. One task at a time, async, with the checks written down. Running the shop yourself? We work directly too. Five general services. Before no price per 100 ml. After shown beside the total. Before no prior low. After the lowest price of the 30 days before the sale is shown. Before an icon only. After \"Add to basket\", for everyone. Before almost invisible. After a clear ring on keyboard focus."
  },
  {
   "url": "/",
   "page": "AppLair",
-  "heading": "Clinics in Ghaziabad and Noida use our websites",
-  "text": "Patients can read about treatments in English or Hindi, see where each doctor sits, and book on WhatsApp. Uro-Care. Urology practice. Treatment pages patients can understand, a WhatsApp booking link for each clinic location, and text versions AI assistants can read. Pages: 13 pages (8 English, 5 Hindi) Lighthouse test, mobile: Accessibility 100/100, SEO 100/100. Lighthouse test run on mobile on 19 December 2026. SK Health. Family clinic. One page for a clinic with two doctors. Patients pick the right doctor, see the hours, and call or message that doctor directly. Languages: English and Hindi, one tap to switch. Lighthouse test, mobile: Accessibility 98/100, SEO 100/100. Booking: Phone and WhatsApp for each doctor. Answers up front: Hours, walk-ins, conditions treated, directions. Lighthouse test run on mobile on 19 December 2026. Run a clinic? See what we'd do for yours. Products for online shops. DualUnit. Shopify app. Shows the price per kilo, litre or ounce that EU and US shelf-price rules ask for, worked out from one quantity. PriceAnchor. Shopify app. Tracks the lowest price of the last 30 days, so a sale price shown in the EU can be backed up. COD Rulebook. WooCommerce plugin, free. Adds cash-on-delivery fees and hides the option by pincode, cart or customer history. Android apps. capeNicotine taper tracker, 18+. Rack Power ToolkitPower calculators for data centres. Tabata TimerInterval timer without ads"
+  "heading": "Three shop tools, three exact jobs.",
+  "text": "All three are live at their own sites: two Shopify apps and one free WooCommerce plugin. One stored quantity, the shelf labels the EU and US ask for, recomputed when the price changes. PAngV §4. 01 · Shopify app. DualUnit. EU Grundpreis and US per-ounce shelf prices from one quantity. It computes from the current price, so a sale stays right, and ships as a theme extension. The sale is measured against the low of the 30 days before it, and the history leaves as evidence you can keep. 02 · Shopify app. PriceAnchor. EU lowest-price-before-reduction tracking (Omnibus Art 6a) and a US 90-day former-price guard with §17501-safe framing. It clears a stale sale and exports the history as CSV or PDF. A free WooCommerce plugin for cash-on-delivery fees and hide-rules by cart, pincode or customer history. Blocks and classic checkout, HPOS-ready, per-order audit trail. For agencies"
  },
  {
   "url": "/",
   "page": "AppLair",
-  "heading": "How it starts",
-  "text": "Try it. Run the website check or any demo in the Lab. No sign-up. Talk for 30 minutes. Free. You describe the problem. We tell you what we'd build and whether it's worth doing at all. If it is, you get a quote. Take one small step. You agree the quote before work starts. You get something that works, and then you decide about the rest."
+  "heading": "White-label hours, one task at a time.",
+  "text": "You keep the client. We do the shop work in the background: pricing rules, checkout fixes, unit prices, discount history, accessibility, the odd app. Async, written down, no surprises. We build software. We don't give legal advice or certify compliance, and we can't guarantee a sale will be lawful. We're happy to work alongside your client's lawyer. How the agency work runs. The free check reads public pages only and answers found, not found or could not tell for each item. No login, no sign-up. Capacity: 8 hours a month. Cadence: One task at a time. First response on tasks: 2 working days. Mode: Async, written updates. Emergency cover: Not included. Term: Month to month"
  },
  {
   "url": "/",
   "page": "AppLair",
-  "heading": "Open source we built",
-  "text": "The code is public, so your developer can judge it before you hire us. receipta: Signed, tamper-evident records of what an AI system was given and what it decided. Agentic workflows. swapgate: Tests a new AI model against your real traffic before you switch to it. AI-enabled applications. mcp-audit: Finds risky settings in AI agent configs. It powers the security scan in our Lab. Agentic workflows. lumen: A website and SEO audit tool that runs on your own machine. AI-ready websites. SoberAI: Scores how well a website works for AI assistants. AI-ready websites"
+  "heading": "Further proof: two clinic sites.",
+  "text": "Live in Ghaziabad and Noida, tested on a phone. The work is the same: plain pages, real details, booking where people look for it. Uro-Care. Urology practice · two locations. Treatment pages patients can understand, a WhatsApp booking link for each clinic, and text versions AI assistants can read. Pages: 13 pages (8 English, 5 Hindi) · Lighthouse test, mobile · accessibility 100 · SEO 100 Test run 19 December 2026 · Case study · Live site. SK Health. Family clinic · two doctors. One page that helps a patient pick the right doctor, see the hours, and call or message that doctor directly. Languages English / Hindi, one tap · Lighthouse test, mobile · accessibility 98 · SEO 100 Test run 19 December 2026 · Case study · Live site. Run a clinic? See what we'd do for yours."
+ },
+ {
+  "url": "/",
+  "page": "AppLair",
+  "heading": "Five general services.",
+  "text": "For shops, clinics and small teams. Each starts with one small step; we quote before work starts. 01AI-ready websites1–2 weeksStart: site tune-up. 02Business applications3–6 weeksStart: one-workflow app. 03Data platforms4–8 weeksStart: data health check and dashboard. 04AI-enabled applications3–6 weeksStart: an assistant over your documents. 05Agentic workflows4–10 weeksStart: one workflow with an approval step"
  },
  {
   "url": "/",
   "page": "AppLair",
   "heading": "Looking for a specific platform?",
-  "text": "Website development. Mobile app development. Shopify app development. WooCommerce and WordPress"
+  "text": "Website development. Mobile app development. Shopify app development. WooCommerce and WordPress. Next step"
  },
  {
   "url": "/",
   "page": "AppLair",
-  "heading": "Tell us what's not working",
-  "text": "Thirty minutes, free. If a smaller fix or an off-the-shelf tool would do, we'll say so. We reply within 24 hours."
+  "heading": "Send us the shop that worries you.",
+  "text": "Thirty minutes, free. Bring one client shop or your own. We'll look at it together and tell you what we'd fix first, or that you don't need us. projects@applair.in. We reply within 24 hours."
  },
  {
   "url": "/services/ai-ready-websites/",
@@ -187,6 +193,42 @@ export const SECTIONS = [
   "text": "If a job happens twice a week, do it by hand. If the rules never change, a simple script is cheaper and more reliable than an agent, and we'll tell you so."
  },
  {
+  "url": "/for/agencies/",
+  "page": "For agencies",
+  "heading": "White-label Shopify and WooCommerce hours, under your name.",
+  "text": "You keep the client and the relationship. We do the shop work in the background, one task at a time, and you decide what to pass on."
+ },
+ {
+  "url": "/for/agencies/",
+  "page": "For agencies",
+  "heading": "What 8 hours covers",
+  "text": "Eight hours is a month of small, exact shop work. It is not a storefront rebuild, and we will tell you when a job is too big. Fits in a month. A checkout fix plus unit prices on the products that need them. A 30-day price-history audit and the sale labels corrected. One app installed, configured and handed over in writing. An accessibility pass on one template, with the fixes listed. Does not fit. A full storefront rebuild or a new theme. Emergency cover or a same-day promise. Legal advice or a compliance certificate. Daily support across many clients"
+ },
+ {
+  "url": "/for/agencies/",
+  "page": "For agencies",
+  "heading": "How it works",
+  "text": "A paid trial task first. One small job, paid, so you see how we work and how we write it up before you commit to a month. Then month to month. Continue while there is work. Stop at the end of any month. Paid in advance. The month's hours are paid before the work starts. Quoted first. Contact us for a quote. No amounts are published, and no work starts before you agree the quote."
+ },
+ {
+  "url": "/for/agencies/",
+  "page": "For agencies",
+  "heading": "What your client sees",
+  "text": "Nothing of us. Your name goes on the work and your address goes on the email. The client's site gets no badge from us. We do not contact your client unless you ask us to, and the scope is agreed with you in writing first."
+ },
+ {
+  "url": "/for/agencies/",
+  "page": "For agencies",
+  "heading": "Who does the work",
+  "text": "One independent developer in India. There is no account manager and no bench: the person who reads your brief does the work and writes the update. You get the same person each month, working asynchronously around your time zone."
+ },
+ {
+  "url": "/for/agencies/",
+  "page": "For agencies",
+  "heading": "The free EU shop check",
+  "text": "Paste a client's store address. The check reads public pages and answers found, not found or could not tell, and counts accessibility signals. The third answer matters: a page behind JavaScript or a bot wall is never reported as a clean pass. It is free, needs no sign-up, and the result is only stored if you save it. You can also open the EU shop check directly. A withdrawal link is on the product page, in the page's language. The order status page and the confirmation email are named as not checked. A crossed-out price is shown, but no statement of the lowest price of the 30 days before the reduction was on the same page. The returns link answered with a challenge page, so the wording could not be read. It is not reported as a pass. A count of images without alt, unlabelled fields, links without a name and a missing lang. A count, not a verdict. Made up for this page · not a client's shop. Capacity: 8 hours a month. Cadence: One task at a time. First response on tasks: 2 working days. Mode: Async, written updates. Emergency cover: Not included. Term: Month to month. Start here. Run the check on one store, then a paid trial task if the fixes need building. Book a free 30-minute call"
+ },
+ {
   "url": "/for/clinics/",
   "page": "Websites for doctors and clinics, in English and Hindi",
   "heading": "Clinic websites that patients can read, find and book from",
@@ -232,13 +274,13 @@ export const SECTIONS = [
   "url": "/for/shopify-brands/",
   "page": "For Shopify brands selling in the EU and US",
   "heading": "Three problems we see most",
-  "text": "Your \"was\" price can't be backed up. In the EU, a discount has to be shown against the lowest price of the last 30 days. If you don't keep that history, you can't prove the sale was real. Unit prices are missing or wrong. Food, drinks and cosmetics often need a price per litre, kilo or ounce. Typed in by hand, it goes wrong the first time you run a sale. Each channel tells a different story. Shopify, Amazon and Instagram each have their own report. Added up by hand, returns and duplicate orders slip through."
+  "text": "Your \"was\" price can't be backed up. In the EU, a discount has to be shown against the lowest price of the 30 days before it. If you don't keep that history, you can't prove the sale was real. Unit prices are missing or wrong. Food, drinks and cosmetics often need a price per litre, kilo or ounce. Typed in by hand, it goes wrong the first time you run a sale. Each channel tells a different story. Shopify, Amazon and Instagram each have their own report. Added up by hand, returns and duplicate orders slip through."
  },
  {
   "url": "/for/shopify-brands/",
   "page": "For Shopify brands selling in the EU and US",
   "heading": "We built the tools for this",
-  "text": "PriceAnchor. Tracks the lowest price of the last 30 days and exports the history as evidence. See the live demo. DualUnit. Works out EU and US unit prices from one quantity, so they stay right during a sale. See the live demo. We build software. We don't give legal advice, so please check the rules for your products with a lawyer."
+  "text": "PriceAnchor. Tracks the lowest price of the 30 days before a sale and exports the history as evidence. See the live demo. DualUnit. Works out EU and US unit prices from one quantity, so they stay right during a sale. See the live demo. We build software. We don't give legal advice, so please check the rules for your products with a lawyer."
  },
  {
   "url": "/for/shopify-brands/",
@@ -269,36 +311,6 @@ export const SECTIONS = [
   "page": "For WooCommerce stores in India: fewer COD returns",
   "heading": "How to start",
   "text": "The plugin is free. If you'd like the rules set up for you along with a faster checkout, start with a site tune-up. Contact us for a quote. See what's included in AI-ready websites."
- },
- {
-  "url": "/for/agencies/",
-  "page": "EU shop checks and white-label hours for agencies",
-  "heading": "An EU shop check you can hand to a client",
-  "text": "A client's store sells into the EU, and it is not always clear whether the withdrawal route, the discount label or the returns page holds up. The check reads the public pages and answers found, not found or could not tell for each one. The third answer matters: a page behind JavaScript or a bot wall is never reported as a clean pass."
- },
- {
-  "url": "/for/agencies/",
-  "page": "EU shop checks and white-label hours for agencies",
-  "heading": "Three problems we see most",
-  "text": "A result you can explain. Each check says what was looked for, what was seen and on which page. When a page could not be read, it says so instead of guessing. The client wants the fix, not a list. If the fixes are more than you want to take on, we can agree white-label hours and do the build under your name. You keep the client, and the scope is agreed in writing first. No numbers to defend. The check is free. The result is only stored if you save it, and a saved link expires after 30 days."
- },
- {
-  "url": "/for/agencies/",
-  "page": "EU shop checks and white-label hours for agencies",
-  "heading": "What the check looks at",
-  "text": "Withdrawal link or wording. Is there a link or button to withdraw, and does the wording match the page's language? The order status page, the account area and the confirmation email are named as not checked. Prior price. Is a crossed-out price shown on the same page as the lowest price of the last 30 days? Returns and withdrawal page. Is there a returns link, and does it answer? Accessibility signals. Counts of images without alt, unlabelled fields, links without a name and a missing lang. A count, not a verdict on the European Accessibility Act."
- },
- {
-  "url": "/for/agencies/",
-  "page": "EU shop checks and white-label hours for agencies",
-  "heading": "Run it now",
-  "text": "Open the EU shop check and paste a client's store address. It is free and needs no sign-up."
- },
- {
-  "url": "/for/agencies/",
-  "page": "EU shop checks and white-label hours for agencies",
-  "heading": "How to start",
-  "text": "Run the check on one store first. If the fixes are more than you want to take on, talk to us about white-label hours. Contact us for a quote. See what's included in Business applications."
  },
  {
   "url": "/book/",
@@ -424,13 +436,13 @@ export const SECTIONS = [
   "url": "/work/dualunit/",
   "page": "DualUnit",
   "heading": "DualUnit",
-  "text": "Shopify app for market-adaptive unit pricing. Type: Shopify app. Stack: Shopify, JavaScript. Demo: dualunit.applair.in. What it does. EU Grundpreis (PAngV §4) and US per-oz shelf prices from one quantity. Computed live from the current price so sales stay right. Ships as a theme extension. The demo runs the same code, no server. Privacy, in brief. DualUnit collects no shopper data and shares no data. Unit-price math runs entirely in the shopper's browser. From merchants the app stores only what it needs to operate: store domain, plan state, and display preferences. Nominal quantities merchants enter are stored as metafields on their own Shopify products, not in DualUnit's database."
+  "text": "Shopify app for market-adaptive unit pricing. Type: Shopify app. Stack: Shopify, JavaScript. Demo: dualunit.applair.in. One stored quantity, the shelf labels the EU and US ask for, recomputed when the price changes. PAngV §4. What it does. EU Grundpreis (PAngV §4) and US per-oz shelf prices from one quantity. Computed live from the current price so sales stay right. Ships as a theme extension. The demo runs the same code, no server. Privacy, in brief. DualUnit collects no shopper data and shares no data. Unit-price math runs entirely in the shopper's browser. From merchants the app stores only what it needs to operate: store domain, plan state, and display preferences. Nominal quantities merchants enter are stored as metafields on their own Shopify products, not in DualUnit's database."
  },
  {
   "url": "/work/priceanchor/",
   "page": "PriceAnchor",
   "heading": "PriceAnchor",
-  "text": "Shopify app for EU and US discount-reference compliance. Type: Shopify app. Stack: Shopify, JavaScript. Demo: priceanchor.applair.in. What it does. EU 30-day lowest-price tracking (Omnibus Art 6a). US 90-day former-price guard with §17501-safe framing. Stale-sale guard with auto-clear plus CSV/PDF evidence export. Privacy, in brief. PriceAnchor collects no shopper data and shares no data. The storefront line renders from price metadata on the merchant's own products. From merchants the app stores store domain, plan state, guard preferences, and the per-variant price history that forms the audit trail."
+  "text": "Shopify app for EU and US discount-reference compliance. Type: Shopify app. Stack: Shopify, JavaScript. Demo: priceanchor.applair.in. The sale is measured against the low of the 30 days before it, and the history leaves as evidence you can keep. What it does. EU lowest-price-before-reduction tracking (Omnibus Art 6a): the reference is the lowest price of the 30 days before the sale. US 90-day former-price guard with §17501-safe framing. Stale-sale guard with auto-clear plus CSV/PDF evidence export. Privacy, in brief. PriceAnchor collects no shopper data and shares no data. The storefront line renders from price metadata on the merchant's own products. From merchants the app stores store domain, plan state, guard preferences, and the per-variant price history that forms the audit trail."
  },
  {
   "url": "/work/cod-rulebook/",
@@ -478,7 +490,7 @@ export const SECTIONS = [
   "url": "/services/shopify-app-development/",
   "page": "Shopify App Development",
   "heading": "Shipped work",
-  "text": "DualUnit. EU Grundpreis (PAngV §4) and US per-oz shelf prices from one quantity. Theme extension. The demo runs the same code, no server. Details. PriceAnchor. EU 30-day lowest-price tracking (Omnibus Art 6a) and a US 90-day former-price guard with stale-sale auto-clear and CSV/PDF evidence export. Details"
+  "text": "DualUnit. EU Grundpreis (PAngV §4) and US per-oz shelf prices from one quantity. Theme extension. The demo runs the same code, no server. Details. PriceAnchor. EU lowest-price-before-reduction tracking (Omnibus Art 6a) and a US 90-day former-price guard with stale-sale auto-clear and CSV/PDF evidence export. Details. One stored quantity, the shelf labels the EU and US ask for, recomputed when the price changes. PAngV §4. The sale is measured against the low of the 30 days before it, and the history leaves as evidence you can keep."
  },
  {
   "url": "/services/woocommerce-development/",

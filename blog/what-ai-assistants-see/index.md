@@ -2,7 +2,7 @@
 
 # What AI assistants see when they read your website
 
-19 December 2026 · 3 minute read
+22 December 2026 · 3 minute read
 
 Open your website on your phone. You see photos, colours, a menu and a button. Now imagine someone reading you only the words, in order, with the pictures taken away. That's close to what an AI assistant gets when it looks at your site.
 

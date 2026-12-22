@@ -1,19 +1,25 @@
 import { OFFERS, SITE, EMAIL, booking } from "../config.mjs";
-import { bookBtn, waBtn, checkForm, offerCards, offerLd, foundingBanner, personSection, personLd } from "../parts.mjs";
+import { bookBtn, waBtn, checkForm, offerLd, foundingBanner, personSection, personLd, priceChart, firstStep, capacityCard, dualUnitFigure, priceAnchorFigure, exampleHistory, exampleSale, exampleUnit, eur } from "../parts.mjs";
 import { esc } from "../layout.mjs";
 
-const oss = [
-  ["receipta", "https://github.com/nitishagar/receipta", "Signed, tamper-evident records of what an AI system was given and what it decided.", "agentic-workflows"],
-  ["swapgate", "https://github.com/nitishagar/swapgate", "Tests a new AI model against your real traffic before you switch to it.", "ai-applications"],
-  ["mcp-audit", "https://github.com/nitishagar/mcp-audit-platform", "Finds risky settings in AI agent configs. It powers the security scan in our Lab.", "agentic-workflows"],
-  ["lumen", "https://github.com/nitishagar/lumen", "A website and SEO audit tool that runs on your own machine.", "ai-ready-websites"],
-  ["SoberAI", "https://github.com/nitishagar/sober-ai", "Scores how well a website works for AI assistants.", "ai-ready-websites"],
-];
+const desc = "Shopify and WooCommerce development for shops and UK agencies. Unit prices, discount history and accessibility checks, from the studio behind DualUnit, PriceAnchor and COD Rulebook.";
 
-const desc = "Fast websites, business apps and AI agents for clinics, shops and small teams. Try a live demo of each, then start with one small step.";
+// The example shop's numbers live in parts.mjs, shared with the PriceAnchor
+// figure. Omnibus Art 6a compares the sale with the lowest price of the 30
+// days BEFORE it, and a real reduction is below that.
+const chart = priceChart(exampleHistory, exampleSale);
+
+const row = (label, before, after, pin) => `                  <div class="row">
+                    <span class="rlabel">${label}</span>
+                    <span class="rval">
+                      <span class="v-before">${before}</span><span class="v-arrow">→</span><span class="v-after">${after}</span>
+                    </span>
+                    <span class="pin" data-d="${pin}"><span class="n">${pin}</span><span class="ok">✓</span></span>
+                  </div>`;
 
 export default {
-  path: "/", md: true, title: "AppLair | Websites, apps and AI agents for small businesses", description: desc,
+  path: "/", md: true, title: "AppLair | Shop work for shops and agencies", description: desc,
+  headJs: ["/assets/js-class.js"], js: ["/assets/inspect.js"],
   jsonld: [
     {
       "@type": "ProfessionalService", "@id": SITE + "/#org", name: "AppLair", url: SITE + "/", email: "hello@applair.in",
@@ -27,127 +33,224 @@ export default {
   body: `
 <main>
 ${foundingBanner()}
-<section class="hero hero-home">
-  <div class="hero-inner">
-    <h1>Websites, apps and AI agents for small businesses, <span class="grad">with a live demo of each.</span></h1>
-    <p class="lead">See what's stopping people from finding your business online. Our free check takes a few seconds and gives you a plain list of what to fix first.</p>
-      ${checkForm("home-url")}
-    <div class="cta-row">
-      ${bookBtn("Or book a free 30-minute call", "btn-ghost")}
-      <a class="btn btn-ghost" href="/lab/">Try all six demos</a>
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-head">
+      <div>
+        <p class="eyebrow">Shopify &amp; WooCommerce · agencies and shops</p>
+        <h1>Shop work, with the evidence attached.</h1>
+      </div>
+      <div class="hero-side">
+        <p class="lead">White-label development hours for UK agencies, from the studio that builds DualUnit, PriceAnchor and COD Rulebook. One task at a time, async, with the checks written down.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="/lab/?mode=shop#site-check">Check one shop, free <span aria-hidden="true">→</span></a>
+          <a class="btn btn-text" href="#tools">See the tools <span aria-hidden="true">→</span></a>
+        </div>
+        <p class="small-note">Running the shop yourself? We work directly too. <a href="#services">Five general services</a>.</p>
+      </div>
     </div>
-    <ul class="proof-strip" aria-label="Shipped work">
-      <li><a href="#clinics"><strong>2</strong> clinic websites</a></li>
-      <li><a href="#products"><strong>2</strong> Shopify apps</a></li>
-      <li><a href="/work/cod-rulebook/"><strong>1</strong> WooCommerce plugin</a></li>
-      <li><a href="#apps"><strong>3</strong> Android apps</a></li>
-    </ul>
+
+    <figure class="inspect" id="inspection">
+      <div class="inspect-top">
+        <span class="tag"><span class="dot" aria-hidden="true"></span> Inspection 01 · example shop · storefront pass</span>
+        <div class="controls" hidden>
+          <div class="seg" role="group" aria-label="Inspection view">
+            <button type="button" data-state="before" aria-pressed="true">Before</button>
+            <button type="button" class="primary" data-state="inspect" aria-pressed="false">Inspect</button>
+            <button type="button" data-state="after" aria-pressed="false">After</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="stage">
+        <div class="browser" aria-hidden="true">
+          <div class="chrome">
+            <span class="dots"><b></b><b></b><b></b></span>
+            <span class="addr">your-shop.example/products/cold-pressed-oil</span>
+            <span class="ex">Example</span>
+          </div>
+          <!-- example-shop:start -->
+          <div class="shop" data-example="shop">
+            <div class="shop-head">
+              <span class="shop-name">Your Shop</span>
+              <span class="shop-nav"><span>Shop</span><span>Journal</span><span>Stockists</span><span>Contact</span></span>
+              <span class="shop-bag">BAG · 0</span>
+            </div>
+            <div class="product">
+              <div class="gallery">
+                <div class="shot">
+                  <svg viewBox="0 0 60 120" role="presentation">
+                    <rect x="23" y="2" width="14" height="11" rx="1.5" fill="#13211B"/>
+                    <path d="M21 13h18v15c10 6 14 16 14 30v47a8 8 0 0 1-8 8H15a8 8 0 0 1-8-8V58c0-14 4-24 14-30z" fill="#C9A244"/>
+                    <path d="M17 48c8 4 18 4 26 0v21c-8 4-18 4-26 0z" fill="#F8F9F5"/>
+                    <rect x="22" y="53" width="16" height="2" fill="#13211B" opacity=".55"/>
+                    <rect x="22" y="58" width="11" height="2" fill="#13211B" opacity=".35"/>
+                    <rect x="22" y="63" width="14" height="1" fill="#13211B" opacity=".25"/>
+                  </svg>
+                  <span class="vol">500 ml</span>
+                </div>
+                <div class="thumbs"><span></span><span></span><span></span></div>
+              </div>
+              <div class="details">
+                <p class="crumb">Shop / Oils / Cold-pressed</p>
+                <h2 class="ptitle">Cold-pressed rapeseed oil</h2>
+                <p class="psub">500 ml · glass bottle</p>
+                <div class="pricerow">
+                  <span class="amount">${eur(exampleSale)}</span>
+                  <span class="badge">Sale</span>
+                  <span class="blanknote">example price</span>
+                </div>
+${row("Unit price", "missing", eur(exampleUnit) + " / 100 ml", 1)}
+${row("Lowest before sale", "not shown", eur(chart.priorLow), 2)}
+                <div class="buyrow">
+                  <span class="buybtn">
+                    <span class="ico"></span>
+                    <span class="rval"><span class="v-before">no label</span><span class="v-arrow">→</span><span class="v-after blabel">Add to basket</span></span>
+                  </span>
+                  <span class="pin" data-d="3"><span class="n">3</span><span class="ok">✓</span></span>
+                </div>
+                <div class="row focus">
+                  <span class="rlabel c-text">Delivery and returns</span>
+                  <span class="focus-box fb"></span>
+                  <span class="v-arrow focus-arrow">→</span>
+                  <span class="focus-box fa"></span>
+                  <span class="pin" data-d="4"><span class="n">4</span><span class="ok">✓</span></span>
+                </div>
+              </div>
+            </div>
+            <div class="scan"></div>
+          </div>
+          <!-- example-shop:end -->
+        </div>
+
+        <div class="findings">
+          <div class="fh"><span>Findings</span><span>4 checked</span></div>
+          <ol>
+            <li><span class="n">1</span><div><strong>Unit price is missing</strong><p><span class="b">Before</span> no price per 100 ml. <span class="a">After</span> shown beside the total.</p><span class="tool">DualUnit</span></div></li>
+            <li><span class="n">2</span><div><strong>The sale has no prior-price reference</strong><p><span class="b">Before</span> no prior low. <span class="a">After</span> the lowest price of the 30 days before the sale is shown.</p><span class="tool">PriceAnchor</span></div></li>
+            <li><span class="n">3</span><div><strong>The button has no label</strong><p><span class="b">Before</span> an icon only. <span class="a">After</span> "Add to basket", for everyone.</p><span class="tool">Site work</span></div></li>
+            <li><span class="n">4</span><div><strong>The focus ring is too faint</strong><p><span class="b">Before</span> almost invisible. <span class="a">After</span> a clear ring on keyboard focus.</p><span class="tool">Site work</span></div></li>
+          </ol>
+        </div>
+      </div>
+      <figcaption class="inspect-cap">A made-up example shop, drawn to show the checks. Not a client's site; the EUR prices are fictional examples. With motion on, press <strong>Inspect</strong>; without JavaScript or with reduced motion, the before and after states are both shown.</figcaption>
+    </figure>
   </div>
 </section>
 
-<section id="work">
-  <div class="section-inner">
-    <div class="section-head" id="clinics">
-      <h2>Clinics in Ghaziabad and Noida use our websites</h2>
-      <p>Patients can read about treatments in English or Hindi, see where each doctor sits, and book on WhatsApp.</p>
+<div class="strip">
+  <div class="wrap">
+    <span class="lbl">Shipped for shops</span>
+    <span><strong>DualUnit</strong> · Shopify app</span>
+    <span><strong>PriceAnchor</strong> · Shopify app</span>
+    <span><strong>COD Rulebook</strong> · WooCommerce plugin</span>
+    <span><strong>2</strong> clinic websites</span>
+  </div>
+</div>
+
+<section class="block" id="tools">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Three shop tools, three exact jobs.</h2>
+      <p class="side">All three are live at their own sites: two Shopify apps and one free WooCommerce plugin.</p>
     </div>
-    <div class="case-grid">
-      <article class="case">
-        <a class="case-shot" href="/work/uro-care/" tabindex="-1" aria-hidden="true"><img src="/assets/work/uro-care-hero.webp" alt="" width="960" height="600" loading="lazy"></a>
-        <h3><a href="/work/uro-care/">Uro-Care</a></h3>
-        <p class="app-tag">Urology practice</p>
-        <p>Treatment pages patients can understand, a WhatsApp booking link for each clinic location, and text versions AI assistants can read.</p>
-        <dl class="facts">
-          <div><dt>Pages</dt><dd>13 pages (8 English, 5 Hindi)</dd></div>
-          <div><dt>Lighthouse test, mobile</dt><dd>Accessibility 100/100, SEO 100/100</dd></div>
-        </dl>
-        <p class="measured">Lighthouse test run on mobile on 19 December 2026.</p>
-        <p class="app-links"><a class="more" href="/work/uro-care/">Case study</a><a href="https://uro-care.com/">Live site</a></p>
+
+    <article class="tool-block">
+      <div class="tool-vis">
+        ${dualUnitFigure()}
+
+      </div>
+      <div class="tool-copy">
+        <p class="tool-kicker">01 · Shopify app</p>
+        <h3><a href="/work/dualunit/">DualUnit</a></h3>
+        <p>EU Grundpreis and US per-ounce shelf prices from one quantity. It computes from the current price, so a sale stays right, and ships as a theme extension.</p>
+        <div class="links"><a href="/work/dualunit/">Case study</a><a href="https://dualunit.applair.in/">Live demo</a></div>
+      </div>
+    </article>
+
+    <article class="tool-block rev">
+      <div class="tool-vis">
+        ${priceAnchorFigure()}
+
+      </div>
+      <div class="tool-copy">
+        <p class="tool-kicker">02 · Shopify app</p>
+        <h3><a href="/work/priceanchor/">PriceAnchor</a></h3>
+        <p>EU lowest-price-before-reduction tracking (Omnibus Art 6a) and a US 90-day former-price guard with §17501-safe framing. It clears a stale sale and exports the history as CSV or PDF.</p>
+        <div class="links"><a href="/work/priceanchor/">Case study</a><a href="https://priceanchor.applair.in/">Live demo</a></div>
+      </div>
+    </article>
+
+    <div class="small-item">
+      <span class="nm"><a href="/work/cod-rulebook/">COD Rulebook</a></span>
+      <p>A free WooCommerce plugin for cash-on-delivery fees and hide-rules by cart, pincode or customer history. Blocks and classic checkout, HPOS-ready, per-order audit trail.</p>
+      <span class="tagline">WooCommerce plugin · free<br>Source on GitHub</span>
+    </div>
+  </div>
+</section>
+
+<section class="agency" id="agency">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow"><a href="/for/agencies/">For agencies</a></p>
+      <h2>White-label hours, one task at a time.</h2>
+      <p class="lead">You keep the client. We do the shop work in the background: pricing rules, checkout fixes, unit prices, discount history, accessibility, the odd app. Async, written down, no surprises.</p>
+      <p class="fine">We build software. We don't give legal advice or certify compliance, and we can't guarantee a sale will be lawful. We're happy to work alongside your client's lawyer. <a href="/for/agencies/">How the agency work runs →</a></p>
+      ${checkForm("agency-url", { label: "Client's shop address", button: "Check it", mode: "shop" })}
+      <p class="fine">The free check reads public pages only and answers <strong>found</strong>, <strong>not found</strong> or <strong>could not tell</strong> for each item. No login, no sign-up.</p>
+    </div>
+    <div>
+      ${capacityCard()}
+    </div>
+  </div>
+</section>
+
+<section class="block" id="work">
+  <div class="wrap">
+    <div class="sec-head" id="clinics">
+      <h2>Further proof: two clinic sites.</h2>
+      <p class="side">Live in Ghaziabad and Noida, tested on a phone. The work is the same: plain pages, real details, booking where people look for it.</p>
+    </div>
+    <div class="clinic-list">
+      <article class="clinic">
+        <div>
+          <h3><a href="/work/uro-care/">Uro-Care</a></h3>
+          <p class="kind">Urology practice · two locations</p>
+        </div>
+        <p>Treatment pages patients can understand, a WhatsApp booking link for each clinic, and text versions AI assistants can read.</p>
+        <p class="scores">Pages: <strong>13 pages</strong> (8 English, 5 Hindi) · Lighthouse test, mobile · accessibility <strong>100</strong> · SEO <strong>100</strong>
+          <span class="date">Test run 19 December 2026 · <a href="/work/uro-care/">Case study</a> · <a href="https://uro-care.com/">Live site</a></span>
+        </p>
       </article>
-      <article class="case">
-        <a class="case-shot" href="/work/sk-health/" tabindex="-1" aria-hidden="true"><img src="/assets/work/sk-health-hero.webp" alt="" width="960" height="600" loading="lazy"></a>
-        <h3><a href="/work/sk-health/">SK Health</a></h3>
-        <p class="app-tag">Family clinic</p>
-        <p>One page for a clinic with two doctors. Patients pick the right doctor, see the hours, and call or message that doctor directly.</p>
-        <dl class="facts">
-          <div><dt>Languages</dt><dd>English and Hindi, one tap to switch</dd></div>
-          <div><dt>Lighthouse test, mobile</dt><dd>Accessibility 98/100, SEO 100/100</dd></div>
-          <div><dt>Booking</dt><dd>Phone and WhatsApp for each doctor</dd></div>
-          <div><dt>Answers up front</dt><dd>Hours, walk-ins, conditions treated, directions</dd></div>
-        </dl>
-        <p class="measured">Lighthouse test run on mobile on 19 December 2026.</p>
-        <p class="app-links"><a class="more" href="/work/sk-health/">Case study</a><a href="https://skhealth.co.in/">Live site</a></p>
+      <article class="clinic">
+        <div>
+          <h3><a href="/work/sk-health/">SK Health</a></h3>
+          <p class="kind">Family clinic · two doctors</p>
+        </div>
+        <p>One page that helps a patient pick the right doctor, see the hours, and call or message that doctor directly.</p>
+        <p class="scores">Languages <strong>English / Hindi</strong>, one tap · Lighthouse test, mobile · accessibility <strong>98</strong> · SEO <strong>100</strong>
+          <span class="date">Test run 19 December 2026 · <a href="/work/sk-health/">Case study</a> · <a href="https://skhealth.co.in/">Live site</a></span>
+        </p>
       </article>
     </div>
     <p class="after-grid">Run a clinic? <a href="/for/clinics/">See what we'd do for yours</a>.</p>
-
-    <h3 class="sub-h" id="products">Products for online shops</h3>
-    <div class="work-grid">
-      <article class="app-card">
-        <h4><a href="/work/dualunit/">DualUnit</a></h4>
-        <p class="app-tag">Shopify app</p>
-        <p>Shows the price per kilo, litre or ounce that EU and US shelf-price rules ask for, worked out from one quantity.</p>
-        <p class="app-links"><a class="more" href="/work/dualunit/">Case study</a><a href="https://dualunit.applair.in/">Live demo</a></p>
-      </article>
-      <article class="app-card">
-        <h4><a href="/work/priceanchor/">PriceAnchor</a></h4>
-        <p class="app-tag">Shopify app</p>
-        <p>Tracks the lowest price of the last 30 days, so a sale price shown in the EU can be backed up.</p>
-        <p class="app-links"><a class="more" href="/work/priceanchor/">Case study</a><a href="https://priceanchor.applair.in/">Live demo</a></p>
-      </article>
-      <article class="app-card">
-        <h4><a href="/work/cod-rulebook/">COD Rulebook</a></h4>
-        <p class="app-tag">WooCommerce plugin, free</p>
-        <p>Adds cash-on-delivery fees and hides the option by pincode, cart or customer history.</p>
-        <p class="app-links"><a class="more" href="/work/cod-rulebook/">Case study</a><a href="https://codrulebook.applair.in/">Product site</a></p>
-      </article>
-    </div>
-
-    <h3 class="sub-h" id="apps">Android apps</h3>
-    <ul class="app-row">
-${[["cape", "/apps/cape/", "cape", "Nicotine taper tracker, 18+"], ["pdu", "/apps/pdutoolkit/", "Rack Power Toolkit", "Power calculators for data centres"], ["tabata", "/apps/tabata/", "Tabata Timer", "Interval timer without ads"]].map(([img, href, name, tag]) => `      <li><a href="${href}"><picture><source type="image/webp" srcset="/assets/apps/${img}-icon.webp"><img class="app-icon" src="/assets/apps/${img}-icon.png" alt="" width="56" height="56" loading="lazy"></picture><span><strong>${name}</strong><br>${tag}</span></a></li>`).join("\n")}
-    </ul>
   </div>
 </section>
 
-<section id="offers">
-  <div class="section-inner">
-    <div class="section-head">
-      <h2>Five things we build</h2>
-      <p>Each one starts with a small step. We agree a quote before we begin. You see a working result before you decide on the rest.</p>
+<section class="block" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Five general services.</h2>
+      <p class="side">For shops, clinics and small teams. Each starts with one small step; we quote before work starts.</p>
     </div>
-    ${offerCards()}
-  </div>
-</section>
-
-<section id="approach">
-  <div class="section-inner">
-    <div class="section-head">
-      <h2>How it starts</h2>
+    <div class="services-compact" id="offers">
+      <ol class="svc">
+${OFFERS.map((o, i) => `        <li><a href="/services/${o.slug}/"><span class="no">${String(i + 1).padStart(2, "0")}</span><span class="nm">${o.name}</span><span class="tm">${o.time}</span><span class="fs">Start: ${firstStep(o)}</span></a></li>`).join("\n")}
+      </ol>
     </div>
-    <ol class="steps">
-      <li><h3>Try it</h3><p>Run the website check or any demo in the <a href="/lab/">Lab</a>. No sign-up.</p></li>
-      <li><h3>Talk for 30 minutes</h3><p>Free. You describe the problem. We tell you what we'd build and whether it's worth doing at all. If it is, you get a quote.</p></li>
-      <li><h3>Take one small step</h3><p>You agree the quote before work starts. You get something that works, and then you decide about the rest.</p></li>
-    </ol>
-  </div>
-</section>
-${personSection()}
-<section id="open-source">
-  <div class="section-inner">
-    <div class="section-head">
-      <h2>Open source we built</h2>
-      <p>The code is public, so your developer can judge it before you hire us.</p>
+    <div class="sec-head spaced">
+      <h2 class="sm">Looking for a specific platform?</h2>
     </div>
-    <ul class="oss">
-${oss.map(([n, u, d, s]) => `      <li><a href="${u}"><strong>${n}</strong></a><span>${d}</span><a class="oss-offer" href="/services/${s}/">${OFFERS.find((o) => o.slug === s).name}</a></li>`).join("\n")}
-    </ul>
-  </div>
-</section>
-
-<section id="services">
-  <div class="section-inner">
-    <div class="section-head"><h2>Looking for a specific platform?</h2></div>
     <ul class="link-row">
       <li><a href="/services/website-development/">Website development</a></li>
       <li><a href="/services/mobile-app-development/">Mobile app development</a></li>
@@ -156,17 +259,23 @@ ${oss.map(([n, u, d, s]) => `      <li><a href="${u}"><strong>${n}</strong></a><
     </ul>
   </div>
 </section>
-
-<section id="contact" class="closing">
-  <div class="section-inner">
-    <h2>Tell us what's not working</h2>
-    <p>Thirty minutes, free. If a smaller fix or an off-the-shelf tool would do, we'll say so.</p>
-    <div class="cta-row">
-      ${bookBtn()}
-      ${waBtn()}
-      <a class="btn btn-ghost" href="mailto:${EMAIL}">${EMAIL}</a>
+${personSection()}
+<section class="closing" id="contact">
+  <div class="wrap">
+    <div>
+      <p class="next-label">Next step</p>
+      <h2>Send us the shop that worries you.</h2>
+      <p>Thirty minutes, free. Bring one client shop or your own. We'll look at it together and tell you what we'd fix first, or that you don't need us.</p>
     </div>
-    ${booking.replyPromise ? `<p>${esc(booking.replyPromise)}</p>` : ""}
+    <div>
+      <div class="links">
+        ${bookBtn("Book a free 30-minute call →", "btn-primary")}
+        ${waBtn()}
+        <a class="btn" href="/lab/">Try the demos</a>
+      </div>
+      <p class="mail"><a href="mailto:${EMAIL}">${EMAIL}</a></p>
+      ${booking.replyPromise ? `<p class="mail">${esc(booking.replyPromise)}</p>` : ""}
+    </div>
   </div>
 </section>
 </main>`,

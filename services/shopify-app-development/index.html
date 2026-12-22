@@ -5,13 +5,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Shopify App Development | AppLair</title>
   <meta name="description" content="AppLair builds Shopify apps and storefront work: pricing compliance, discount guards, and theme extensions that survive updates. See DualUnit and PriceAnchor.">
-  <meta name="theme-color" content="#0a0b0f">
+  <meta name="theme-color" content="#e8ebe5">
+  <link rel="preload" href="/assets/fonts/Archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/IBMPlexMono-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="canonical" href="https://applair.in/services/shopify-app-development/">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="mask-icon" href="/assets/logo-mono.svg" color="#8b5cf6">
-  <link rel="stylesheet" href="/assets/style.css?v=7">
+  <link rel="stylesheet" href="/assets/style.css?v=10">
   <meta property="og:title" content="Shopify App Development | AppLair">
   <meta property="og:description" content="AppLair builds Shopify apps and storefront work: pricing compliance, discount guards, and theme extensions that survive updates. See DualUnit and PriceAnchor.">
   <meta property="og:type" content="website">
@@ -71,7 +73,8 @@
     </a>
     <nav class="nav-links" aria-label="Primary">
       <a href="/lab/">Lab</a>
-      <a href="/#offers">Offers</a>
+      <a href="/for/agencies/">For agencies</a>
+      <a href="/#offers" class="hide-sm">Offers</a>
       <a href="/#work" class="hide-sm">Work</a>
       <a href="/trust/" class="hide-sm">Trust</a>
       <a class="nav-cta" href="/book/" data-ev="book_click">Book a call</a>
@@ -98,8 +101,41 @@
   <h2>Shipped work</h2>
   <div class="cards">
       <article class="card"><h3>DualUnit</h3><p>EU Grundpreis (PAngV §4) and US per-oz shelf prices from one quantity. Theme extension. The demo runs the same code, no server.</p><p><a class="more" href="/work/dualunit/">Details →</a></p></article>
-      <article class="card"><h3>PriceAnchor</h3><p>EU 30-day lowest-price tracking (Omnibus Art 6a) and a US 90-day former-price guard with stale-sale auto-clear and CSV/PDF evidence export.</p><p><a class="more" href="/work/priceanchor/">Details →</a></p></article>
+      <article class="card"><h3>PriceAnchor</h3><p>EU lowest-price-before-reduction tracking (Omnibus Art 6a) and a US 90-day former-price guard with stale-sale auto-clear and CSV/PDF evidence export.</p><p><a class="more" href="/work/priceanchor/">Details →</a></p></article>
   </div>
+  <div class="figure-block"><div class="dual">
+  <div class="dual-tile">
+    <svg viewBox="0 0 40 80" aria-hidden="true"><rect x="15" y="1" width="10" height="7" fill="#13211B"/><path d="M14 8h12v9c6 4 8 10 8 18v36a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4V35c0-8 2-14 8-18z" fill="#C9A244"/><path d="M9 31h22v13H9z" fill="#F8F9F5"/></svg>
+    <span class="mono">500 ml</span>
+    <span class="dual-sub">stored once</span>
+  </div>
+  <div class="dual-flow">
+    <div class="dual-in"><span class="mono">quantity</span><span class="bar"></span><span class="mono">500 ml</span></div>
+    <div class="dual-calc"><span class="mono">compute</span><span class="dual-arrow" aria-hidden="true">↓</span><span class="dual-loop">a sale moves the total, both outputs follow ↺</span></div>
+    <div class="dual-outs">
+      <div class="dual-out"><span class="mono">EU</span><strong>per 100 ml</strong><span class="ok">Grundpreis · PAngV §4</span></div>
+      <div class="dual-out"><span class="mono">US</span><strong>per oz</strong><span class="ok">shelf price</span></div>
+    </div>
+  </div>
+</div>
+<p class="vis-cap">One stored quantity, the shelf labels the EU and US ask for, recomputed when the price changes. <span class="mono">PAngV §4</span></p></div>
+  <div class="figure-block"><div class="chart-wrap">
+  <svg class="price-chart" viewBox="0 0 420 190" role="img" aria-label="Thirty days of price history, its lowest point marked in red, then today's sale price in green, below that low." data-series="15.6,15.4,15.5,15.2,15.3,15,15.1,14.9,14.8,14.6,14.7,14.5,14.6,14.4,14.3,14.5,14.2,14,14.3,14.1,14.4,14.2,14.5,14.3,14.6,14.4,14.5,14.3,14.6,14.4" data-sale="12.5">
+    <title>Thirty days of price history, its lowest point marked in red, then today's sale price in green, below that low.</title>
+    <g stroke="#D2D9D0" stroke-width="1">
+      <line x1="24" y1="30" x2="404" y2="30"/><line x1="24" y1="70" x2="404" y2="70"/><line x1="24" y1="110" x2="404" y2="110"/><line x1="24" y1="150" x2="404" y2="150"/>
+    </g>
+    <line x1="24" y1="20" x2="24" y2="150" stroke="#BBC5BA"/>
+    <line x1="24" y1="150" x2="404" y2="150" stroke="#BBC5BA"/>
+    <polyline fill="none" stroke="#13211B" stroke-width="2" points="24,20 36.7,28.4 49.3,24.2 62,36.8 74.7,32.6 87.3,45.2 100,41 112.7,49.4 125.3,53.5 138,61.9 150.7,57.7 163.3,66.1 176,61.9 188.7,70.3 201.3,74.5 214,66.1 226.7,78.7 239.3,87.1 252,74.5 264.7,82.9 277.3,70.3 290,78.7 302.7,66.1 315.3,74.5 328,61.9 340.7,70.3 353.3,66.1 366,74.5 378.7,61.9 391.3,70.3 404,150"/>
+    <circle class="chart-low" cx="239.3" cy="87.1" r="5" fill="#B03250"/>
+    <circle class="chart-sale" cx="404" cy="150" r="5" fill="#0E6747"/>
+  </svg>
+  <div class="chart-axis"><span>Day 1</span><span>Day 30</span><span>The sale</span></div>
+  <div class="chart-key"><span class="low">● lowest in the 30 days before the sale</span><span class="today">● today's sale, below it</span><span>price history · no amounts</span></div>
+</div>
+<div class="files"><span>evidence.csv</span><span>evidence.pdf</span><span>auto-clear when stale</span></div>
+<p class="vis-cap">The sale is measured against the low of the 30 days before it, and the history leaves as evidence you can keep.</p></div>
   <div class="work-cta">
     <a class="btn btn-primary" href="/book/" data-ev="book_click">Book a free 30-minute call →</a>
     <a class="btn btn-ghost" href="/#work">See all work</a>
@@ -119,6 +155,7 @@
     <span>© <span data-year>2026</span> AppLair · <a href="mailto:projects@applair.in">projects@applair.in</a></span>
     <span class="footer-links">
       <a href="/lab/">AI Lab</a>
+      <a href="/for/agencies/">For agencies</a>
       <a href="/for/clinics/">For clinics</a>
       <a href="/for/shopify-brands/">For Shopify brands</a>
       <a href="/for/woocommerce-india/">For WooCommerce stores</a>
@@ -130,6 +167,6 @@
   </div>
 </footer>
 
-<script src="/assets/main.js?v=7" defer></script>
+<script src="/assets/main.js?v=10" defer></script>
 </body>
 </html>

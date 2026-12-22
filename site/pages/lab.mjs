@@ -138,7 +138,7 @@ ${foundingBanner()}
       ${ts("board")}
     </form>
     <p class="lab-status" id="board-status" role="status"></p>
-    <div class="board" id="board" aria-label="Request board"></div>
+    <div class="board" id="board" role="region" aria-label="Request board"></div>
     <p class="lab-note">This is the smallest version of a booking or approvals app. See <a href="/services/business-applications/">business applications</a>.</p>
   </div>
   </section>

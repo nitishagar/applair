@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 import { execFileSync } from "node:child_process";
 import { SITE, UPDATED, ASSET_V, OFFERS, EMAIL, QUOTE } from "./config.mjs";
 import { page, header, footer } from "./layout.mjs";
-import { firstStep } from "./parts.mjs";
+import { firstStep, dualUnitFigure, priceAnchorFigure } from "./parts.mjs";
 import { toMarkdown, sections } from "./markdown.mjs";
 import { orderFiles } from "./orders.mjs";
 import home from "./pages/home.mjs";
@@ -21,6 +21,7 @@ import misc from "./pages/misc.mjs";
 import blog, { posts } from "./pages/blog.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const FIGURES = { dualunit: dualUnitFigure, priceanchor: priceAnchorFigure };
 const read = (f) => readFileSync(join(ROOT, f), "utf8");
 const out = new Map();
 
@@ -39,7 +40,12 @@ for (const f of tracked) {
   const html = read(f)
     .replace(/<header class="nav">[\s\S]*?<\/header>/, () => header())
     .replace(/<footer class="footer">[\s\S]*?<\/footer>/, () => footer())
-    .replace(/(\/assets\/(?:style\.css|main\.js))\?v=\d+/g, `$1?v=${ASSET_V}`)
+    .replace(/(\/assets\/(?:style\.css|main\.js|lab\.css|lab\.js|inspect\.js|js-class\.js))\?v=\d+/g, `$1?v=${ASSET_V}`)
+    .replace(/<!-- figure:([\w-]+) -->/g, (m, name) => (FIGURES[name] ? `<div class="figure-block">${FIGURES[name]()}</div>` : m))
+    .replace(/\n  <link rel="preload" href="\/assets\/fonts\/[^"]+" as="font"[^>]*>/g, "")
+    .replace(/<meta name="theme-color" content="[^"]*">/, `<meta name="theme-color" content="#e8ebe5">
+  <link rel="preload" href="/assets/fonts/Archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/IBMPlexMono-400.woff2" as="font" type="font/woff2" crossorigin>`)
     .replace(/<a class="btn btn-primary" href="mailto:projects@applair\.in[^"]*">[^<]*<\/a>/g, () => '<a class="btn btn-primary" href="/book/" data-ev="book_click">Book a free 30-minute call →</a>');
   out.set(f, html);
 }

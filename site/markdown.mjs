@@ -11,6 +11,7 @@ const inline = (s) => decode(s
 
 function blocks(html) {
   const clean = html
+    .replace(/<!-- example-shop:start -->[\s\S]*?<!-- example-shop:end -->/g, " ")
     .replace(/<(script|form|picture|nav)\b[\s\S]*?<\/\1>/g, " ")
     .replace(/<ol class="crumbs"[\s\S]*?<\/ol>/g, " ")
     .replace(/<p class="(?:offer|app)-links">[\s\S]*?<\/p>/g, " ")

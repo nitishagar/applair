@@ -1,141 +1,91 @@
 <!-- Markdown copy of https://applair.in/ -->
 
-# Websites, apps and AI agents for small businesses, with a live demo of each.
+Shopify & WooCommerce · agencies and shops
 
-See what's stopping people from finding your business online. Our free check takes a few seconds and gives you a plain list of what to fix first.
+# Shop work, with the evidence attached.
 
-- [2 clinic websites](https://applair.in/#clinics)
-- [2 Shopify apps](https://applair.in/#products)
-- [1 WooCommerce plugin](https://applair.in/work/cod-rulebook/)
-- [3 Android apps](https://applair.in/#apps)
+White-label development hours for UK agencies, from the studio that builds DualUnit, PriceAnchor and COD Rulebook. One task at a time, async, with the checks written down.
 
-## Clinics in Ghaziabad and Noida use our websites
+Running the shop yourself? We work directly too. [Five general services](https://applair.in/#services).
 
-Patients can read about treatments in English or Hindi, see where each doctor sits, and book on WhatsApp.
+Before no price per 100 ml. After shown beside the total.
+
+Before no prior low. After the lowest price of the 30 days before the sale is shown.
+
+Before an icon only. After "Add to basket", for everyone.
+
+Before almost invisible. After a clear ring on keyboard focus.
+
+## Three shop tools, three exact jobs.
+
+All three are live at their own sites: two Shopify apps and one free WooCommerce plugin.
+
+One stored quantity, the shelf labels the EU and US ask for, recomputed when the price changes. PAngV §4
+
+01 · Shopify app
+
+### DualUnit
+
+EU Grundpreis and US per-ounce shelf prices from one quantity. It computes from the current price, so a sale stays right, and ships as a theme extension.
+
+The sale is measured against the low of the 30 days before it, and the history leaves as evidence you can keep.
+
+02 · Shopify app
+
+### PriceAnchor
+
+EU lowest-price-before-reduction tracking (Omnibus Art 6a) and a US 90-day former-price guard with §17501-safe framing. It clears a stale sale and exports the history as CSV or PDF.
+
+A free WooCommerce plugin for cash-on-delivery fees and hide-rules by cart, pincode or customer history. Blocks and classic checkout, HPOS-ready, per-order audit trail.
+
+[For agencies](https://applair.in/for/agencies/)
+
+## White-label hours, one task at a time.
+
+You keep the client. We do the shop work in the background: pricing rules, checkout fixes, unit prices, discount history, accessibility, the odd app. Async, written down, no surprises.
+
+We build software. We don't give legal advice or certify compliance, and we can't guarantee a sale will be lawful. We're happy to work alongside your client's lawyer. [How the agency work runs](https://applair.in/for/agencies/)
+
+The free check reads public pages only and answers **found**, **not found** or **could not tell** for each item. No login, no sign-up.
+
+- **Capacity:** 8 hours a month
+- **Cadence:** One task at a time
+- **First response on tasks:** 2 working days
+- **Mode:** Async, written updates
+- **Emergency cover:** Not included
+- **Term:** Month to month
+
+## Further proof: two clinic sites.
+
+Live in Ghaziabad and Noida, tested on a phone. The work is the same: plain pages, real details, booking where people look for it.
 
 ### Uro-Care
 
-Urology practice
+Urology practice · two locations
 
-Treatment pages patients can understand, a WhatsApp booking link for each clinic location, and text versions AI assistants can read.
+Treatment pages patients can understand, a WhatsApp booking link for each clinic, and text versions AI assistants can read.
 
-- **Pages:** 13 pages (8 English, 5 Hindi)
-- **Lighthouse test, mobile:** Accessibility 100/100, SEO 100/100
-
-Lighthouse test run on mobile on 19 December 2026.
+Pages: **13 pages** (8 English, 5 Hindi) · Lighthouse test, mobile · accessibility **100** · SEO **100** Test run 19 December 2026 · [Case study](https://applair.in/work/uro-care/) · [Live site](https://uro-care.com/)
 
 ### SK Health
 
-Family clinic
+Family clinic · two doctors
 
-One page for a clinic with two doctors. Patients pick the right doctor, see the hours, and call or message that doctor directly.
+One page that helps a patient pick the right doctor, see the hours, and call or message that doctor directly.
 
-- **Languages:** English and Hindi, one tap to switch
-- **Lighthouse test, mobile:** Accessibility 98/100, SEO 100/100
-- **Booking:** Phone and WhatsApp for each doctor
-- **Answers up front:** Hours, walk-ins, conditions treated, directions
-
-Lighthouse test run on mobile on 19 December 2026.
+Languages **English / Hindi**, one tap · Lighthouse test, mobile · accessibility **98** · SEO **100** Test run 19 December 2026 · [Case study](https://applair.in/work/sk-health/) · [Live site](https://skhealth.co.in/)
 
 Run a clinic? [See what we'd do for yours](https://applair.in/for/clinics/).
 
-### Products for online shops
+## Five general services.
 
-#### DualUnit
+For shops, clinics and small teams. Each starts with one small step; we quote before work starts.
 
-Shopify app
-
-Shows the price per kilo, litre or ounce that EU and US shelf-price rules ask for, worked out from one quantity.
-
-#### PriceAnchor
-
-Shopify app
-
-Tracks the lowest price of the last 30 days, so a sale price shown in the EU can be backed up.
-
-#### COD Rulebook
-
-WooCommerce plugin, free
-
-Adds cash-on-delivery fees and hides the option by pincode, cart or customer history.
-
-### Android apps
-
-- [capeNicotine taper tracker, 18+](https://applair.in/apps/cape/)
-- [Rack Power ToolkitPower calculators for data centres](https://applair.in/apps/pdutoolkit/)
-- [Tabata TimerInterval timer without ads](https://applair.in/apps/tabata/)
-
-## Five things we build
-
-Each one starts with a small step. We agree a quote before we begin. You see a working result before you decide on the rest.
-
-### AI-ready websites
-
-A fast site that people, Google and AI assistants can all read, trust and book from.
-
-**Start with:** site tune-up
-
-Full project: 1–2 weeks. [Contact us for a quote](https://applair.in/book/)
-
-### Business applications
-
-Booking, enquiry, stock or approval apps that replace the spreadsheet and the WhatsApp group.
-
-**Start with:** one-workflow app
-
-Full project: 3–6 weeks. [Contact us for a quote](https://applair.in/book/)
-
-### Data platforms
-
-Sales, ads and operations data in one place, checked every night, with a dashboard people use.
-
-**Start with:** data health check and dashboard
-
-Full project: 4–8 weeks. [Contact us for a quote](https://applair.in/book/)
-
-### AI-enabled applications
-
-Assistants that answer from your documents, with sources, and forms that sort themselves.
-
-**Start with:** an assistant over your documents
-
-Full project: 3–6 weeks. [Contact us for a quote](https://applair.in/book/)
-
-### Agentic workflows
-
-Agents that finish a job end to end, with a written policy, cost limits and a person who approves.
-
-**Start with:** one workflow with an approval step
-
-Full project: 4–10 weeks. [Contact us for a quote](https://applair.in/book/)
-
-Not sure which one fits?
-
-Describe the problem on a free call. If you don't need us, we'll say so.
-
-## How it starts
-
-### Try it
-
-Run the website check or any demo in the [Lab](https://applair.in/lab/). No sign-up.
-
-### Talk for 30 minutes
-
-Free. You describe the problem. We tell you what we'd build and whether it's worth doing at all. If it is, you get a quote.
-
-### Take one small step
-
-You agree the quote before work starts. You get something that works, and then you decide about the rest.
-
-## Open source we built
-
-The code is public, so your developer can judge it before you hire us.
-
-- [receipta](https://github.com/nitishagar/receipta) Signed, tamper-evident records of what an AI system was given and what it decided. [Agentic workflows](https://applair.in/services/agentic-workflows/)
-- [swapgate](https://github.com/nitishagar/swapgate) Tests a new AI model against your real traffic before you switch to it. [AI-enabled applications](https://applair.in/services/ai-applications/)
-- [mcp-audit](https://github.com/nitishagar/mcp-audit-platform) Finds risky settings in AI agent configs. It powers the security scan in our Lab. [Agentic workflows](https://applair.in/services/agentic-workflows/)
-- [lumen](https://github.com/nitishagar/lumen) A website and SEO audit tool that runs on your own machine. [AI-ready websites](https://applair.in/services/ai-ready-websites/)
-- [SoberAI](https://github.com/nitishagar/sober-ai) Scores how well a website works for AI assistants. [AI-ready websites](https://applair.in/services/ai-ready-websites/)
+- [01AI-ready websites1–2 weeksStart: site tune-up](https://applair.in/services/ai-ready-websites/)
+- [02Business applications3–6 weeksStart: one-workflow app](https://applair.in/services/business-applications/)
+- [03Data platforms4–8 weeksStart: data health check and dashboard](https://applair.in/services/data-platforms/)
+- [04AI-enabled applications3–6 weeksStart: an assistant over your documents](https://applair.in/services/ai-applications/)
+- [05Agentic workflows4–10 weeksStart: one workflow with an approval step](https://applair.in/services/agentic-workflows/)
 
 ## Looking for a specific platform?
 
@@ -144,9 +94,13 @@ The code is public, so your developer can judge it before you hire us.
 - [Shopify app development](https://applair.in/services/shopify-app-development/)
 - [WooCommerce and WordPress](https://applair.in/services/woocommerce-development/)
 
-## Tell us what's not working
+Next step
 
-Thirty minutes, free. If a smaller fix or an off-the-shelf tool would do, we'll say so.
+## Send us the shop that worries you.
+
+Thirty minutes, free. Bring one client shop or your own. We'll look at it together and tell you what we'd fix first, or that you don't need us.
+
+[projects@applair.in](mailto:projects@applair.in)
 
 We reply within 24 hours.
 

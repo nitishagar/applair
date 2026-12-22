@@ -1,48 +1,83 @@
 <!-- Markdown copy of https://applair.in/for/agencies/ -->
 
-# An EU shop check you can hand to a client
+For agencies
 
-A client's store sells into the EU, and it is not always clear whether the withdrawal route, the discount label or the returns page holds up. The check reads the public pages and answers found, not found or could not tell for each one. The third answer matters: a page behind JavaScript or a bot wall is never reported as a clean pass.
+# White-label Shopify and WooCommerce hours, under your name.
 
-## Three problems we see most
+You keep the client and the relationship. We do the shop work in the background, one task at a time, and you decide what to pass on.
 
-### A result you can explain
+## What 8 hours covers
 
-Each check says what was looked for, what was seen and on which page. When a page could not be read, it says so instead of guessing.
+Eight hours is a month of small, exact shop work. It is not a storefront rebuild, and we will tell you when a job is too big.
 
-### The client wants the fix, not a list
+Fits in a month
 
-If the fixes are more than you want to take on, we can agree white-label hours and do the build under your name. You keep the client, and the scope is agreed in writing first.
+- A checkout fix plus unit prices on the products that need them
+- A 30-day price-history audit and the sale labels corrected
+- One app installed, configured and handed over in writing
+- An accessibility pass on one template, with the fixes listed
 
-### No numbers to defend
+Does not fit
 
-The check is free. The result is only stored if you save it, and a saved link expires after 30 days.
+- A full storefront rebuild or a new theme
+- Emergency cover or a same-day promise
+- Legal advice or a compliance certificate
+- Daily support across many clients
 
-## What the check looks at
+## How it works
 
-### Withdrawal link or wording
+### A paid trial task first
 
-Is there a link or button to withdraw, and does the wording match the page's language? The order status page, the account area and the confirmation email are named as not checked.
+One small job, paid, so you see how we work and how we write it up before you commit to a month.
 
-### Prior price
+### Then month to month
 
-Is a crossed-out price shown on the same page as the lowest price of the last 30 days?
+Continue while there is work. Stop at the end of any month.
 
-### Returns and withdrawal page
+### Paid in advance
 
-Is there a returns link, and does it answer?
+The month's hours are paid before the work starts.
 
-### Accessibility signals
+### Quoted first
 
-Counts of images without alt, unlabelled fields, links without a name and a missing lang. A count, not a verdict on the European Accessibility Act.
+Contact us for a quote. No amounts are published, and no work starts before you agree the quote.
 
-## Run it now
+## What your client sees
 
-[Open the EU shop check](https://applair.in/lab/?mode=shop#site-check) and paste a client's store address. It is free and needs no sign-up.
+Nothing of us. Your name goes on the work and your address goes on the email. The client's site gets no badge from us. We do not contact your client unless you ask us to, and the scope is agreed with you in writing first.
 
-## How to start
+## Who does the work
 
-Run the check on one store first. If the fixes are more than you want to take on, talk to us about white-label hours. Contact us for a quote. See [what's included in Business applications](https://applair.in/services/business-applications/).
+One independent developer in India. There is no account manager and no bench: the person who reads your brief does the work and writes the update. You get the same person each month, working asynchronously around your time zone.
+
+## The free EU shop check
+
+Paste a client's store address. The check reads public pages and answers **found**, **not found** or **could not tell**, and counts accessibility signals. The third answer matters: a page behind JavaScript or a bot wall is never reported as a clean pass. It is free, needs no sign-up, and the result is only stored if you save it.
+
+You can also [open the EU shop check directly](https://applair.in/lab/?mode=shop#site-check).
+
+A withdrawal link is on the product page, in the page's language. The order status page and the confirmation email are named as not checked.
+
+A crossed-out price is shown, but no statement of the lowest price of the 30 days before the reduction was on the same page.
+
+The returns link answered with a challenge page, so the wording could not be read. It is not reported as a pass.
+
+A count of images without alt, unlabelled fields, links without a name and a missing lang. A count, not a verdict.
+
+Made up for this page · not a client's shop
+
+- **Capacity:** 8 hours a month
+- **Cadence:** One task at a time
+- **First response on tasks:** 2 working days
+- **Mode:** Async, written updates
+- **Emergency cover:** Not included
+- **Term:** Month to month
+
+Start here
+
+Run the check on one store, then a paid trial task if the fixes need building.
+
+[Book a free 30-minute call](https://applair.in/book/)
 
 ---
 Book a free 30-minute call: https://applair.in/book/
