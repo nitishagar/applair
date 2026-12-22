@@ -7,7 +7,11 @@
 # Clean URLs
 /about/index.html /about/ 301
 /check/index.html /check/ 301
-/for/agencies/index.html /for/agencies/ 301
+/consulting/index.html /consulting/ 301
+/for/agencies/index.html /consulting/ 301
+/for/agencies/index.md /consulting/index.md 301
+/for/agencies /consulting/ 301
+/for/agencies/ /consulting/ 301
 /services/ai-ready-websites/index.html /services/ai-ready-websites/ 301
 /services/business-applications/index.html /services/business-applications/ 301
 /services/data-platforms/index.html /services/data-platforms/ 301

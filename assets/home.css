@@ -1,4 +1,4 @@
-/* The home film: one shop, hero then repair, two toys, the agency hours and
+/* The home film: one shop, hero then repair, two toys, the consulting band and
    the closing check. Loaded on the home page only; everything here is scoped
    to the film, the toy screens, the agency band or the close. */
 
@@ -290,6 +290,7 @@
   text-align: center;
 }
 .agency-line {
+  color: inherit; margin: 0;
   font-size: clamp(3.35rem, min(8.35vw, 16.5vh), 10rem);
   font-weight: 620; line-height: .87; letter-spacing: -.062em;
   max-width: 12ch; text-wrap: balance;
@@ -373,7 +374,6 @@
 @media (prefers-reduced-motion: reduce) {
   .l, .shade { animation: none !important; }
   .lift { transition: none !important; }
-  .hour-fill { animation: none !important; transform: none; }
 }
 
 /* The complete still state, also what no-JS and reduced-motion visitors get. */

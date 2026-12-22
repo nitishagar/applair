@@ -1,5 +1,5 @@
 import { OFFERS, SITE } from "../config.mjs";
-import { bookBtn, checkForm, hoursBottles, orgRef } from "../parts.mjs";
+import { bookBtn, checkForm, pourSteps, orgRef } from "../parts.mjs";
 import { crumbs, crumbsLd } from "../layout.mjs";
 
 const offer = (slug) => OFFERS.find((o) => o.slug === slug);
@@ -40,20 +40,20 @@ ${extra}
 }
 
 
-const agenciesPage = {
-  path: "/for/agencies/", md: true, name: "For agencies",
-  title: "White-label Shopify and WooCommerce hours for agencies | AppLair",
-  description: "White-label Shopify and WooCommerce development hours under your agency's name. 8 hours a month, one task at a time, a paid trial task first. Run the free EU shop check on a client's store.",
+const consultingPage = {
+  path: "/consulting/", md: true, name: "Consulting",
+  title: "Consulting for Shopify and WooCommerce shops | AppLair",
+  description: "We find what's wrong with your online shop, help you decide what to fix first, and build the fix. Shopify and WooCommerce consulting for shops, and for agencies too.",
   jsonld: [
     {
       "@type": "Service",
-      name: "White-label Shopify and WooCommerce development hours",
-      description: "Shop development hours for agencies, delivered under the agency's name: pricing rules, checkout fixes, unit prices, discount history and accessibility.",
-      url: SITE + "/for/agencies/",
+      name: "Shopify and WooCommerce consulting",
+      description: "Consulting and development for online shops: pricing rules, checkout fixes, unit prices, discount history and accessibility.",
+      url: SITE + "/consulting/",
       provider: orgRef,
-      audience: { "@type": "BusinessAudience", name: "Agencies" },
+      audience: { "@type": "BusinessAudience", name: "Online shops and agencies" },
     },
-    crumbsLd([["Home", "/"], ["For agencies", null]], "/for/agencies/"),
+    crumbsLd([["Home", "/"], ["Consulting", null]], "/consulting/"),
   ],
   body: `
 <main class="agencies">
@@ -61,27 +61,27 @@ const agenciesPage = {
   <div class="wrap hero-inner">
     <div class="hero-head">
       <div>
-        <h1>Eight hours a month, under your name.</h1>
+        <h1>Consulting for online shops.</h1>
       </div>
       <div class="hero-side">
-        <p class="lead">You keep the client and the relationship. We do the shop work in the background, one task at a time, and you decide what to pass on.</p>
+        <p class="lead">We find what's wrong with your shop, help you decide what to fix first, and build the fix.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="/check/">Check a client's shop, free</a>
+          <a class="btn btn-primary" href="/check/">Check your shop, free</a>
           <a class="btn btn-ghost" href="/book/">Book a free 30-minute call</a>
         </div>
       </div>
     </div>
-    ${hoursBottles()}
+    ${pourSteps()}
   </div>
 </section>
 
 <section class="a-band is-blush"><div class="a-row">
-  <h2>What you get.</h2>
+  <h2>What we fix.</h2>
   <ul class="a-list">
-    <li>Checkout fixes and unit prices</li>
+    <li>Checkout problems and unit prices</li>
     <li>Sale labels that match the 30-day history</li>
     <li>Apps installed, configured and handed over</li>
-    <li>Accessibility fixes, one template at a time</li>
+    <li>Accessibility, one template at a time</li>
   </ul>
 </div></section>
 
@@ -89,35 +89,35 @@ const agenciesPage = {
   <h2>How it works.</h2>
   <div>
     <ol class="a-list">
-      <li>We agree a quote first</li>
-      <li>One small paid trial task</li>
-      <li>Then month to month, paid in advance</li>
+      <li>A free call about your shop</li>
+      <li>A quote you agree first</li>
+      <li>One task at a time, with written updates</li>
     </ol>
-    <p>One task at a time, with written updates. We reply to a new task within two working days. Emergency cover is not included, and you can stop at the end of any month.</p>
-  </div>
-</div></section>
-
-<section class="a-band is-plum"><div class="a-row">
-  <h2>Your client only sees you.</h2>
-  <div>
-    <p>A two-person team in India. There is no account manager: the person who does your work also writes your update.</p>
-    <p>Your name goes on the work. We do not contact your client unless you ask.</p>
+    <p>You talk to the people who do the work. Emergency cover is not included.</p>
     <p><a href="/about/">Meet the two of us</a></p>
   </div>
 </div></section>
 
+<section class="a-band is-plum"><div class="a-row">
+  <h2>We work with agencies too.</h2>
+  <div>
+    <p>If a client's shop needs Shopify or WooCommerce work, bring us in. We agree the work with you, and we do not contact your client unless you ask.</p>
+    <p>We are a two-person team in India, with no account manager in between.</p>
+  </div>
+</div></section>
+
 <section class="a-band"><div class="a-row">
-  <h2>Start with a client's shop.</h2>
+  <h2>Start with your shop.</h2>
   <div>
     <p>Paste the address. The free EU shop check answers <strong>found</strong>, <strong>not found</strong> or <strong>could not tell</strong>. If it can't read a page, it says so.</p>
-    ${checkForm("agency-url", { label: "Client's shop address", button: "Check it", mode: "shop", action: "/check/" })}
+    ${checkForm("consulting-url", { label: "Shop address", button: "Check it", mode: "shop", action: "/check/" })}
     <p>${bookBtn()}</p>
   </div>
 </div></section>
 </main>`,
 };
 
-export default [agenciesPage, ...([
+export default [consultingPage, ...([
   make({
     slug: "clinics", name: "For clinics", offerSlug: "ai-ready-websites",
     title: "Websites for doctors and clinics, in English and Hindi | AppLair",

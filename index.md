@@ -1,8 +1,10 @@
 <!-- Markdown copy of https://applair.in/ -->
 
-## For agencies
+## Consulting for online shops.
 
-Eight hours a month, under your name.
+- Find
+- Plan
+- Fix
 
 ## Check your shop.
 

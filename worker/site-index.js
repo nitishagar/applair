@@ -163,33 +163,33 @@ export const SECTIONS = [
   "text": "If a job happens twice a week, do it by hand. If the rules never change, a script is cheaper, and we'll say so."
  },
  {
-  "url": "/for/agencies/",
-  "page": "For agencies",
-  "heading": "Eight hours a month, under your name.",
-  "text": "You keep the client and the relationship. We do the shop work in the background, one task at a time, and you decide what to pass on."
+  "url": "/consulting/",
+  "page": "Consulting",
+  "heading": "Consulting for online shops.",
+  "text": "We find what's wrong with your shop, help you decide what to fix first, and build the fix. Find. Plan. Fix"
  },
  {
-  "url": "/for/agencies/",
-  "page": "For agencies",
-  "heading": "What you get.",
-  "text": "Checkout fixes and unit prices. Sale labels that match the 30-day history. Apps installed, configured and handed over. Accessibility fixes, one template at a time"
+  "url": "/consulting/",
+  "page": "Consulting",
+  "heading": "What we fix.",
+  "text": "Checkout problems and unit prices. Sale labels that match the 30-day history. Apps installed, configured and handed over. Accessibility, one template at a time"
  },
  {
-  "url": "/for/agencies/",
-  "page": "For agencies",
+  "url": "/consulting/",
+  "page": "Consulting",
   "heading": "How it works.",
-  "text": "We agree a quote first. One small paid trial task. Then month to month, paid in advance. One task at a time, with written updates. We reply to a new task within two working days. Emergency cover is not included, and you can stop at the end of any month."
+  "text": "A free call about your shop. A quote you agree first. One task at a time, with written updates. You talk to the people who do the work. Emergency cover is not included. Meet the two of us"
  },
  {
-  "url": "/for/agencies/",
-  "page": "For agencies",
-  "heading": "Your client only sees you.",
-  "text": "A two-person team in India. There is no account manager: the person who does your work also writes your update. Your name goes on the work. We do not contact your client unless you ask. Meet the two of us"
+  "url": "/consulting/",
+  "page": "Consulting",
+  "heading": "We work with agencies too.",
+  "text": "If a client's shop needs Shopify or WooCommerce work, bring us in. We agree the work with you, and we do not contact your client unless you ask. We are a two-person team in India, with no account manager in between."
  },
  {
-  "url": "/for/agencies/",
-  "page": "For agencies",
-  "heading": "Start with a client's shop.",
+  "url": "/consulting/",
+  "page": "Consulting",
+  "heading": "Start with your shop.",
   "text": "Paste the address. The free EU shop check answers found, not found or could not tell. If it can't read a page, it says so. Book a free 30-minute call"
  },
  {

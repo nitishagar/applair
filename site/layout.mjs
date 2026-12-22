@@ -12,7 +12,7 @@ export const header = () => `<header class="nav">
     </a>
     <nav class="nav-links" aria-label="Primary">
       <a href="/lab/">Lab</a>
-      <a href="/for/agencies/">For agencies</a>
+      <a href="/consulting/">Consulting</a>
       <a href="/about/" class="hide-sm">About</a>
       <a class="nav-cta" href="/book/" data-ev="book_click">Book a call</a>
     </nav>
@@ -25,7 +25,7 @@ export const footer = () => `<footer class="footer">
     <span class="footer-links">
       <a href="/check/">Check a shop</a>
       <a href="/lab/">AI Lab</a>
-      <a href="/for/agencies/">For agencies</a>
+      <a href="/consulting/">Consulting</a>
       <a href="/for/clinics/">For clinics</a>
       <a href="/for/shopify-brands/">For Shopify brands</a>
       <a href="/for/woocommerce-india/">For WooCommerce stores</a>
