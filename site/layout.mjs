@@ -45,7 +45,9 @@ export function page({ title, description, path, body, css = [], js = [], jsonld
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
-  <meta name="theme-color" content="#0a0b0f">
+  <meta name="theme-color" content="#e8ebe5">
+  <link rel="preload" href="/assets/fonts/Archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/IBMPlexMono-400.woff2" as="font" type="font/woff2" crossorigin>
 ${noindex ? `  <meta name="robots" content="noindex, nofollow">` : `  <link rel="canonical" href="${url}">`}
 ${md ? `  <link rel="alternate" type="text/markdown" href="${path}index.md">\n` : ""}  <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">

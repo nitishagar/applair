@@ -18,6 +18,29 @@ export const checkForm = (id, { value = "", label = "Your website address", butt
 /** "Site tune-up" → "site tune-up", keeping AI in capitals. */
 export const firstStep = (o) => o.firstName[0].toLowerCase() + o.firstName.slice(1);
 
+/**
+ * A price-history line and its markers, computed from the values so a label
+ * can never point at a point that is not the lowest. Lower prices sit lower
+ * on the chart. Coordinates are rounded to one decimal for stable markup.
+ */
+export function sparkline(values, { left = 24, right = 404, top = 20, bottom = 150 } = {}) {
+  if (!Array.isArray(values) || values.length < 2) throw new Error("sparkline needs at least two values");
+  const min = Math.min(...values);
+  const max = Math.max(...values);
+  const round = (n) => Math.round(n * 10) / 10;
+  const pts = values.map((v, i) => [
+    round(left + ((right - left) * i) / (values.length - 1)),
+    round(bottom - (max === min ? 0.5 : (v - min) / (max - min)) * (bottom - top)),
+  ]);
+  const lowIndex = values.indexOf(min);
+  return {
+    points: pts.map((p) => p.join(",")).join(" "),
+    pts,
+    low: { index: lowIndex, value: min, x: pts[lowIndex][0], y: pts[lowIndex][1] },
+    today: { index: values.length - 1, value: values[values.length - 1], x: pts[pts.length - 1][0], y: pts[pts.length - 1][1] },
+  };
+}
+
 export const offerCards = (h = "h3") => `<div class="offer-grid">
 ${OFFERS.map((o) => `      <article class="offer" id="${o.id}">
         <${h}><a href="/services/${o.slug}/">${o.name}</a></${h}>

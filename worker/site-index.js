@@ -3,38 +3,44 @@ export const SECTIONS = [
  {
   "url": "/",
   "page": "AppLair",
-  "heading": "Websites, apps and AI agents for small businesses, with a live demo of each.",
-  "text": "See what's stopping people from finding your business online. Our free check takes a few seconds and gives you a plain list of what to fix first. 2 clinic websites. 2 Shopify apps. 1 WooCommerce plugin. 3 Android apps"
+  "heading": "Shop work, with the evidence attached.",
+  "text": "White-label development hours for UK agencies, from the studio that builds DualUnit, PriceAnchor and COD Rulebook. One task at a time, async, with the checks written down. Running the shop yourself? We work directly too. Five general services. Before no price per 100 ml. After shown beside the total. Before no prior low. After the lowest of the last 30 days is shown. Before an icon only. After \"Add to basket\", for everyone. Before almost invisible. After a clear ring on keyboard focus."
  },
  {
   "url": "/",
   "page": "AppLair",
-  "heading": "Clinics in Ghaziabad and Noida use our websites",
-  "text": "Patients can read about treatments in English or Hindi, see where each doctor sits, and book on WhatsApp. Uro-Care. Urology practice. Treatment pages patients can understand, a WhatsApp booking link for each clinic location, and text versions AI assistants can read. Pages: 13 pages (8 English, 5 Hindi) Lighthouse test, mobile: Accessibility 100/100, SEO 100/100. Lighthouse test run on mobile on 19 December 2026. SK Health. Family clinic. One page for a clinic with two doctors. Patients pick the right doctor, see the hours, and call or message that doctor directly. Languages: English and Hindi, one tap to switch. Lighthouse test, mobile: Accessibility 98/100, SEO 100/100. Booking: Phone and WhatsApp for each doctor. Answers up front: Hours, walk-ins, conditions treated, directions. Lighthouse test run on mobile on 19 December 2026. Run a clinic? See what we'd do for yours. Products for online shops. DualUnit. Shopify app. Shows the price per kilo, litre or ounce that EU and US shelf-price rules ask for, worked out from one quantity. PriceAnchor. Shopify app. Tracks the lowest price of the last 30 days, so a sale price shown in the EU can be backed up. COD Rulebook. WooCommerce plugin, free. Adds cash-on-delivery fees and hides the option by pincode, cart or customer history. Android apps. capeNicotine taper tracker, 18+. Rack Power ToolkitPower calculators for data centres. Tabata TimerInterval timer without ads"
+  "heading": "Three shop tools, three exact jobs.",
+  "text": "All three are live at their own sites: two Shopify apps and one free WooCommerce plugin. One stored quantity, the shelf labels the EU and US ask for, recomputed when the price changes. PAngV §4. 01 · Shopify app. DualUnit. EU Grundpreis and US per-ounce shelf prices from one quantity. It computes from the current price, so a sale stays right, and ships as a theme extension. The sale is measured against the low, and the history leaves as evidence you can keep. 02 · Shopify app. PriceAnchor. EU 30-day lowest-price tracking (Omnibus Art 6a) and a US 90-day former-price guard with §17501-safe framing. It clears a stale sale and exports the history as CSV or PDF. A free WooCommerce plugin for cash-on-delivery fees and hide-rules by cart, pincode or customer history. Blocks and classic checkout, HPOS-ready, per-order audit trail. For agencies"
  },
  {
   "url": "/",
   "page": "AppLair",
-  "heading": "How it starts",
-  "text": "Try it. Run the website check or any demo in the Lab. No sign-up. Talk for 30 minutes. Free. You describe the problem. We tell you what we'd build and whether it's worth doing at all. If it is, you get a quote. Take one small step. You agree the quote before work starts. You get something that works, and then you decide about the rest."
+  "heading": "White-label hours, one task at a time.",
+  "text": "You keep the client. We do the shop work in the background: pricing rules, checkout fixes, unit prices, discount history, accessibility, the odd app. Async, written down, no surprises. We build software. We don't give legal advice or certify compliance, and we can't guarantee a sale will be lawful. We're happy to work alongside your client's lawyer. How the agency work runs. The free check reads public pages only and answers found, not found or could not tell for each item. No login, no sign-up. Capacity: 8 hours a month. Cadence: One task at a time. First response: 2 working days. Mode: Async, written updates. Emergency cover: Not included. Term: Month to month"
  },
  {
   "url": "/",
   "page": "AppLair",
-  "heading": "Open source we built",
-  "text": "The code is public, so your developer can judge it before you hire us. receipta: Signed, tamper-evident records of what an AI system was given and what it decided. Agentic workflows. swapgate: Tests a new AI model against your real traffic before you switch to it. AI-enabled applications. mcp-audit: Finds risky settings in AI agent configs. It powers the security scan in our Lab. Agentic workflows. lumen: A website and SEO audit tool that runs on your own machine. AI-ready websites. SoberAI: Scores how well a website works for AI assistants. AI-ready websites"
+  "heading": "Further proof: two clinic sites.",
+  "text": "Live in Ghaziabad and Noida, tested on a phone. The work is the same: plain pages, real details, booking where people look for it. Uro-Care. Urology practice · two locations. Treatment pages patients can understand, a WhatsApp booking link for each clinic, and text versions AI assistants can read. Pages: 13 pages (8 English, 5 Hindi) · Lighthouse test, mobile · accessibility 100 · SEO 100 Test run 19 December 2026 · Case study · Live site. SK Health. Family clinic · two doctors. One page that helps a patient pick the right doctor, see the hours, and call or message that doctor directly. Languages English / Hindi, one tap · Lighthouse test, mobile · accessibility 98 · SEO 100 Test run 19 December 2026 · Case study · Live site. Run a clinic? See what we'd do for yours."
+ },
+ {
+  "url": "/",
+  "page": "AppLair",
+  "heading": "Five general services.",
+  "text": "For shops, clinics and small teams. Each starts with one small step; we quote before work starts. 01AI-ready websites1–2 weeksStart: site tune-up. 02Business applications3–6 weeksStart: one-workflow app. 03Data platforms4–8 weeksStart: data health check and dashboard. 04AI-enabled applications3–6 weeksStart: an assistant over your documents. 05Agentic workflows4–10 weeksStart: one workflow with an approval step"
  },
  {
   "url": "/",
   "page": "AppLair",
   "heading": "Looking for a specific platform?",
-  "text": "Website development. Mobile app development. Shopify app development. WooCommerce and WordPress"
+  "text": "Website development. Mobile app development. Shopify app development. WooCommerce and WordPress. Next step"
  },
  {
   "url": "/",
   "page": "AppLair",
-  "heading": "Tell us what's not working",
-  "text": "Thirty minutes, free. If a smaller fix or an off-the-shelf tool would do, we'll say so. We reply within 24 hours."
+  "heading": "Send us the shop that worries you.",
+  "text": "Thirty minutes, free. Bring one client shop or your own. We'll look at it together and tell you what we'd fix first, or that you don't need us. projects@applair.in. We reply within 24 hours."
  },
  {
   "url": "/services/ai-ready-websites/",

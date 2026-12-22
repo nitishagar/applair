@@ -39,7 +39,11 @@ for (const f of tracked) {
   const html = read(f)
     .replace(/<header class="nav">[\s\S]*?<\/header>/, () => header())
     .replace(/<footer class="footer">[\s\S]*?<\/footer>/, () => footer())
-    .replace(/(\/assets\/(?:style\.css|main\.js))\?v=\d+/g, `$1?v=${ASSET_V}`)
+    .replace(/(\/assets\/(?:style\.css|main\.js|lab\.css|lab\.js|inspect\.js))\?v=\d+/g, `$1?v=${ASSET_V}`)
+    .replace(/\n  <link rel="preload" href="\/assets\/fonts\/[^"]+" as="font"[^>]*>/g, "")
+    .replace(/<meta name="theme-color" content="[^"]*">/, `<meta name="theme-color" content="#e8ebe5">
+  <link rel="preload" href="/assets/fonts/Archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/IBMPlexMono-400.woff2" as="font" type="font/woff2" crossorigin>`)
     .replace(/<a class="btn btn-primary" href="mailto:projects@applair\.in[^"]*">[^<]*<\/a>/g, () => '<a class="btn btn-primary" href="/book/" data-ev="book_click">Book a free 30-minute call →</a>');
   out.set(f, html);
 }

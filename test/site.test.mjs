@@ -55,12 +55,21 @@ test("sitemap lists real pages once, and no saved reports", () => {
 });
 
 test("no prices anywhere, and every offer asks for a quote", () => {
+  const example = /<!-- example-shop:start -->[\s\S]*?<!-- example-shop:end -->/g;
   const texts = new Map([...html, ["llms.txt", readFileSync("llms.txt", "utf8")], ["index", readFileSync("worker/site-index.js", "utf8")]]);
   for (const [f, h] of texts) {
     // The demo shop's $50 limit and $129 order are part of a made-up story.
-    const own = h.replace(/\$(50|129)\b/g, "");
-    assert.ok(!/\$\s?\d|priceRange|priceSpecification/.test(own), f);
+    // The marked example shop on the home page is the only place with a
+    // fictional EUR price; everything else must stay free of amounts.
+    const own = h.replace(example, "").replace(/\$(50|129)\b/g, "");
+    assert.ok(!/\$\s?\d|€\s?\d|priceRange|priceSpecification/.test(own), f);
   }
+  const home = html.get("index.html");
+  const shown = home.match(example);
+  assert.ok(shown && shown.length === 1, "the example shop is marked once");
+  assert.match(shown[0], /€12\.50/);
+  assert.match(shown[0], /€2\.50 \/ 100 ml/);
+  assert.match(shown[0], /€11\.90/);
   for (const o of OFFERS) assert.match(html.get(`services/${o.slug}/index.html`), /Contact us for a quote/);
 });
 
