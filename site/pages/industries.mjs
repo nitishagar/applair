@@ -1,5 +1,5 @@
 import { OFFERS, SITE } from "../config.mjs";
-import { bookBtn, checkForm, capacityCard, orgRef } from "../parts.mjs";
+import { bookBtn, checkForm, capacityCard, hoursBottles, orgRef } from "../parts.mjs";
 import { crumbs, crumbsLd } from "../layout.mjs";
 
 const offer = (slug) => OFFERS.find((o) => o.slug === slug);
@@ -58,83 +58,63 @@ const agenciesPage = {
   body: `
 <main class="agencies">
 <section class="hero">
-  <div class="wrap">
+  <div class="wrap hero-inner">
     <div class="hero-head">
       <div>
         <p class="eyebrow">For agencies</p>
-        <h1>White-label Shopify and WooCommerce hours, under your name.</h1>
+        <h1>Eight hours a month, under your name.</h1>
       </div>
       <div class="hero-side">
         <p class="lead">You keep the client and the relationship. We do the shop work in the background, one task at a time, and you decide what to pass on.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="/lab/?mode=shop#site-check">Check a client's shop, free <span aria-hidden="true">→</span></a>
-          <a class="btn" href="/book/">Book a free 30-minute call</a>
+          <a class="btn btn-primary" href="/check/">Check a client's shop, free</a>
+          <a class="btn btn-ghost" href="/book/">Book a free 30-minute call</a>
         </div>
       </div>
     </div>
+    ${hoursBottles()}
   </div>
 </section>
 
 <section class="block">
   <div class="wrap agency-grid">
     <div class="agency-main">
-      <h2>What 8 hours covers</h2>
-      <p class="lead">Eight hours is a month of small, exact shop work. It is not a storefront rebuild, and we will tell you when a job is too big.</p>
-      <div class="fits-grid">
-        <div class="fits">
-          <p class="mono fits-h fix">Fits in a month</p>
-          <ul>
-            <li>A checkout fix plus unit prices on the products that need them</li>
-            <li>A 30-day price-history audit and the sale labels corrected</li>
-            <li>One app installed, configured and handed over in writing</li>
-            <li>An accessibility pass on one template, with the fixes listed</li>
-          </ul>
-        </div>
-        <div class="fits">
-          <p class="mono fits-h flag">Does not fit</p>
-          <ul>
-            <li>A full storefront rebuild or a new theme</li>
-            <li>Emergency cover or a same-day promise</li>
-            <li>Legal advice or a compliance certificate</li>
-            <li>Daily support across many clients</li>
-          </ul>
-        </div>
-      </div>
+      <h2>What you get</h2>
+      <p class="lead">Eight hours is a month of small, exact shop work. It is not a storefront rebuild, and we tell you when a job is too big.</p>
+      <ul>
+        <li>A checkout fix, plus unit prices on the products that need them</li>
+        <li>A 30-day price-history audit, with the sale labels corrected</li>
+        <li>One app installed, configured and handed over in writing</li>
+        <li>An accessibility pass on one template, with the fixes listed</li>
+      </ul>
 
       <h2>How it works</h2>
       <ol class="steps">
-        <li><h3>A paid trial task first</h3><p>One small job, paid, so you see how we work and how we write it up before you commit to a month.</p></li>
+        <li><h3>A paid trial task first</h3><p>One small job, paid, so you see how we work and how we write it up.</p></li>
         <li><h3>Then month to month</h3><p>Continue while there is work. Stop at the end of any month.</p></li>
         <li><h3>Paid in advance</h3><p>The month's hours are paid before the work starts.</p></li>
         <li><h3>Quoted first</h3><p>Contact us for a quote. No amounts are published, and no work starts before you agree the quote.</p></li>
       </ol>
 
-      <h2>What your client sees</h2>
-      <p>Nothing of us. Your name goes on the work and your address goes on the email. The client's site gets no badge from us. We do not contact your client unless you ask us to, and the scope is agreed with you in writing first.</p>
-
       <h2>Who does the work</h2>
-      <p>One independent developer in India. There is no account manager and no bench: the person who reads your brief does the work and writes the update. You get the same person each month, working asynchronously around your time zone.</p>
+      <p>A two-person team in India. There is no account manager: the person who does your work also writes your update. You get the same people each month, working asynchronously around your time zone.</p>
+      <p>Your client sees nothing of us. Your name goes on the work and your address goes on the email, and we do not contact your client unless you ask.</p>
 
       <h2>The free EU shop check</h2>
-      <p>Paste a client's store address. The check reads public pages and answers <strong>found</strong>, <strong>not found</strong> or <strong>could not tell</strong>, and counts accessibility signals. The third answer matters: a page behind JavaScript or a bot wall is never reported as a clean pass. It is free, needs no sign-up, and the result is only stored if you save it.</p>
-      ${checkForm("agency-url", { label: "Client's shop address", button: "Open the shop check", mode: "shop" })}
-      <p class="small-note">You can also <a href="/lab/?mode=shop#site-check">open the EU shop check directly</a>.</p>
+      <p>Paste a client's store address. The check reads public pages and answers <strong>found</strong>, <strong>not found</strong> or <strong>could not tell</strong>. The third answer matters: a page behind JavaScript or a bot wall is never reported as a clean pass.</p>
+      ${checkForm("agency-url", { label: "Client's shop address", button: "Open the shop check", mode: "shop", action: "/check/" })}
 
-      <div class="check-example" data-example="check">
-        <div class="ex-head"><span class="mono">Example result · your-shop.example</span><span class="ex-badge mono">Example</span></div>
-        <div class="ex-grid">
-          <div class="ex-item"><span class="ex-k">Withdrawal link or wording</span><span class="ex-v found">found</span><p>A withdrawal link is on the product page, in the page's language. The order status page and the confirmation email are named as not checked.</p></div>
-          <div class="ex-item"><span class="ex-k">Prior price</span><span class="ex-v notfound">not found</span><p>A crossed-out price is shown, but no statement of the lowest price of the 30 days before the reduction was on the same page.</p></div>
-          <div class="ex-item"><span class="ex-k">Returns and withdrawal page</span><span class="ex-v unknown">could not tell</span><p>The returns link answered with a challenge page, so the wording could not be read. It is not reported as a pass.</p></div>
-          <div class="ex-item"><span class="ex-k">Accessibility signals</span><span class="ex-v">counted</span><p>A count of images without alt, unlabelled fields, links without a name and a missing lang. A count, not a verdict.</p></div>
-        </div>
-        <p class="ex-note mono">Made up for this page · not a client's shop</p>
+      <h2>Start a conversation</h2>
+      <p>Bring one client shop. We will tell you what we would fix first, or that you do not need us.</p>
+      <div class="work-cta">
+        ${bookBtn()}
+        <a class="btn btn-ghost" href="/check/">Check a shop first</a>
       </div>
     </div>
     <aside class="agency-rail">
       ${capacityCard()}
       <div class="rail-card">
-        <p class="mono rail-h">Start here</p>
+        <p class="rail-h">Start here</p>
         <p>Run the check on one store, then a paid trial task if the fixes need building.</p>
         <p><a href="/book/" data-ev="book_click">Book a free 30-minute call →</a></p>
       </div>
