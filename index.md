@@ -4,7 +4,7 @@ Shopify & WooCommerce · agencies and shops
 
 # Shop work, with the evidence attached.
 
-White-label development hours for UK agencies, from the studio that builds DualUnit, PriceAnchor and COD Rulebook. One task at a time, async, with the checks written down.
+White-label development hours for agencies, from the studio that builds DualUnit, PriceAnchor and COD Rulebook. One task at a time, async, with the checks written down.
 
 Running the shop yourself? We work directly too. [Five general services](https://applair.in/#services).
 

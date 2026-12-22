@@ -4,7 +4,7 @@ export const SECTIONS = [
   "url": "/",
   "page": "AppLair",
   "heading": "Shop work, with the evidence attached.",
-  "text": "White-label development hours for UK agencies, from the studio that builds DualUnit, PriceAnchor and COD Rulebook. One task at a time, async, with the checks written down. Running the shop yourself? We work directly too. Five general services. Before no price per 100 ml. After shown beside the total. Before no prior low. After the lowest price of the 30 days before the sale is shown. Before an icon only. After \"Add to basket\", for everyone. Before almost invisible. After a clear ring on keyboard focus."
+  "text": "White-label development hours for agencies, from the studio that builds DualUnit, PriceAnchor and COD Rulebook. One task at a time, async, with the checks written down. Running the shop yourself? We work directly too. Five general services. Before no price per 100 ml. After shown beside the total. Before no prior low. After the lowest price of the 30 days before the sale is shown. Before an icon only. After \"Add to basket\", for everyone. Before almost invisible. After a clear ring on keyboard focus."
  },
  {
   "url": "/",
