@@ -1,49 +1,59 @@
-// The home page's drawn figures must agree with their own data.
+// The shop arithmetic, the drawn chart and the example shop must agree.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { priceChart, exampleHistory, exampleSale, exampleUnit, eur } from "../site/parts.mjs";
+import { unitPrice, perFlOz, isRealDiscount, FL_OZ } from "../assets/shop-logic.js";
 
 const home = readFileSync("index.html", "utf8");
 
+test("the unit price formula: a 500 ml bottle at €12.50 is €2.50 per 100 ml", () => {
+  assert.equal(unitPrice(12.5, 500), 2.5);
+  assert.equal(unitPrice(12.5, 250), 5);
+  assert.equal(unitPrice(12.5, 1000), 1.25);
+  assert.equal(unitPrice(12.5, 500), exampleUnit);
+  assert.ok(Math.abs(perFlOz(12.5, 500) - 12.5 / (500 / FL_OZ)) < 1e-9);
+  assert.throws(() => unitPrice(12.5, 0), /more than zero/);
+});
+
+test("the 30-day rule: €14.00 is the boundary, equal is not a discount", () => {
+  assert.equal(isRealDiscount(13.99, 14), true);
+  assert.equal(isRealDiscount(14, 14), false, "equal to the earlier low is not a discount");
+  assert.equal(isRealDiscount(14.01, 14), false);
+  assert.equal(isRealDiscount(exampleSale, 14), true, "the example sale is a real discount");
+});
+
 test("the PriceAnchor chart marks the prior 30-day low, with the sale below it", () => {
-  const svg = home.match(/<svg class="price-chart"[\s\S]*?<\/svg>/);
-  assert.ok(svg, "price chart is on the home page");
-  const history = svg[0].match(/data-series="([^"]+)"/)[1].split(",").map(Number);
-  const sale = Number(svg[0].match(/data-sale="([\d.]+)"/)[1]);
-  assert.equal(history.length, 30, "30 days of history before the sale");
-  const priorLow = Math.min(...history);
-
-  // The reference is the lowest price of the 30 days before the reduction,
-  // and a real reduction is below it (Omnibus Art 6a).
-  assert.equal(priorLow, 14);
-  assert.equal(sale, 12.5);
-  assert.ok(sale < priorLow, "the sale is below the prior low");
-
-  const points = svg[0].match(/<polyline[^>]*points="([^"]+)"/)[1].split(" ").map((p) => p.split(",").map(Number));
-  assert.equal(points.length, history.length + 1);
+  const chart = priceChart(exampleHistory, exampleSale);
+  assert.equal(exampleHistory.length, 30, "30 days of history before the sale");
+  assert.equal(chart.priorLow, 14);
+  assert.equal(chart.sale.value, 12.5);
+  assert.ok(chart.sale.value < chart.priorLow, "the sale is below the prior low");
+  assert.ok(isRealDiscount(chart.sale.value, chart.priorLow));
 
   // Lower prices sit lower on the chart, so the prior low is the largest y
   // among the history points.
-  const lowPoint = points.slice(0, history.length).reduce((a, p) => (p[1] > a[1] ? p : a), points[0]);
-  assert.equal(history.indexOf(priorLow), points.slice(0, history.length).indexOf(lowPoint));
-  const low = svg[0].match(/<circle class="chart-low" cx="([\d.]+)" cy="([\d.]+)"/);
-  assert.ok(low, "the low marker is drawn");
-  assert.deepEqual([Number(low[1]), Number(low[2])], lowPoint);
+  const lowPoint = chart.history.reduce((a, p) => (p[1] > a[1] ? p : a), chart.history[0]);
+  assert.deepEqual(lowPoint, [chart.low.x, chart.low.y]);
+  assert.equal(exampleHistory.indexOf(chart.priorLow), chart.low.index);
+  assert.ok(chart.sale.y > chart.low.y, "the sale is drawn below the low");
+});
 
-  const saleMark = svg[0].match(/<circle class="chart-sale" cx="([\d.]+)" cy="([\d.]+)"/);
-  assert.deepEqual([Number(saleMark[1]), Number(saleMark[2])], points[points.length - 1]);
-  assert.ok(Number(saleMark[2]) > Number(low[2]), "the sale is drawn below the low");
+test("the home toy uses the same €14.00 boundary", () => {
+  const js = readFileSync("assets/home.js", "utf8");
+  assert.match(js, /const LOW = 14;/);
+  assert.match(js, /isRealDiscount\(sale, LOW\)/);
+  assert.match(readFileSync("assets/shop-logic.js", "utf8"), /return sale < priorLow;/);
 });
 
 test("the example shop's fictional prices agree with each other", () => {
   const block = home.match(/<!-- example-shop:start -->([\s\S]*?)<!-- example-shop:end -->/);
   assert.ok(block, "the example shop is marked");
   const text = block[1];
-  const total = Number(text.match(/<span class="amount">€([\d.]+)</)[1]);
-  const unit = Number(text.match(/€([\d.]+) \/ 100 ml/)[1]);
-  const priorLow = Number(text.match(/Lowest before sale[\s\S]*?€([\d.]+)/)[1]);
-  assert.equal(total, 12.5);
-  assert.equal(unit, total / 5, "500 ml at the total price gives the 100 ml unit price");
-  assert.ok(total < priorLow, "the sale is below the prior 30-day low, so the discount is real");
+  assert.match(text, /€12\.50/);
+  assert.match(text, /per 100 ml/);
+  assert.match(text, /30-day low €14\.00/);
+  assert.equal(eur(exampleUnit), "€2.50");
+  assert.ok(exampleSale < 14, "the sale is below the prior 30-day low, so the discount is real");
   assert.match(text, /500 ml/);
 });

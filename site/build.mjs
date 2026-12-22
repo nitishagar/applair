@@ -43,9 +43,8 @@ for (const f of tracked) {
     .replace(/(\/assets\/(?:style\.css|main\.js|lab\.css|lab\.js|inspect\.js|js-class\.js))\?v=\d+/g, `$1?v=${ASSET_V}`)
     .replace(/<!-- figure:([\w-]+) -->/g, (m, name) => (FIGURES[name] ? `<div class="figure-block">${FIGURES[name]()}</div>` : m))
     .replace(/\n  <link rel="preload" href="\/assets\/fonts\/[^"]+" as="font"[^>]*>/g, "")
-    .replace(/<meta name="theme-color" content="[^"]*">/, `<meta name="theme-color" content="#e8ebe5">
-  <link rel="preload" href="/assets/fonts/Archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/IBMPlexMono-400.woff2" as="font" type="font/woff2" crossorigin>`)
+    .replace(/<meta name="theme-color" content="[^"]*">/, `<meta name="theme-color" content="#F5B62E">
+  <link rel="preload" href="/assets/fonts/Archivo-var.woff2" as="font" type="font/woff2" crossorigin>`)
     .replace(/<a class="btn btn-primary" href="mailto:projects@applair\.in[^"]*">[^<]*<\/a>/g, () => '<a class="btn btn-primary" href="/book/" data-ev="book_click">Book a free 30-minute call →</a>');
   out.set(f, html);
 }
@@ -73,6 +72,11 @@ Contact us for a quote. Links below go to Markdown copies of each page. Remove \
 ## Try it live
 
 ${link(lab)}
+- [Check your shop, free](${SITE}/check/index.md): the EU shop check on its own page.
+
+## The studio
+
+- [Two people, no layers](${SITE}/about/index.md): AppLair is Nitish Agarwal and Neha Agarwal, a two-person team in India.
 
 ## Offers
 

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Check your shop, free | AppLair</title>
+  <meta name="description" content="Run the free EU shop check on your store: withdrawal, prices, returns and accessibility signals, answered found, not found or could not tell.">
+  <meta name="theme-color" content="#F5B62E">
+  <link rel="preload" href="/assets/fonts/Archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="canonical" href="https://applair.in/check/">
+  <link rel="alternate" type="text/markdown" href="/check/index.md">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/style.css?v=12">
+  <link rel="stylesheet" href="/assets/lab.css?v=12">
+
+  <meta property="og:title" content="Check your shop, free | AppLair">
+  <meta property="og:description" content="Run the free EU shop check on your store: withdrawal, prices, returns and accessibility signals, answered found, not found or could not tell.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://applair.in/check/">
+  <meta property="og:image" content="https://applair.in/assets/share-check.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://applair.in/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Check a shop",
+          "item": "https://applair.in/check/"
+        }
+      ]
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="/">
+      <span class="mark" aria-hidden="true"></span>
+      <span>AppLair</span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="/lab/">Lab</a>
+      <a href="/for/agencies/">For agencies</a>
+      <a href="/about/" class="hide-sm">About</a>
+      <a class="nav-cta" href="/book/" data-ev="book_click">Book a call</a>
+    </nav>
+  </div>
+</header>
+
+<main class="doc is-big">
+  <ol class="crumbs" aria-label="Breadcrumb">
+    <li><a href="/">Home</a></li>
+    <li><span aria-current="page">Check a shop</span></li>
+  </ol>
+  <h1>Check your shop.</h1>
+  <p class="lede">Paste your store address. The check reads public pages and answers <strong>found</strong>, <strong>not found</strong> or <strong>could not tell</strong> for each EU shop item, and counts accessibility signals. Free, no sign-up.</p>
+  <section class="lab-demo check-demo" id="site-check">
+    <form class="lab-form" id="audit-form" autocomplete="off">
+      <label for="audit-url">Shop address</label>
+      <div class="lab-row">
+        <input id="audit-url" name="url" type="text" inputmode="url" placeholder="your-shop.com" required maxlength="300">
+        <button class="btn btn-primary" type="submit">Check it</button>
+      </div>
+      <select id="audit-mode" hidden><option value="shop" selected>An EU shop</option></select>
+      <div class="ts-slot" data-turnstile="audit"></div>
+    </form>
+    <div class="lab-out" id="audit-out" aria-live="polite"></div>
+    <div class="ts-slot" data-turnstile="report"></div>
+    <div class="ts-slot" data-turnstile="lead"></div>
+    <p class="lab-note">We don't store the result unless you press Save. The check reads public pages only: no login, no sign-up. Looking for the other demos? <a href="/lab/">Open the AI Lab</a>.</p>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <span>© <span data-year>2026</span> AppLair · <a href="mailto:projects@applair.in">projects@applair.in</a></span>
+    <span class="footer-links">
+      <a href="/check/">Check a shop</a>
+      <a href="/lab/">AI Lab</a>
+      <a href="/for/agencies/">For agencies</a>
+      <a href="/for/clinics/">For clinics</a>
+      <a href="/for/shopify-brands/">For Shopify brands</a>
+      <a href="/for/woocommerce-india/">For WooCommerce stores</a>
+      <a href="/about/">About</a>
+      <a href="/#work">Work</a>
+      <a href="/#offers">Services</a>
+      <a href="/blog/">Journal</a>
+      <a href="/trust/">Trust</a>
+      <a href="/privacy/website/">Website privacy</a>
+      <a href="/privacy/">App privacy policies</a>
+    </span>
+  </div>
+</footer>
+
+<script src="/assets/main.js?v=12" defer></script>
+<script src="/assets/turnstile.js?v=12" defer></script>
+<script src="/assets/lab.js?v=12" defer></script>
+
+</body>
+</html>

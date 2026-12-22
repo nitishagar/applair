@@ -68,7 +68,7 @@ test("no prices anywhere, and every offer asks for a quote", () => {
   const shown = home.match(example);
   assert.ok(shown && shown.length === 1, "the example shop is marked once");
   assert.match(shown[0], /€12\.50/);
-  assert.match(shown[0], /€2\.50 \/ 100 ml/);
+  assert.match(shown[0], /per 100 ml/);
   assert.match(shown[0], /€14\.00/);
   for (const o of OFFERS) assert.match(html.get(`services/${o.slug}/index.html`), /Contact us for a quote/);
 });
@@ -76,11 +76,12 @@ test("no prices anywhere, and every offer asks for a quote", () => {
 test("the agencies page links to the EU shop check and the booking page, with no prices", () => {
   const h = html.get("for/agencies/index.html");
   assert.ok(h, "for/agencies/index.html is built");
-  assert.match(h, /href="\/lab\/\?mode=shop#site-check"/);
+  assert.match(h, /href="\/check\/"/);
+  assert.doesNotMatch(h, /UK agencies/i, "agencies are addressed in general");
   assert.match(h, /href="\/book\//);
   const form = h.match(/<form class="check-form"[\s\S]*?<\/form>/);
   assert.ok(form, "the agencies page has the shop-check form");
-  assert.match(form[0], /action="\/lab\/"/);
+  assert.match(form[0], /action="\/check\/"/);
   assert.match(form[0], /method="get"/);
   assert.match(form[0], /Client's shop address/);
   assert.match(form[0], /name="url"/);
@@ -96,8 +97,47 @@ test("the agencies page links to the EU shop check and the booking page, with no
 });
 
 test("clients are shown as projects, never by a doctor's name", () => {
-  for (const [f, h] of html) assert.doesNotMatch(h, /keshav|sanjeev|agarwal/i, f);
-  assert.doesNotMatch(readFileSync("worker/site-index.js", "utf8"), /keshav|sanjeev|agarwal/i);
+  for (const [f, h] of html) {
+    assert.doesNotMatch(h, /keshav|sanjeev/i, f);
+    if (f !== "about/index.html") assert.doesNotMatch(h, /agarwal/i, f);
+  }
+  assert.doesNotMatch(readFileSync("worker/site-index.js", "utf8"), /keshav|sanjeev/i);
+  assert.match(readFileSync("about/index.html", "utf8"), /Nitish Agarwal and Neha Agarwal/);
+});
+
+test("no one-person claims anywhere: the studio is two people", () => {
+  const texts = new Map([...html, ["llms.txt", readFileSync("llms.txt", "utf8")], ["index", readFileSync("worker/site-index.js", "utf8")]]);
+  const solo = /one independent developer|same person each month|I build|I'?m (?:a|the) (?:developer|founder)|solo (?:developer|founder)|one-person|single (?:developer|founder)/i;
+  for (const [f, h] of texts) assert.doesNotMatch(h, solo, f);
+  for (const f of ["about/index.html", "for/agencies/index.html"]) {
+    assert.match(readFileSync(f, "utf8"), /two-person team|Two people/i, f);
+  }
+});
+
+test("/about/ names the two people the owner approved, and nothing more", () => {
+  const h = html.get("about/index.html");
+  assert.ok(h, "about/index.html is built");
+  assert.match(h, /Two people\. No layers\./);
+  assert.match(h, /Nitish Agarwal and Neha Agarwal, a two-person team in India/);
+  assert.match(h, /Neha leads our mobile work and builds the apps for both iOS and Android/);
+  assert.match(h, /"member"/, "structured data uses member, not founder");
+  assert.doesNotMatch(h, /founder/i);
+  assert.doesNotMatch(h, /years of experience|past employer|client names/i);
+});
+
+test("/check/ has its own head, runs the shop check and is linked from home and agencies", () => {
+  const h = html.get("check/index.html");
+  assert.ok(h, "check/index.html is built");
+  assert.match(h, /<title>Check your shop, free \| AppLair<\/title>/);
+  assert.match(h, /<meta name="description" content="[^"]*EU shop check/);
+  assert.match(h, /og:image" content="https:\/\/applair\.in\/assets\/share-check\.png"/);
+  assert.match(h, /id="audit-form"/);
+  assert.match(h, /id="audit-out"/);
+  assert.match(h, /id="audit-mode" hidden><option value="shop"/);
+  assert.match(h, /src="\/assets\/lab\.js\?v=\d+"/);
+  assert.match(html.get("index.html"), /action="\/check\/"/);
+  assert.match(html.get("for/agencies/index.html"), /action="\/check\/"/);
+  assert.match(readFileSync("assets/lab.js", "utf8"), /params\.get\("mode"\) === "shop"/, "/lab/?mode=shop still works");
 });
 
 test("CSP allows Cloudflare Web Analytics and never unsafe-inline", () => {

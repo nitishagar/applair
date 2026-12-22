@@ -32,7 +32,7 @@ test("WhatsApp: buttons on /book/, home closing CTA and the five offers point to
       assert.match(l, /data-ev="whatsapp_click"/, p);
     }
   }
-  const homeClosing = read("index.html").split('id="contact"')[1].split("</section>")[0];
+  const homeClosing = read("index.html").split('id="more"')[1];
   assert.match(homeClosing, /href="\/book\/"/);
   assert.match(homeClosing, /href="\/whatsapp"/);
   const offersHtml = OFFERS.map((o) => read(`services/${o.slug}/index.html`));
@@ -58,7 +58,7 @@ test("WhatsApp: robots.txt disallows /whatsapp and it is not in the sitemap", ()
 
 test("WhatsApp: reply promise appears on /book/ and in the home closing CTA", () => {
   assert.match(read("book/index.html"), /We reply within 24 hours\./);
-  const homeClosing = read("index.html").split('id="contact"')[1].split("</section>")[0];
+  const homeClosing = read("index.html").split('id="more"')[1];
   assert.match(homeClosing, /We reply within 24 hours\./);
 });
 

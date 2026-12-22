@@ -5,6 +5,8 @@
 /README.md / 302
 
 # Clean URLs
+/about/index.html /about/ 301
+/check/index.html /check/ 301
 /for/agencies/index.html /for/agencies/ 301
 /services/ai-ready-websites/index.html /services/ai-ready-websites/ 301
 /services/business-applications/index.html /services/business-applications/ 301

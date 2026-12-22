@@ -2,231 +2,195 @@
 export const SECTIONS = [
  {
   "url": "/",
-  "page": "AppLair",
-  "heading": "Shop work, with the evidence attached.",
-  "text": "White-label development hours for agencies, from the studio that builds DualUnit, PriceAnchor and COD Rulebook. One task at a time, async, with the checks written down. Running the shop yourself? We work directly too. Five general services. Before no price per 100 ml. After shown beside the total. Before no prior low. After the lowest price of the 30 days before the sale is shown. Before an icon only. After \"Add to basket\", for everyone. Before almost invisible. After a clear ring on keyboard focus."
+  "page": "AppLair: online shops, beautifully finished",
+  "heading": "Five ways we help",
+  "text": "01AI-ready websitessite tune-up. 02Business applicationsone-workflow app. 03Data platformsdata health check and dashboard. 04AI-enabled applicationsan assistant over your documents. 05Agentic workflowsone workflow with an approval step"
  },
  {
   "url": "/",
-  "page": "AppLair",
-  "heading": "Three shop tools, three exact jobs.",
-  "text": "All three are live at their own sites: two Shopify apps and one free WooCommerce plugin. One stored quantity, the shelf labels the EU and US ask for, recomputed when the price changes. PAngV §4. 01 · Shopify app. DualUnit. EU Grundpreis and US per-ounce shelf prices from one quantity. It computes from the current price, so a sale stays right, and ships as a theme extension. The sale is measured against the low of the 30 days before it, and the history leaves as evidence you can keep. 02 · Shopify app. PriceAnchor. EU lowest-price-before-reduction tracking (Omnibus Art 6a) and a US 90-day former-price guard with §17501-safe framing. It clears a stale sale and exports the history as CSV or PDF. A free WooCommerce plugin for cash-on-delivery fees and hide-rules by cart, pincode or customer history. Blocks and classic checkout, HPOS-ready, per-order audit trail. For agencies"
- },
- {
-  "url": "/",
-  "page": "AppLair",
-  "heading": "White-label hours, one task at a time.",
-  "text": "You keep the client. We do the shop work in the background: pricing rules, checkout fixes, unit prices, discount history, accessibility, the odd app. Async, written down, no surprises. We build software. We don't give legal advice or certify compliance, and we can't guarantee a sale will be lawful. We're happy to work alongside your client's lawyer. How the agency work runs. The free check reads public pages only and answers found, not found or could not tell for each item. No login, no sign-up. Capacity: 8 hours a month. Cadence: One task at a time. First response on tasks: 2 working days. Mode: Async, written updates. Emergency cover: Not included. Term: Month to month"
- },
- {
-  "url": "/",
-  "page": "AppLair",
-  "heading": "Further proof: two clinic sites.",
-  "text": "Live in Ghaziabad and Noida, tested on a phone. The work is the same: plain pages, real details, booking where people look for it. Uro-Care. Urology practice · two locations. Treatment pages patients can understand, a WhatsApp booking link for each clinic, and text versions AI assistants can read. Pages: 13 pages (8 English, 5 Hindi) · Lighthouse test, mobile · accessibility 100 · SEO 100 Test run 19 December 2026 · Case study · Live site. SK Health. Family clinic · two doctors. One page that helps a patient pick the right doctor, see the hours, and call or message that doctor directly. Languages English / Hindi, one tap · Lighthouse test, mobile · accessibility 98 · SEO 100 Test run 19 December 2026 · Case study · Live site. Run a clinic? See what we'd do for yours."
- },
- {
-  "url": "/",
-  "page": "AppLair",
-  "heading": "Five general services.",
-  "text": "For shops, clinics and small teams. Each starts with one small step; we quote before work starts. 01AI-ready websites1–2 weeksStart: site tune-up. 02Business applications3–6 weeksStart: one-workflow app. 03Data platforms4–8 weeksStart: data health check and dashboard. 04AI-enabled applications3–6 weeksStart: an assistant over your documents. 05Agentic workflows4–10 weeksStart: one workflow with an approval step"
- },
- {
-  "url": "/",
-  "page": "AppLair",
-  "heading": "Looking for a specific platform?",
-  "text": "Website development. Mobile app development. Shopify app development. WooCommerce and WordPress. Next step"
- },
- {
-  "url": "/",
-  "page": "AppLair",
-  "heading": "Send us the shop that worries you.",
-  "text": "Thirty minutes, free. Bring one client shop or your own. We'll look at it together and tell you what we'd fix first, or that you don't need us. projects@applair.in. We reply within 24 hours."
+  "page": "AppLair: online shops, beautifully finished",
+  "heading": "Work you can look at",
+  "text": "DualUnitShopify unit prices. PriceAnchor30-day price history. COD RulebookWooCommerce cash on delivery. Uro-CareUrologist, Ghaziabad and Noida. SK HealthFamily clinic, Ghaziabad. Looking for a specific platform? Website development. Mobile app development. Shopify app development. WooCommerce and WordPress. projects@applair.in · We reply within 24 hours."
  },
  {
   "url": "/services/ai-ready-websites/",
   "page": "AI-ready websites",
   "heading": "A website that brings people in",
-  "text": "Someone searches for what you do, finds you, understands you in a few seconds, and gets in touch. If any of those steps is broken today, that's what we fix. First step: Site tune-up. Full project: 1–2 weeks. Price: Contact us for a quote"
+  "text": "Someone searches, finds you, understands you in seconds and gets in touch. We fix whichever step is broken. First step: Site tune-up. Full project: 1–2 weeks"
  },
  {
   "url": "/services/ai-ready-websites/",
   "page": "AI-ready websites",
   "heading": "Who it's for",
-  "text": "Clinics, shops and local services whose site is slow, dated or hard to find. Businesses that get work by word of mouth and want the website to help. Anyone who asked ChatGPT about their own business and got a wrong answer"
+  "text": "Clinics, shops and local services with a slow or dated site"
  },
  {
   "url": "/services/ai-ready-websites/",
   "page": "AI-ready websites",
   "heading": "The first step: site tune-up",
-  "text": "We run the full check on your site, fix the things that cost you the most visitors, and show you the before and after. Contact us for a quote. You agree the quote before any work starts. A full project usually takes 1 to 2 weeks, and you decide on it after you've seen the first step work."
+  "text": "We check your site, fix what costs you the most visitors, and show you the before and after. Contact us for a quote before work starts. A full project usually takes 1 to 2 weeks."
  },
  {
   "url": "/services/ai-ready-websites/",
   "page": "AI-ready websites",
   "heading": "What's included",
-  "text": "Pages written in plain words, in English, Hindi or both. WhatsApp, phone and booking links where people look for them. The details Google and AI assistants need: titles, sitemap, business information, readable text. Designed for phones first, and easy to use with a screen reader. Hosting set up in your own account"
+  "text": "Pages in plain words, English, Hindi or both. WhatsApp, phone and booking links where people look"
  },
  {
   "url": "/services/ai-ready-websites/",
   "page": "AI-ready websites",
   "heading": "When we'd tell you not to",
-  "text": "If you sell a handful of products and have no unusual needs, a standard Shopify or Wix site will cost you less. If your current site passes our check, spend the money on photos and reviews instead."
+  "text": "If you sell a few products, a standard Shopify or Wix site costs less. If your site passes our check, spend the money on photos and reviews."
  },
  {
   "url": "/services/business-applications/",
   "page": "Business applications",
   "heading": "An app for the job your spreadsheet can't do any more",
-  "text": "Requests arrive in one place, go to the right person and don't get lost. You can see what's waiting without asking anyone. First step: One-workflow app. Full project: 3–6 weeks. Price: Contact us for a quote"
+  "text": "Requests arrive in one place, go to the right person and don't get lost. You see what is waiting without asking. First step: One-workflow app. Full project: 3–6 weeks"
  },
  {
   "url": "/services/business-applications/",
   "page": "Business applications",
   "heading": "Who it's for",
-  "text": "Teams that run bookings, stock or approvals from a shared sheet or a WhatsApp group. Clinics and service businesses that lose enquiries when one person is away. Owners who can't answer \"what's still open?\" without phoning around"
+  "text": "Teams running bookings or approvals from a shared sheet"
  },
  {
   "url": "/services/business-applications/",
   "page": "Business applications",
   "heading": "The first step: one-workflow app",
-  "text": "We pick the one workflow that hurts most and build it: a form, a board, the rules that sort it and a daily summary. Your team uses it for real. Contact us for a quote. You agree the quote before any work starts. A full project usually takes 3 to 6 weeks, and you decide on it after you've seen the first step work."
+  "text": "We build the workflow that hurts most: a form, a board, sorting rules and a daily summary. Contact us for a quote before work starts. A full project usually takes 3 to 6 weeks."
  },
  {
   "url": "/services/business-applications/",
   "page": "Business applications",
   "heading": "What's included",
-  "text": "A web app that works on phones, with an Android app if you need one offline. Sorting rules you can read and change. Logins and permissions for your team. Import from your current spreadsheet. Export of all your data at any time"
+  "text": "A phone-friendly web app, with an Android app if you need one offline. Sorting rules you can read and change"
  },
  {
   "url": "/services/business-applications/",
   "page": "Business applications",
   "heading": "When we'd tell you not to",
-  "text": "If your process is the same as everyone else's, buy a ready-made tool such as Zoho or Calendly. We build when the ready-made tool makes you change how you work, or when you'd need three of them."
+  "text": "If your process is common, buy a ready-made tool. We build when it would make you change how you work."
  },
  {
   "url": "/services/data-platforms/",
   "page": "Data platforms",
   "heading": "Numbers your whole team agrees on",
-  "text": "One dashboard, fed by your real systems, where a mistake in the data is caught before it reaches a decision. First step: Data health check and dashboard. Full project: 4–8 weeks. Price: Contact us for a quote"
+  "text": "One dashboard from your real systems, where a mistake is caught before it reaches a decision. First step: Data health check and dashboard. Full project: 4–8 weeks"
  },
  {
   "url": "/services/data-platforms/",
   "page": "Data platforms",
   "heading": "Who it's for",
-  "text": "Shops that sell on their own site, on Amazon and on Instagram, and total it by hand. Teams where two people bring two different revenue figures to the same meeting. Businesses about to put AI on top of data nobody has checked"
+  "text": "Shops selling on their own site, Amazon and Instagram"
  },
  {
   "url": "/services/data-platforms/",
   "page": "Data platforms",
   "heading": "The first step: data health check and dashboard",
-  "text": "We take your exports, report what's wrong with them (duplicates, blanks, mismatched dates), and give you one working dashboard. Contact us for a quote. You agree the quote before any work starts. A full project usually takes 4 to 8 weeks, and you decide on it after you've seen the first step work."
+  "text": "We take your exports, report what's wrong (duplicates, blanks, bad dates) and give you one dashboard. Contact us for a quote before work starts. A full project usually takes 4 to 8 weeks."
  },
  {
   "url": "/services/data-platforms/",
   "page": "Data platforms",
   "heading": "What's included",
-  "text": "Connections to the tools you already use. Checks that run every night and tell you when something looks off. A dashboard built around the questions you actually ask. Plain-English questions on top, with the query shown. A written definition of every number"
+  "text": "Connections to the tools you already use. Nightly checks when something looks off"
  },
  {
   "url": "/services/data-platforms/",
   "page": "Data platforms",
   "heading": "When we'd tell you not to",
-  "text": "If all your sales come through one system, its built-in reports are probably enough. Try our spreadsheet check first. If it finds nothing, you may not need us."
+  "text": "If all your sales come through one system, its reports are enough. Try our spreadsheet check first."
  },
  {
   "url": "/services/ai-applications/",
   "page": "AI-enabled applications",
   "heading": "An assistant that answers from your documents, not from thin air",
-  "text": "Customers and staff get a correct answer in seconds, with a link to where it came from. When the answer isn't in your documents, it says so. First step: An assistant over your documents. Full project: 3–6 weeks. Price: Contact us for a quote"
+  "text": "Customers and staff get the right answer in seconds, with a link to the source. When it isn't there, it says so. First step: An assistant over your documents. Full project: 3–6 weeks"
  },
  {
   "url": "/services/ai-applications/",
   "page": "AI-enabled applications",
   "heading": "Who it's for",
-  "text": "Businesses that answer the same twenty questions every day. Teams with manuals, policies or price lists nobody can search. Anyone who tried a chatbot and stopped because it made things up"
+  "text": "Businesses answering the same twenty questions daily"
  },
  {
   "url": "/services/ai-applications/",
   "page": "AI-enabled applications",
   "heading": "The first step: an assistant over your documents",
-  "text": "We take one set of documents, build an assistant over them, and test it with real questions your customers ask. You see the score before it goes live. Contact us for a quote. You agree the quote before any work starts. A full project usually takes 3 to 6 weeks, and you decide on it after you've seen the first step work."
+  "text": "We build an assistant over one set of documents and test it with real customer questions. Contact us for a quote before work starts. A full project usually takes 3 to 6 weeks."
  },
  {
   "url": "/services/ai-applications/",
   "page": "AI-enabled applications",
   "heading": "What's included",
-  "text": "Answers with a link to the source, every time. A refusal when the answer isn't there. A set of test questions that runs before every change. A daily spending limit, with a plain fallback when it's reached. Forms that read and sort what people send you"
+  "text": "Answers with a link to the source. A refusal when the answer isn't there"
  },
  {
   "url": "/services/ai-applications/",
   "page": "AI-enabled applications",
   "heading": "When we'd tell you not to",
-  "text": "If you have ten questions, write a good FAQ page. It's cheaper, faster, and search engines can read it. An assistant starts to pay off when there's more than a person can skim."
+  "text": "For ten questions, write a good FAQ page: cheaper, and search engines can read it. An assistant pays off when there is more than a person can skim."
  },
  {
   "url": "/services/agentic-workflows/",
   "page": "Agentic workflows",
   "heading": "Hand over the routine work and keep the final say",
-  "text": "The agent does the reading, looking up and drafting. A person approves anything that spends money or reaches a customer. First step: One workflow with an approval step. Full project: 4–10 weeks. Price: Contact us for a quote"
+  "text": "The agent reads, looks up and drafts. A person approves anything that spends money or reaches a customer. First step: One workflow with an approval step. Full project: 4–10 weeks"
  },
  {
   "url": "/services/agentic-workflows/",
   "page": "Agentic workflows",
   "heading": "Who it's for",
-  "text": "Support inboxes where most messages follow a pattern. Teams that copy data between two systems all day. Companies already running AI agents that want to know they're set up safely"
+  "text": "Support inboxes where most messages follow a pattern"
  },
  {
   "url": "/services/agentic-workflows/",
   "page": "Agentic workflows",
   "heading": "The first step: one workflow with an approval step",
-  "text": "We take one repeated job, write its policy down with you, and build the agent with an approval step. You run it next to your current process until you trust it. Contact us for a quote. You agree the quote before any work starts. A full project usually takes 4 to 10 weeks, and you decide on it after you've seen the first step work."
+  "text": "We take one repeated job, write its policy down with you and build the agent with an approval step. You run it beside your old process first. Contact us for a quote before work starts. A full project usually takes 4 to 10 weeks."
  },
  {
   "url": "/services/agentic-workflows/",
   "page": "Agentic workflows",
   "heading": "What's included",
-  "text": "A written policy the agent has to follow, in words you can edit. An approval step for anything that matters. A log of every step, so you can see why it did something. A hard daily limit on AI spending. Tests that run before every change"
+  "text": "A written policy you can edit. An approval step for anything that matters"
  },
  {
   "url": "/services/agentic-workflows/",
   "page": "Agentic workflows",
   "heading": "When we'd tell you not to",
-  "text": "If a job happens twice a week, do it by hand. If the rules never change, a simple script is cheaper and more reliable than an agent, and we'll tell you so."
+  "text": "If a job happens twice a week, do it by hand. If the rules never change, a script is cheaper, and we'll say so."
  },
  {
   "url": "/for/agencies/",
   "page": "For agencies",
-  "heading": "White-label Shopify and WooCommerce hours, under your name.",
+  "heading": "Eight hours a month, under your name.",
   "text": "You keep the client and the relationship. We do the shop work in the background, one task at a time, and you decide what to pass on."
  },
  {
   "url": "/for/agencies/",
   "page": "For agencies",
-  "heading": "What 8 hours covers",
-  "text": "Eight hours is a month of small, exact shop work. It is not a storefront rebuild, and we will tell you when a job is too big. Fits in a month. A checkout fix plus unit prices on the products that need them. A 30-day price-history audit and the sale labels corrected. One app installed, configured and handed over in writing. An accessibility pass on one template, with the fixes listed. Does not fit. A full storefront rebuild or a new theme. Emergency cover or a same-day promise. Legal advice or a compliance certificate. Daily support across many clients"
+  "heading": "What you get.",
+  "text": "Checkout fixes and unit prices. Sale labels that match the 30-day history. Apps installed, configured and handed over. Accessibility fixes, one template at a time"
  },
  {
   "url": "/for/agencies/",
   "page": "For agencies",
-  "heading": "How it works",
-  "text": "A paid trial task first. One small job, paid, so you see how we work and how we write it up before you commit to a month. Then month to month. Continue while there is work. Stop at the end of any month. Paid in advance. The month's hours are paid before the work starts. Quoted first. Contact us for a quote. No amounts are published, and no work starts before you agree the quote."
+  "heading": "How it works.",
+  "text": "We agree a quote first. One small paid trial task. Then month to month, paid in advance. One task at a time, with written updates. We reply to a new task within two working days. Emergency cover is not included, and you can stop at the end of any month."
  },
  {
   "url": "/for/agencies/",
   "page": "For agencies",
-  "heading": "What your client sees",
-  "text": "Nothing of us. Your name goes on the work and your address goes on the email. The client's site gets no badge from us. We do not contact your client unless you ask us to, and the scope is agreed with you in writing first."
+  "heading": "Your client only sees you.",
+  "text": "A two-person team in India. There is no account manager: the person who does your work also writes your update. Your name goes on the work. We do not contact your client unless you ask. Meet the two of us"
  },
  {
   "url": "/for/agencies/",
   "page": "For agencies",
-  "heading": "Who does the work",
-  "text": "One independent developer in India. There is no account manager and no bench: the person who reads your brief does the work and writes the update. You get the same person each month, working asynchronously around your time zone."
- },
- {
-  "url": "/for/agencies/",
-  "page": "For agencies",
-  "heading": "The free EU shop check",
-  "text": "Paste a client's store address. The check reads public pages and answers found, not found or could not tell, and counts accessibility signals. The third answer matters: a page behind JavaScript or a bot wall is never reported as a clean pass. It is free, needs no sign-up, and the result is only stored if you save it. You can also open the EU shop check directly. A withdrawal link is on the product page, in the page's language. The order status page and the confirmation email are named as not checked. A crossed-out price is shown, but no statement of the lowest price of the 30 days before the reduction was on the same page. The returns link answered with a challenge page, so the wording could not be read. It is not reported as a pass. A count of images without alt, unlabelled fields, links without a name and a missing lang. A count, not a verdict. Made up for this page · not a client's shop. Capacity: 8 hours a month. Cadence: One task at a time. First response on tasks: 2 working days. Mode: Async, written updates. Emergency cover: Not included. Term: Month to month. Start here. Run the check on one store, then a paid trial task if the fixes need building. Book a free 30-minute call"
+  "heading": "Start with a client's shop.",
+  "text": "Paste the address. The free EU shop check answers found, not found or could not tell. If it can't read a page, it says so. Book a free 30-minute call"
  },
  {
   "url": "/for/clinics/",
@@ -313,6 +277,36 @@ export const SECTIONS = [
   "text": "The plugin is free. If you'd like the rules set up for you along with a faster checkout, start with a site tune-up. Contact us for a quote. See what's included in AI-ready websites."
  },
  {
+  "url": "/about/",
+  "page": "Two people, no layers",
+  "heading": "Two people. No layers.",
+  "text": "AppLair is Nitish Agarwal and Neha Agarwal, a two-person team in India. You talk to the people who do the work."
+ },
+ {
+  "url": "/about/",
+  "page": "Two people, no layers",
+  "heading": "Nitish Agarwal",
+  "text": "Web and shopsNitish builds Shopify and WooCommerce features, AppLair's own shop apps and the tools on this site."
+ },
+ {
+  "url": "/about/",
+  "page": "Two people, no layers",
+  "heading": "Neha Agarwal",
+  "text": "Mobile appsNeha leads our mobile work and builds the apps for both iOS and Android."
+ },
+ {
+  "url": "/about/",
+  "page": "Two people, no layers",
+  "heading": "How to reach us",
+  "text": "Write to projects@applair.in, or book a free 30-minute call. We read and answer our own mail."
+ },
+ {
+  "url": "/check/",
+  "page": "Check your shop, free",
+  "heading": "Check your shop.",
+  "text": "Paste your store address. The check reads public pages and answers found, not found or could not tell for each EU shop item, and counts accessibility signals. Free, no sign-up. We don't store the result unless you press Save. The check reads public pages only: no login, no sign-up. Looking for the other demos? Open the AI Lab."
+ },
+ {
   "url": "/book/",
   "page": "Book a free 30-minute call",
   "heading": "Book a free 30-minute call",
@@ -382,13 +376,13 @@ export const SECTIONS = [
   "url": "/work/sk-health/",
   "page": "SK Health",
   "heading": "SK Health",
-  "text": "A one-page website for a family clinic in Ghaziabad. Type: Clinic website. Languages: English and Hindi. Built with: Hand-written HTML on Cloudflare. Lighthouse test, mobile: Accessibility 98/100, SEO 100/100. Lighthouse test run on the live home page on mobile on 19 December 2026. The problem. The clinic has a general physician and a visiting urologist, each with different days and a different phone number. Patients need to reach the right one without calling twice. What we built. One page that loads without a page builder or a heavy framework. A card for each doctor with qualifications, days, phone and WhatsApp. A Hindi version one tap away. Answers to the questions patients ask most: hours, walk-ins, conditions treated and how to get there. How it grew. The site went up in October 2025 for one doctor. In April 2026 it became a page for two doctors when the urologist joined, and in May 2026 we added Hindi."
+  "text": "A one-page website for a family clinic in Ghaziabad. Type: Clinic website. Languages: English and Hindi. Lighthouse test, mobile: Accessibility 98/100, SEO 100/100. Lighthouse test run on the live home page on mobile on 19 December 2026. The problem. Two doctors, different days and numbers. A patient needs the right one without calling twice. What we built. One page, no page builder. A card per doctor: days, phone, WhatsApp. Hindi one tap away. Hours, walk-ins, directions. How it grew. One doctor in October 2025, two in April 2026, Hindi in May 2026."
  },
  {
   "url": "/work/uro-care/",
   "page": "Uro-Care",
   "heading": "Uro-Care",
-  "text": "The website of a urologist who sees patients in Ghaziabad and Noida. Pages: 13 pages (8 English, 5 Hindi) Lighthouse test, mobile: Accessibility 100/100, SEO 100/100. Lighthouse test run on the live home page on mobile on 19 December 2026. Run the check yourself. The problem. Patients with a kidney stone or a prostate problem are often worried and searching on a phone, sometimes in Hindi. They need to understand the treatment, trust the doctor and know where to go on which day. What we built. Plain-word pages for the main treatments, in English, with Hindi pages where patients prefer it. A WhatsApp button for each clinic, with the message already filled in. Clear days and addresses for Ghaziabad and Noida. Details Google can read about the doctor, the clinics and the common questions. A plain-text version of every page for AI assistants. How we keep it right. The site has its own set of automatic checks. They confirm that the English and Hindi pages point to each other correctly, and that the facts Google reads are the same as the ones patients see."
+  "text": "The website of a urologist who sees patients in Ghaziabad and Noida. Pages: 13 (8 English, 5 Hindi) Lighthouse test, mobile: Accessibility 100/100, SEO 100/100. Lighthouse test run on the live home page on mobile on 19 December 2026. Run the check yourself. The problem. Worried patients, on a phone, sometimes in Hindi. They need the treatment and which clinic on which day. What we built. Treatment pages in English and Hindi. A WhatsApp button per clinic, message pre-filled. Details Google can read about the doctor and clinics. How we keep it right. Automatic checks keep the English and Hindi pages in step and the facts Google reads true."
  },
  {
   "url": "/privacy/website/",
@@ -436,19 +430,19 @@ export const SECTIONS = [
   "url": "/work/dualunit/",
   "page": "DualUnit",
   "heading": "DualUnit",
-  "text": "Shopify app for market-adaptive unit pricing. Type: Shopify app. Stack: Shopify, JavaScript. Demo: dualunit.applair.in. One stored quantity, the shelf labels the EU and US ask for, recomputed when the price changes. PAngV §4. What it does. EU Grundpreis (PAngV §4) and US per-oz shelf prices from one quantity. Computed live from the current price so sales stay right. Ships as a theme extension. The demo runs the same code, no server. Privacy, in brief. DualUnit collects no shopper data and shares no data. Unit-price math runs entirely in the shopper's browser. From merchants the app stores only what it needs to operate: store domain, plan state, and display preferences. Nominal quantities merchants enter are stored as metafields on their own Shopify products, not in DualUnit's database."
+  "text": "Shopify app for market-adaptive unit pricing. Stack: Shopify, JavaScript. One quantity, both shelf labels, recomputed when the price changes. What it does. EU Grundpreis (PAngV §4) and US per-oz prices from one quantity. Computed from the current price, so a sale stays right."
  },
  {
   "url": "/work/priceanchor/",
   "page": "PriceAnchor",
   "heading": "PriceAnchor",
-  "text": "Shopify app for EU and US discount-reference compliance. Type: Shopify app. Stack: Shopify, JavaScript. Demo: priceanchor.applair.in. The sale is measured against the low of the 30 days before it, and the history leaves as evidence you can keep. What it does. EU lowest-price-before-reduction tracking (Omnibus Art 6a): the reference is the lowest price of the 30 days before the sale. US 90-day former-price guard with §17501-safe framing. Stale-sale guard with auto-clear plus CSV/PDF evidence export. Privacy, in brief. PriceAnchor collects no shopper data and shares no data. The storefront line renders from price metadata on the merchant's own products. From merchants the app stores store domain, plan state, guard preferences, and the per-variant price history that forms the audit trail."
+  "text": "Shopify app for EU and US discount-reference compliance. Type: Shopify app. The sale is measured against the 30-day low, and the history leaves as evidence. What it does. EU lowest-price-before-reduction tracking (Omnibus Art 6a). US 90-day former-price guard, auto-clear and CSV/PDF evidence."
  },
  {
   "url": "/work/cod-rulebook/",
   "page": "COD Rulebook",
   "heading": "COD Rulebook",
-  "text": "WooCommerce plugin: free, no code. Type: WooCommerce plugin. Stack: WordPress, WooCommerce, PHP. Model: Free, no code. What it does. COD fees (fixed, %, or both) with per-zone overrides. Hide-COD rules on cart, pincodes, and user history, combined with AND/OR. Classic and Blocks checkouts, HPOS-ready, per-order audit trail."
+  "text": "WooCommerce plugin: free, no code. Type: WooCommerce plugin. What it does. COD fees, fixed or %, per zone. Hide COD by cart, pincode or history. Classic and block checkout, per-order audit trail."
  },
  {
   "url": "/apps/cape/",
