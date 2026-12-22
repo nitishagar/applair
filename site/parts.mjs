@@ -6,7 +6,7 @@ export const bookBtn = (label = "Book a free 30-minute call →", cls = "btn-pri
 
 export const waBtn = (cls = "btn-ghost") => booking.whatsapp ? `<a class="btn ${cls}" href="/whatsapp" rel="nofollow" data-ev="whatsapp_click">Message us on WhatsApp</a>` : "";
 
-export const checkForm = (id, { value = "", label = "Your website address", button = "Check my site, free", mode = "" } = {}) => `<form class="check-form" action="/lab/" method="get">
+export const checkForm = (id, { value = "", label = "Your website address", button = "Check my site, free", mode = "", action = "/lab/" } = {}) => `<form class="check-form" action="${action}" method="get">
         <label for="${id}">${label}</label>${mode ? `
         <input type="hidden" name="mode" value="${esc(mode)}">` : ""}
         <div class="check-row">
@@ -156,3 +156,24 @@ export const offerLd = (o) => ({
 });
 
 export const orgRef = { "@id": SITE + "/#org" };
+
+/** The eight small Fig bottles that fill one after another, with the sprite they use. */
+export const hoursBottles = () => `<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="hgl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset=".1" stop-color="#ffeef4" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity=".14"/><stop offset=".9" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity=".85"/></linearGradient>
+    <linearGradient id="hlqB" x1="0" x2="1"><stop offset="0" stop-color="#B23C74"/><stop offset=".22" stop-color="#F07AA8"/><stop offset=".55" stop-color="#D65C8C"/><stop offset=".85" stop-color="#F49BBE"/><stop offset="1" stop-color="#A83368"/></linearGradient>
+    <linearGradient id="hpm" x1="0" x2="1"><stop offset="0" stop-color="#160a18"/><stop offset=".25" stop-color="#6b5570"/><stop offset=".5" stop-color="#2e1a32"/><stop offset=".85" stop-color="#1d0f20"/><stop offset="1" stop-color="#4a384f"/></linearGradient>
+    <clipPath id="hclip"><path d="M88 150H148V196C148 220 168 230 188 238C202 244 208 252 208 266V494C208 514 198 524 178 524H58C38 524 28 514 28 494V266C28 252 34 244 48 238C68 230 88 220 88 196Z"/></clipPath>
+    <symbol id="figHour" viewBox="0 36 236 496">
+      <path d="M88 150H148V196C148 220 168 230 188 238C202 244 208 252 208 266V494C208 514 198 524 178 524H58C38 524 28 514 28 494V266C28 252 34 244 48 238C68 230 88 220 88 196Z" fill="url(#hgl)" opacity=".62"/>
+      <path d="M118 182v300" stroke="#fff" stroke-opacity=".3" stroke-width="7"/>
+      <text x="118" y="400" fill="#fff" text-anchor="middle" font-family="Archivo" font-size="82" font-weight="680" letter-spacing="-5">Fig</text>
+      <rect x="50" y="262" width="16" height="220" rx="8" fill="#fff" opacity=".3"/>
+      <rect x="80" y="140" width="76" height="46" rx="7" fill="url(#hpm)"/><rect x="96" y="122" width="44" height="22" rx="5" fill="url(#hpm)"/><rect x="110" y="84" width="16" height="42" fill="url(#hpm)"/>
+      <path d="M34 62c0-9 6-15 16-16l74-5c22-1 38 8 38 23v13c0 9-6 13-14 13h-52c-12 0-17-9-28-10l-18-1v10c0 6-16 6-16 0z" fill="url(#hpm)"/>
+    </symbol>
+  </defs>
+</svg>
+<div class="hours" aria-hidden="true">
+${[0, 1, 2, 3, 4, 5, 6, 7].map((i) => `  <svg class="hour" viewBox="0 36 236 496"><g clip-path="url(#hclip)"><g class="hour-fill"><rect x="24" y="244" width="190" height="288" fill="url(#hlqB)"/></g></g><use href="#figHour" x="0" y="36" width="236" height="496"/></svg>`).join("\n")}
+</div>`;

@@ -4,7 +4,7 @@
 
 export const SITE = "https://applair.in";
 export const UPDATED = "2026-12-22"; // lastmod for generated pages; bump when copy changes
-export const ASSET_V = "10"; // bump when style.css, main.js, lab.css or lab.js change
+export const ASSET_V = "11"; // bump when style.css, main.js, lab.css or lab.js change
 
 export const EMAIL = "projects@applair.in";
 

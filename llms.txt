@@ -7,6 +7,11 @@ Contact us for a quote. Links below go to Markdown copies of each page. Remove `
 ## Try it live
 
 - [AI Lab: six live demos you can try now](https://applair.in/lab/index.md): Check your website, find the problems in a spreadsheet, run an inbox agent, question an assistant and scan an AI agent's settings. Free, no sign-up.
+- [Check your shop, free](https://applair.in/check/index.md): the EU shop check on its own page.
+
+## The studio
+
+- [Two people, no layers](https://applair.in/about/index.md): AppLair is Nitish Agarwal and Neha Agarwal, a two-person team in India.
 
 ## Offers
 
