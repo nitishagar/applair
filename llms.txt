@@ -23,7 +23,7 @@ Contact us for a quote. Links below go to Markdown copies of each page. Remove `
 
 ## Who we work with
 
-- [White-label Shopify and WooCommerce hours for agencies](https://applair.in/for/agencies/index.md): White-label Shopify and WooCommerce development hours under your agency's name. 8 hours a month, one task at a time, a paid trial task first. Run the free EU shop check on a client's store.
+- [Consulting for Shopify and WooCommerce shops](https://applair.in/consulting/index.md): We find what's wrong with your online shop, help you decide what to fix first, and build the fix. Shopify and WooCommerce consulting for shops, and for agencies too.
 - [Websites for doctors and clinics, in English and Hindi](https://applair.in/for/clinics/index.md): Clinic websites that patients can read in English or Hindi, with WhatsApp booking for each location. See two live clinic sites and check yours free.
 - [For Shopify brands selling in the EU and US](https://applair.in/for/shopify-brands/index.md): Sale prices and unit prices that follow EU and US rules, and one honest view of sales across channels. From the makers of PriceAnchor and DualUnit.
 - [For WooCommerce stores in India: fewer COD returns](https://applair.in/for/woocommerce-india/index.md): Control cash on delivery by pincode, cart value and customer history. From the makers of COD Rulebook, a free WooCommerce plugin.

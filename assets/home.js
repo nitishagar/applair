@@ -220,14 +220,6 @@ import { unitPrice, perFlOz, euro, isRealDiscount } from "./shop-logic.js";
   addEventListener("pointerup", release);
   addEventListener("pointercancel", release);
 
-  /* hours: fallback when scroll timelines are missing */
-  if (!CSS.supports("animation-timeline: view()")) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => { if (en.isIntersecting) en.target.classList.add("in"); });
-    }, { threshold: 0.4 });
-    document.querySelectorAll(".hour").forEach((h) => io.observe(h));
-  }
-
   measure();
   draw();
   document.fonts?.ready.then(() => { measure(); schedule(); });

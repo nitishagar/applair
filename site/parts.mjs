@@ -62,22 +62,6 @@ ${OFFERS.map((o) => `      <article class="offer" id="${o.id}">
       </aside>
     </div>`;
 
-/** The 8-hour capacity sheet, shared by the home page and the agencies page. */
-export const capacityCard = (label = "Month 01 · white-label") => `<div class="cap-card">
-  <div class="cap-head"><span>${label}</span><span class="stamp">8 h</span></div>
-  <div class="hourbar" aria-hidden="true">
-    <span class="on"></span><span class="on"></span><span class="on"></span><span class="task"></span><span></span><span></span><span></span><span></span>
-  </div>
-  <div class="cap-legend"><span>used 3 h</span><span>one task in progress</span><span>5 h left</span></div>
-  <dl class="cap-rows">
-    <div><dt>Capacity</dt><dd>8 hours a month</dd></div>
-    <div><dt>Cadence</dt><dd>One task at a time</dd></div>
-    <div><dt>First response on tasks</dt><dd>2 working days</dd></div>
-    <div><dt>Mode</dt><dd>Async, written updates</dd></div>
-    <div><dt>Emergency cover</dt><dd>Not included</dd></div>
-    <div><dt>Term</dt><dd>Month to month</dd></div>
-  </dl>
-</div>`;
 
 
 // The example shop's numbers, shared by the inspection and the PriceAnchor
@@ -157,14 +141,14 @@ export const offerLd = (o) => ({
 
 export const orgRef = { "@id": SITE + "/#org" };
 
-/** The eight small Fig bottles that fill one after another, with the sprite they use. */
-export const hoursBottles = () => `<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+/** How the consulting works, as three Fig bottles that fill further at each step. */
+export const pourSteps = () => `<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
   <defs>
     <linearGradient id="hgl" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset=".1" stop-color="#ffeef4" stop-opacity=".45"/><stop offset=".5" stop-color="#fff" stop-opacity=".14"/><stop offset=".9" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity=".85"/></linearGradient>
     <linearGradient id="hlqB" x1="0" x2="1"><stop offset="0" stop-color="#B23C74"/><stop offset=".22" stop-color="#F07AA8"/><stop offset=".55" stop-color="#D65C8C"/><stop offset=".85" stop-color="#F49BBE"/><stop offset="1" stop-color="#A83368"/></linearGradient>
     <linearGradient id="hpm" x1="0" x2="1"><stop offset="0" stop-color="#160a18"/><stop offset=".25" stop-color="#6b5570"/><stop offset=".5" stop-color="#2e1a32"/><stop offset=".85" stop-color="#1d0f20"/><stop offset="1" stop-color="#4a384f"/></linearGradient>
     <clipPath id="hclip"><path d="M88 150H148V196C148 220 168 230 188 238C202 244 208 252 208 266V494C208 514 198 524 178 524H58C38 524 28 514 28 494V266C28 252 34 244 48 238C68 230 88 220 88 196Z"/></clipPath>
-    <symbol id="figHour" viewBox="0 36 236 496">
+    <symbol id="figSmall" viewBox="0 36 236 496">
       <path d="M88 150H148V196C148 220 168 230 188 238C202 244 208 252 208 266V494C208 514 198 524 178 524H58C38 524 28 514 28 494V266C28 252 34 244 48 238C68 230 88 220 88 196Z" fill="url(#hgl)" opacity=".62"/>
       <path d="M118 182v300" stroke="#fff" stroke-opacity=".3" stroke-width="7"/>
       <text x="118" y="400" fill="#fff" text-anchor="middle" font-family="Archivo" font-size="82" font-weight="680" letter-spacing="-5">Fig</text>
@@ -174,6 +158,6 @@ export const hoursBottles = () => `<svg class="sprite" width="0" height="0" aria
     </symbol>
   </defs>
 </svg>
-<div class="hours" aria-hidden="true">
-${[0, 1, 2, 3, 4, 5, 6, 7].map((i) => `  <svg class="hour" viewBox="0 36 236 496"><g clip-path="url(#hclip)"><g class="hour-fill"><rect x="24" y="244" width="190" height="288" fill="url(#hlqB)"/></g></g><use href="#figHour" x="0" y="36" width="236" height="496"/></svg>`).join("\n")}
-</div>`;
+<ol class="pour">
+${["Find", "Plan", "Fix"].map((w) => `  <li><svg viewBox="0 36 236 496" aria-hidden="true" focusable="false"><g clip-path="url(#hclip)"><g class="pour-fill"><rect x="24" y="244" width="190" height="288" fill="url(#hlqB)"/></g></g><use href="#figSmall" x="0" y="36" width="236" height="496"/></svg><span>${w}</span></li>`).join("\n")}
+</ol>`;

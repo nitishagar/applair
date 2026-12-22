@@ -1,8 +1,8 @@
 import { OFFERS, SITE, EMAIL, booking } from "../config.mjs";
-import { offerLd, personLd, firstStep, hoursBottles, waBtn } from "../parts.mjs";
+import { offerLd, personLd, firstStep, pourSteps, waBtn } from "../parts.mjs";
 import { esc } from "../layout.mjs";
 
-const desc = "Shopify and WooCommerce development for shops and agencies, from the studio behind DualUnit, PriceAnchor and COD Rulebook.";
+const desc = "Consulting and development for Shopify and WooCommerce shops, from the studio behind DualUnit, PriceAnchor and COD Rulebook.";
 
 export default {
   path: "/", md: true, bare: true,
@@ -192,11 +192,11 @@ export default {
   <div class="hero-copy">
     <header>
       <a class="mark" href="#main"><i aria-hidden="true"></i>AppLair</a>
-      <nav aria-label="Primary"><a href="/for/agencies/">For agencies</a><a href="/#work">Work</a><a href="/book/">Book a call</a></nav>
+      <nav aria-label="Primary"><a href="/consulting/">Consulting</a><a href="/#work">Work</a><a href="/book/">Book a call</a></nav>
     </header>
     <div class="copy">
       <h1 id="hero-title" aria-label="Online shops, beautifully finished."><span>Online shops,</span><span>beautifully</span><span>finished.</span></h1>
-      <p class="sub">We're the two developers behind your agency. Shopify and WooCommerce work, done under your name.</p>
+      <p class="sub">Consulting and development for Shopify and WooCommerce shops, from a team of two.</p>
       <a class="go" href="#check">Check a shop, free <svg viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M0 7h18M12 1l6 6-6 6"/></svg></a>
     </div>
   </div>
@@ -272,12 +272,11 @@ export default {
 
 <!-- example-shop:end -->
 
-<!-- ── Scene 4: for agencies ───────────────────────────────────────── -->
-<section class="agency" id="agency">
-  <h2 class="sr-only">For agencies</h2>
-  <p class="agency-line">Eight hours a month, under your name.</p>
-  ${hoursBottles()}
-  <a class="go agency-go" href="/for/agencies/">For agencies <svg viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M0 7h18M12 1l6 6-6 6"/></svg></a>
+<!-- ── Scene 4: consulting ───────────────────────────────────────── -->
+<section class="agency" id="consulting">
+  <h2 class="agency-line">Consulting for online shops.</h2>
+  ${pourSteps()}
+  <a class="go agency-go" href="/consulting/">How we work <svg viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M0 7h18M12 1l6 6-6 6"/></svg></a>
 </section>
 
 <!-- ── Scene 5: close ─────────────────────────────────────────────── -->

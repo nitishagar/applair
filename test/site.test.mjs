@@ -73,27 +73,32 @@ test("no prices anywhere, and every offer asks for a quote", () => {
   for (const o of OFFERS) assert.match(html.get(`services/${o.slug}/index.html`), /Contact us for a quote/);
 });
 
-test("the agencies page links to the EU shop check and the booking page, with no prices", () => {
-  const h = html.get("for/agencies/index.html");
-  assert.ok(h, "for/agencies/index.html is built");
+test("the consulting page links to the EU shop check and the booking page, with no prices", () => {
+  const h = html.get("consulting/index.html");
+  assert.ok(h, "consulting/index.html is built");
   assert.match(h, /href="\/check\/"/);
   assert.doesNotMatch(h, /UK agencies/i, "agencies are addressed in general");
   assert.match(h, /href="\/book\//);
   const form = h.match(/<form class="check-form"[\s\S]*?<\/form>/);
-  assert.ok(form, "the agencies page has the shop-check form");
+  assert.ok(form, "the consulting page has the shop-check form");
   assert.match(form[0], /action="\/check\/"/);
   assert.match(form[0], /method="get"/);
-  assert.match(form[0], /Client's shop address/);
+  assert.match(form[0], /Shop address/);
   assert.match(form[0], /name="url"/);
   assert.match(form[0], /name="mode" value="shop"/);
-  assert.ok(!/\$\s?\d|priceRange|priceSpecification/.test(h), "no price on the agencies page");
+  assert.ok(!/\$\s?\d|priceRange|priceSpecification/.test(h), "no price on the consulting page");
   assert.doesNotMatch(h, /[\w.+-]+@(?!applair\.in)[\w-]+\.[\w.]+/, "no personal contact");
   assert.doesNotMatch(h, /\+\d[\d\s().-]{8,}/, "no phone number");
   assert.doesNotMatch(h, /\bwithin \d+ (minutes?|hours?|days?)\b/i, "no reply-time promise");
   assert.doesNotMatch(h, /\bteam of \d+|\b\d+ (people|engineers|developers)\b/i, "no team-size claim");
   assert.doesNotMatch(h, /\b(personalize|organize|optimize|recognize|analyze|labeled)\b/i, "UK spelling");
   assert.doesNotMatch(h, /Most scanners/i, "no claim about other tools");
-  assert.doesNotMatch(h, /book white-label hours/i, "no promise of hours at booking");
+});
+
+test("AppLair is a consulting firm that also works with agencies, never a hidden one", () => {
+  const texts = new Map([...html, ["llms.txt", readFileSync("llms.txt", "utf8")], ["index.md", readFileSync("index.md", "utf8")], ["index", readFileSync("worker/site-index.js", "utf8")]]);
+  for (const [f, h] of texts) assert.doesNotMatch(h, /(?:eight|8) hours a month|white-label|under your (?:agency.s )?name\b|behind your agency|\/for\/agencies/i, f);
+  assert.match(html.get("consulting/index.html"), /We work with agencies too\./);
 });
 
 test("clients are shown as projects, never by a doctor's name", () => {
@@ -109,7 +114,7 @@ test("no one-person claims anywhere: the studio is two people", () => {
   const texts = new Map([...html, ["llms.txt", readFileSync("llms.txt", "utf8")], ["index", readFileSync("worker/site-index.js", "utf8")]]);
   const solo = /one independent developer|same person each month|I build|I'?m (?:a|the) (?:developer|founder)|solo (?:developer|founder)|one-person|single (?:developer|founder)/i;
   for (const [f, h] of texts) assert.doesNotMatch(h, solo, f);
-  for (const f of ["about/index.html", "for/agencies/index.html"]) {
+  for (const f of ["about/index.html", "consulting/index.html"]) {
     assert.match(readFileSync(f, "utf8"), /two-person team|Two people/i, f);
   }
 });
@@ -125,7 +130,7 @@ test("/about/ names the two people the owner approved, and nothing more", () => 
   assert.doesNotMatch(h, /years of experience|past employer|client names/i);
 });
 
-test("/check/ has its own head, runs the shop check and is linked from home and agencies", () => {
+test("/check/ has its own head, runs the shop check and is linked from home and consulting", () => {
   const h = html.get("check/index.html");
   assert.ok(h, "check/index.html is built");
   assert.match(h, /<title>Check your shop, free \| AppLair<\/title>/);
@@ -136,7 +141,7 @@ test("/check/ has its own head, runs the shop check and is linked from home and 
   assert.match(h, /id="audit-mode" hidden><option value="shop"/);
   assert.match(h, /src="\/assets\/lab\.js\?v=\d+"/);
   assert.match(html.get("index.html"), /action="\/check\/"/);
-  assert.match(html.get("for/agencies/index.html"), /action="\/check\/"/);
+  assert.match(html.get("consulting/index.html"), /action="\/check\/"/);
   assert.match(readFileSync("assets/lab.js", "utf8"), /params\.get\("mode"\) === "shop"/, "/lab/?mode=shop still works");
 });
 

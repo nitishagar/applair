@@ -500,18 +500,6 @@ a.card .more { display: inline-block; margin-top: 14px; font-weight: 650; color:
 }
 
 /* ─── Capacity card ───────────────────────────────────────── */
-.cap-card { border-radius: 20px; background: var(--deep); color: var(--cream); padding: 24px; }
-.cap-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-weight: 650; }
-.cap-head .stamp { background: var(--cream); color: var(--deep); border-radius: 99px; padding: 3px 12px; font-weight: 700; }
-.hourbar { display: grid; grid-template-columns: repeat(8, 1fr); gap: 5px; margin: 18px 0 8px; }
-.hourbar span { height: 12px; border-radius: 99px; background: #ffffff2e; }
-.hourbar .on { background: var(--field); }
-.hourbar .task { background: var(--blush-2); }
-.cap-legend { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-size: .9rem; opacity: .85; margin-bottom: 18px; }
-.cap-rows { margin: 0; display: grid; gap: 0; }
-.cap-rows div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-top: 1px solid #ffffff26; }
-.cap-rows dt { opacity: .8; }
-.cap-rows dd { margin: 0; font-weight: 650; text-align: right; }
 
 /* ─── Drawn figures inside a document ───────────────────── */
 .figure-block { margin: 1.6em 0 2em; }
@@ -589,27 +577,22 @@ a.card .more { display: inline-block; margin-top: 14px; font-weight: 650; color:
   }
 }
 
-/* ─── Eight hours: the bottle row ───────────────────────────── */
-.hours {
-  display: grid; grid-template-columns: repeat(8, 1fr); gap: clamp(6px, 1.2vw, 16px);
-  width: min(100%, 1240px); align-items: end;
+/* ─── Find, plan, fix: three bottles, each fuller than the last ─ */
+.sprite { position: absolute; }
+.pour { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 6vw, 96px); width: min(100%, clamp(300px, 74vh, 640px)); }
+.pour li { margin: 0; text-align: center; }
+.pour svg { width: 100%; height: auto; display: block; overflow: visible; }
+.pour span { display: block; margin-top: .35em; font-size: clamp(1.7rem, 3.4vw, 3rem); font-weight: 640; line-height: 1; letter-spacing: -.05em; }
+.pour li:nth-child(1) { --i: 0; --lv: 72%; }
+.pour li:nth-child(2) { --i: 1; --lv: 38%; }
+.pour li:nth-child(3) { --i: 2; --lv: 4%; }
+.pour-fill { transform-box: fill-box; transform: translateY(var(--lv)); }
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .pour-fill { animation: pourFill linear both; animation-timeline: view(); animation-range: cover calc(8% + var(--i) * 7%) cover calc(30% + var(--i) * 7%); }
+  }
 }
-.hour { width: 100%; height: auto; display: block; overflow: visible; }
-.hour-fill { transform-box: fill-box; transform: translateY(100%); }
-.hour.in .hour-fill { transform: none; transition: transform 1s var(--spring); }
-@supports (animation-timeline: view()) {
-  .hour-fill { animation: hourFill linear both; animation-timeline: view(); animation-range: cover calc(12% + var(--i) * 3.2%) cover calc(28% + var(--i) * 3.2%); }
-}
-@keyframes hourFill { from { transform: translateY(100%); } to { transform: none; } }
-.hours .hour:nth-child(1) { --i: 0; }
-.hours .hour:nth-child(2) { --i: 1; }
-.hours .hour:nth-child(3) { --i: 2; }
-.hours .hour:nth-child(4) { --i: 3; }
-.hours .hour:nth-child(5) { --i: 4; }
-.hours .hour:nth-child(6) { --i: 5; }
-.hours .hour:nth-child(7) { --i: 6; }
-.hours .hour:nth-child(8) { --i: 7; }
-@media (max-width: 900px) { .hours { grid-template-columns: repeat(4, 1fr); gap: 12px; max-width: 340px; } }
+@keyframes pourFill { from { transform: translateY(100%); } to { transform: translateY(var(--lv)); } }
 
 /* ─── The rest of the site, after the film ──────────────────── */
 section.more { background: var(--field); padding: clamp(56px, 8vw, 110px) var(--pad); }
@@ -669,6 +652,11 @@ section.more h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); margin-bottom: .7em; }
 .agencies .hero-head { grid-template-columns: 1fr; gap: 26px; }
 .agencies .hero h1 { font-size: clamp(3.1rem, min(9vw, 17vh), 9rem); line-height: .87; letter-spacing: -.062em; max-width: 11ch; }
 .agencies .hero-side { max-width: 38em; }
+@media (min-width: 901px) {
+  .agencies .hero-inner { display: grid; grid-template-columns: 1.35fr 1fr; gap: 4vw; align-items: end; }
+  .agencies .hero h1 { font-size: clamp(3.1rem, min(7.6vw, 17vh), 8rem); }
+  .agencies .pour { justify-self: end; }
+}
 .people { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2vw, 28px); max-width: none !important; margin: clamp(30px, 5vw, 64px) 0; }
 .person { border-radius: 28px; padding: clamp(24px, 3vw, 44px); min-height: clamp(260px, 32vw, 440px); display: flex; flex-direction: column; justify-content: space-between; gap: 40px; background: var(--blush); }
 .person + .person { background: var(--deep); color: var(--cream); }
