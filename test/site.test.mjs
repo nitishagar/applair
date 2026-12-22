@@ -190,3 +190,16 @@ test("every blog post is linked from the Lab", () => {
   assert.equal(posts.length, 4);
   for (const f of posts) assert.ok(lab.includes(`href="/${f.replace("index.html", "")}"`), f);
 });
+
+test("every page with a protected form is allowed to load Turnstile", () => {
+  // Without this rule the browser blocks the human check and the form fails for everyone.
+  const headers = readFileSync("_headers", "utf8");
+  const pages = [...html].filter(([, h]) => h.includes("/assets/turnstile.js")).map(([f]) => f);
+  assert.ok(pages.includes("check/index.html"));
+  for (const f of pages) {
+    const rule = headers.split(`\n/${f.replace("index.html", "*")}\n`)[1]?.split(/\n(?=\S|\n)/)[0] || "";
+    assert.match(rule, /! Content-Security-Policy\n/, f);
+    assert.match(rule, /script-src [^;]*https:\/\/challenges\.cloudflare\.com/, f);
+    assert.match(rule, /frame-src https:\/\/challenges\.cloudflare\.com/, f);
+  }
+});
