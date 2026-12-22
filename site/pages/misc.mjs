@@ -8,6 +8,53 @@ const wa = waBtn();
 
 export default [
   doc({
+    path: "/about/", title: "Two people, no layers | About AppLair",
+    description: "AppLair is Nitish Agarwal and Neha Agarwal, a two-person team in India. You talk to the people who do the work.",
+    trail: [["Home", "/"], ["About", null]],
+    jsonld: [{ "@type": "AboutPage", name: "About AppLair", url: SITE + "/about/", publisher: orgRef }, {
+      "@type": "Organization", "@id": SITE + "/#org", name: "AppLair", url: SITE + "/",
+      member: [{ "@type": "Person", name: "Nitish Agarwal" }, { "@type": "Person", name: "Neha Agarwal" }],
+    }],
+    html: `  <h1>Two people. No layers.</h1>
+  <p class="lede">AppLair is Nitish Agarwal and Neha Agarwal, a two-person team in India. You talk to the people who do the work.</p>
+  <div class="cards two">
+    <article class="card">
+      <h2>Nitish Agarwal, web and shops</h2>
+      <p>Nitish builds Shopify and WooCommerce features, AppLair's own shop apps and the tools on this site.</p>
+    </article>
+    <article class="card">
+      <h2>Neha Agarwal, mobile apps</h2>
+      <p>Neha leads our mobile work and builds the apps for both iOS and Android.</p>
+    </article>
+  </div>
+  <h2>How to reach us</h2>
+  <p>Write to <a href="mailto:${EMAIL}">${EMAIL}</a>, or <a href="/book/" data-ev="book_click">book a free 30-minute call</a>. We read and answer our own mail.</p>`,
+  }),
+  doc({
+    path: "/check/", title: "Check your shop, free | AppLair",
+    description: "Run the free EU shop check on your store: withdrawal, prices, returns and accessibility signals, answered found, not found or could not tell.",
+    ogImage: "/assets/share-check.png",
+    css: ["/assets/lab.css"], js: ["/assets/turnstile.js", "/assets/lab.js"],
+    trail: [["Home", "/"], ["Check a shop", null]],
+    html: `  <h1>Check your shop.</h1>
+  <p class="lede">Paste your store address. The check reads public pages and answers <strong>found</strong>, <strong>not found</strong> or <strong>could not tell</strong> for each EU shop item, and counts accessibility signals. Free, no sign-up.</p>
+  <section class="lab-demo check-demo" id="site-check">
+    <form class="lab-form" id="audit-form" autocomplete="off">
+      <label for="audit-url">Shop address</label>
+      <div class="lab-row">
+        <input id="audit-url" name="url" type="text" inputmode="url" placeholder="your-shop.com" required maxlength="300">
+        <button class="btn btn-primary" type="submit">Check it</button>
+      </div>
+      <select id="audit-mode" hidden><option value="shop" selected>An EU shop</option></select>
+      <div class="ts-slot" data-turnstile="audit"></div>
+    </form>
+    <div class="lab-out" id="audit-out" aria-live="polite"></div>
+    <div class="ts-slot" data-turnstile="report"></div>
+    <div class="ts-slot" data-turnstile="lead"></div>
+    <p class="lab-note">We don't store the result unless you press Save. The check reads public pages only: no login, no sign-up. Looking for the other demos? <a href="/lab/">Open the AI Lab</a>.</p>
+  </section>`,
+  }),
+  doc({
     path: "/book/", title: "Book a free 30-minute call | AppLair", css: ["/assets/lab.css"], js: ["/assets/turnstile.js", "/assets/book.js"],
     description: "Thirty minutes, free. Tell us what's not working and leave with a clear next step and an honest view on whether you need us.",
     trail: [["Home", "/"], ["Book a call", null]], jsonld: [{ "@type": "ContactPage", name: "Book a free 30-minute call", url: SITE + "/book/", publisher: orgRef }, ...personLd()],
@@ -77,22 +124,21 @@ ${booking.url ? `  <div class="work-cta"><a class="btn btn-primary" href="${esc(
   <div class="fact-grid">
     <div class="fact"><div class="k">Type</div><div class="v">Clinic website</div></div>
     <div class="fact"><div class="k">Languages</div><div class="v">English and Hindi</div></div>
-    <div class="fact"><div class="k">Built with</div><div class="v">Hand-written HTML on Cloudflare</div></div>
     <div class="fact"><div class="k">Lighthouse test, mobile</div><div class="v">Accessibility 98/100, SEO 100/100</div></div>
   </div>
   <p class="measured">Lighthouse test run on the live home page on mobile on 19 December 2026.</p>
   
   <h2>The problem</h2>
-  <p>The clinic has a general physician and a visiting urologist, each with different days and a different phone number. Patients need to reach the right one without calling twice.</p>
+  <p>Two doctors, different days and numbers. A patient needs the right one without calling twice.</p>
   <h2>What we built</h2>
   <ul>
-    <li>One page that loads without a page builder or a heavy framework.</li>
-    <li>A card for each doctor with qualifications, days, phone and WhatsApp.</li>
-    <li>A Hindi version one tap away.</li>
-    <li>Answers to the questions patients ask most: hours, walk-ins, conditions treated and how to get there.</li>
+    <li>One page, no page builder.</li>
+    <li>A card per doctor: days, phone, WhatsApp.</li>
+    <li>Hindi one tap away.</li>
+    <li>Hours, walk-ins, directions.</li>
   </ul>
   <h2>How it grew</h2>
-  <p>The site went up in October 2025 for one doctor. In April 2026 it became a page for two doctors when the urologist joined, and in May 2026 we added Hindi.</p>
+  <p>One doctor in October 2025, two in April 2026, Hindi in May 2026.</p>
   <div class="work-cta">
     <a class="btn btn-primary" href="https://skhealth.co.in/">Visit the live site →</a>
     <a class="btn btn-ghost" href="/for/clinics/">Websites for clinics</a>
@@ -106,23 +152,21 @@ ${booking.url ? `  <div class="work-cta"><a class="btn btn-primary" href="${esc(
     html: `  <h1>Uro-Care</h1>
   <p class="lede">The website of a urologist who sees patients in Ghaziabad and Noida.</p>
   <div class="fact-grid">
-    <div class="fact"><div class="k">Pages</div><div class="v">13 pages (8 English, 5 Hindi)</div></div>
+    <div class="fact"><div class="k">Pages</div><div class="v">13 (8 English, 5 Hindi)</div></div>
     <div class="fact"><div class="k">Lighthouse test, mobile</div><div class="v">Accessibility 100/100, SEO 100/100</div></div>
   </div>
   <p class="measured">Lighthouse test run on the live home page on mobile on 19 December 2026. <a href="/lab/?url=uro-care.com#site-check">Run the check yourself</a>.</p>
   
   <h2>The problem</h2>
-  <p>Patients with a kidney stone or a prostate problem are often worried and searching on a phone, sometimes in Hindi. They need to understand the treatment, trust the doctor and know where to go on which day.</p>
+  <p>Worried patients, on a phone, sometimes in Hindi. They need the treatment and which clinic on which day.</p>
   <h2>What we built</h2>
   <ul>
-    <li>Plain-word pages for the main treatments, in English, with Hindi pages where patients prefer it.</li>
-    <li>A WhatsApp button for each clinic, with the message already filled in.</li>
-    <li>Clear days and addresses for Ghaziabad and Noida.</li>
-    <li>Details Google can read about the doctor, the clinics and the common questions.</li>
-    <li>A plain-text version of every page for AI assistants.</li>
-  </ul>
+    <li>Treatment pages in English and Hindi.</li>
+    <li>A WhatsApp button per clinic, message pre-filled.</li>
+        <li>Details Google can read about the doctor and clinics.</li>
+      </ul>
   <h2>How we keep it right</h2>
-  <p>The site has its own set of automatic checks. They confirm that the English and Hindi pages point to each other correctly, and that the facts Google reads are the same as the ones patients see.</p>
+  <p>Automatic checks keep the English and Hindi pages in step and the facts Google reads true.</p>
   <div class="work-cta">
     <a class="btn btn-primary" href="https://uro-care.com/">Visit the live site →</a>
     <a class="btn btn-ghost" href="/for/clinics/">Websites for clinics</a>
