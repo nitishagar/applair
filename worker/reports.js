@@ -50,7 +50,7 @@ export async function reportPage(env, id) {
   <div class="work-cta"><a class="btn btn-primary" href="/lab/#site-check">Run the check again →</a></div>
 </main>`;
   const html = page({
-    title: found ? `Website check: ${new URL(found.result.url).hostname} | AppLair` : "Report expired | AppLair",
+    title: found ? `${found.result.checks ? "EU shop check" : "Website check"}: ${new URL(found.result.url).hostname} | AppLair` : "Report expired | AppLair",
     description: "A saved website check from the AppLair AI Lab.",
     path: `/lab/r/${found ? id : ""}`, css: ["/assets/lab.css"], noindex: true, body,
   });
@@ -66,6 +66,7 @@ export async function reportPage(env, id) {
 }
 
 function reportBody({ result: r, expiresAt }) {
+  if (Array.isArray(r.checks)) return shopBody(r, expiresAt);
   const groups = LEVELS.map(([key, label]) => {
     const items = r.findings.filter((f) => f.level === key);
     if (!items.length) return "";
@@ -82,5 +83,26 @@ function reportBody({ result: r, expiresAt }) {
   </div>
   <div class="work-cta"><a class="btn btn-primary" href="${esc(book)}" data-ev="book_click">Talk through these findings, free →</a><a class="btn btn-ghost" href="/lab/?url=${esc(encodeURIComponent(r.url))}#site-check">Run it again</a></div>
   <div class="lab-out">${groups}</div>
+</main>`;
+}
+
+const STATUS_CLASS = { found: "lvl-ok", "not found": "lvl-next", "could not tell": "lvl-later" };
+
+// A shop report: the four three-valued checks, the pages read, and the same
+// noindex, expiring page as a general report.
+function shopBody(r, expiresAt) {
+  const book = `/book/?site=${encodeURIComponent(r.url)}`;
+  const groups = r.checks.map((c) => `<div class="audit-group ${STATUS_CLASS[c.status] || "lvl-later"}"><h2>${esc(c.title)}</h2><ul><li><span class="f-ev">${esc(c.evidence)}</span><span class="f-fix">On ${esc(c.page)}</span>${c.note ? `<span class="f-fix">${esc(c.note)}</span>` : ""}</li></ul></div>`).join("\n");
+  return `
+<main class="doc report">
+  <p class="kicker">EU shop check</p>
+  <h1>${esc(new URL(r.url).hostname)}</h1>
+  <div class="audit-head">
+    <div class="audit-meta"><p class="audit-url">${esc(r.url)}</p><p class="audit-sub">Checked ${day(r.checkedAt)}. This link works until ${day(expiresAt)}.</p></div>
+  </div>
+  <p class="dim">These are observations from the public pages at the time of the check, not legal advice. Each check is found, not found or could not tell.</p>
+  <div class="work-cta"><a class="btn btn-primary" href="${esc(book)}" data-ev="book_click">Talk through these results, free →</a><a class="btn btn-ghost" href="/lab/?mode=shop#site-check">Run it again</a></div>
+  <div class="lab-out">${groups}
+  <p class="audit-sub">Pages read: ${r.pages.map((p) => esc(p)).join(", ")}</p></div>
 </main>`;
 }

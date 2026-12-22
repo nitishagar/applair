@@ -6,8 +6,9 @@ export const bookBtn = (label = "Book a free 30-minute call →", cls = "btn-pri
 
 export const waBtn = (cls = "btn-ghost") => booking.whatsapp ? `<a class="btn ${cls}" href="/whatsapp" rel="nofollow" data-ev="whatsapp_click">Message us on WhatsApp</a>` : "";
 
-export const checkForm = (id, { value = "", label = "Your website address", button = "Check my site, free" } = {}) => `<form class="check-form" action="/lab/" method="get">
-        <label for="${id}">${label}</label>
+export const checkForm = (id, { value = "", label = "Your website address", button = "Check my site, free", mode = "" } = {}) => `<form class="check-form" action="/lab/" method="get">
+        <label for="${id}">${label}</label>${mode ? `
+        <input type="hidden" name="mode" value="${esc(mode)}">` : ""}
         <div class="check-row">
           <input id="${id}" name="url" type="text" inputmode="url" autocomplete="url" placeholder="yourbusiness.com" maxlength="300" required${value ? ` value="${esc(value)}"` : ""}>
           <button class="btn btn-primary" type="submit">${button}</button>

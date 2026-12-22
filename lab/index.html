@@ -89,6 +89,11 @@
         <input id="audit-url" name="url" type="text" inputmode="url" placeholder="yourbusiness.com" required maxlength="300">
         <button class="btn btn-primary" type="submit">Check it</button>
       </div>
+      <label for="audit-mode">What to check</label>
+      <select id="audit-mode" name="mode">
+        <option value="">A website in general</option>
+        <option value="shop">An EU shop: withdrawal, prices, returns, accessibility</option>
+      </select>
       <div class="ts-slot" data-turnstile="audit"></div>
     </form>
     <div class="lab-out" id="audit-out" aria-live="polite"></div>

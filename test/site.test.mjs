@@ -64,6 +64,16 @@ test("no prices anywhere, and every offer asks for a quote", () => {
   for (const o of OFFERS) assert.match(html.get(`services/${o.slug}/index.html`), /Contact us for a quote/);
 });
 
+test("the agencies page links to the EU shop check and the booking page, with no prices", () => {
+  const h = html.get("for/agencies/index.html");
+  assert.ok(h, "for/agencies/index.html is built");
+  assert.match(h, /href="\/lab\/\?mode=shop#site-check"/);
+  assert.match(h, /href="\/book\//);
+  assert.ok(!/\$\s?\d|priceRange|priceSpecification/.test(h), "no price on the agencies page");
+  assert.doesNotMatch(h, /[\w.+-]+@(?!applair\.in)[\w-]+\.[\w.]+/, "no personal contact");
+  assert.doesNotMatch(h, /\+\d[\d\s().-]{8,}/, "no phone number");
+});
+
 test("clients are shown as projects, never by a doctor's name", () => {
   for (const [f, h] of html) assert.doesNotMatch(h, /keshav|sanjeev|agarwal/i, f);
   assert.doesNotMatch(readFileSync("worker/site-index.js", "utf8"), /keshav|sanjeev|agarwal/i);

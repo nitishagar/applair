@@ -16,12 +16,12 @@ import { whatsappRedirect } from "./whatsapp.js";
 
 // Each POST route: the Turnstile action, the counter it adds to, the handler.
 const ROUTES = {
-  "/api/audit": ["audit", "audit_run", (b, c) => auditCached(c.request, b.url)],
+  "/api/audit": ["audit", "audit_run", (b, c) => auditCached(c.request, b.url, b.mode)],
   "/api/agent": ["agent", "agent_run", (b, c) => runTriage({ from: b.from, text: b.text }, c.env, c)],
   "/api/ask": ["ask", "ask_run", (b, c) => ask(c.env, b.question, c)],
   "/api/data/ask": ["data", "data_run", (b, c) => askData(c.env, b.question, c)],
   "/api/board": ["board", "board_run", (b, c) => addRequest(c.env, b, c)],
-  "/api/report": ["report", "report_saved", async (b, c) => saveReport(c.env, await auditCached(c.request, b.url), c)],
+  "/api/report": ["report", "report_saved", async (b, c) => saveReport(c.env, await auditCached(c.request, b.url, b.mode), c)],
   "/api/lead": ["lead", "call_request", (b, c) => saveLead(c.env, b, c)],
 };
 
@@ -80,13 +80,19 @@ export async function handleApi(request, env = {}) {
   }
 }
 
+/** The cache address for one check. A shop check never reuses a general audit. */
+export function auditCacheKey(rawUrl, mode) {
+  const base = "/__cache/audit2?u=" + encodeURIComponent(String(rawUrl || "").trim().toLowerCase());
+  return String(mode || "").toLowerCase() === "shop" ? base + "&mode=shop" : base;
+}
+
 /** One check per address every 15 minutes, so repeat clicks don't hit the site again. */
-async function auditCached(request, rawUrl) {
+async function auditCached(request, rawUrl, mode) {
   const cache = typeof caches !== "undefined" ? caches.default : null;
-  const key = new URL("/__cache/audit2?u=" + encodeURIComponent(String(rawUrl || "").trim().toLowerCase()), request.url).toString();
+  const key = new URL(auditCacheKey(rawUrl, mode), request.url).toString();
   const hit = cache && (await cache.match(key));
   if (hit) return hit.json();
-  const result = await runAudit(rawUrl);
+  const result = await runAudit(rawUrl, { mode });
   if (cache) await cache.put(key, json(result, 200, { "cache-control": "public, max-age=900" }));
   return result;
 }
