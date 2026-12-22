@@ -732,4 +732,3 @@ section.more h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); margin-bottom: .7em; }
 .person { align-items: stretch; }
 .a-list + p { margin-top: 1.6em; }
 
-.agencies .hero h1 span { display: block; }
