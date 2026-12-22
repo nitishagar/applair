@@ -2,13 +2,13 @@ import { SITE, EMAIL, booking } from "../config.mjs";
 import { bookBtn, waBtn, orgRef, personSection, personLd } from "../parts.mjs";
 import { crumbs, crumbsLd, esc } from "../layout.mjs";
 
-const doc = (p) => ({ md: true, ...p, jsonld: [...(p.jsonld || []), crumbsLd(p.trail, p.path)], body: `\n<main class="doc">\n${crumbs(p.trail)}\n${p.html}\n</main>${p.after || ""}` });
+const doc = (p) => ({ md: true, ...p, jsonld: [...(p.jsonld || []), crumbsLd(p.trail, p.path)], body: `\n<main class="doc${p.big ? " is-big" : ""}">\n${crumbs(p.trail)}\n${p.html}\n</main>${p.after || ""}` });
 
 const wa = waBtn();
 
 export default [
   doc({
-    path: "/about/", title: "Two people, no layers | About AppLair",
+    big: true, path: "/about/", title: "Two people, no layers | About AppLair",
     description: "AppLair is Nitish Agarwal and Neha Agarwal, a two-person team in India. You talk to the people who do the work.",
     trail: [["Home", "/"], ["About", null]],
     jsonld: [{ "@type": "AboutPage", name: "About AppLair", url: SITE + "/about/", publisher: orgRef }, {
@@ -17,21 +17,21 @@ export default [
     }],
     html: `  <h1>Two people. No layers.</h1>
   <p class="lede">AppLair is Nitish Agarwal and Neha Agarwal, a two-person team in India. You talk to the people who do the work.</p>
-  <div class="cards two">
-    <article class="card">
-      <h2>Nitish Agarwal, web and shops</h2>
-      <p>Nitish builds Shopify and WooCommerce features, AppLair's own shop apps and the tools on this site.</p>
+  <div class="people">
+    <article class="person">
+      <h2>Nitish Agarwal</h2>
+      <p><strong>Web and shops</strong>Nitish builds Shopify and WooCommerce features, AppLair's own shop apps and the tools on this site.</p>
     </article>
-    <article class="card">
-      <h2>Neha Agarwal, mobile apps</h2>
-      <p>Neha leads our mobile work and builds the apps for both iOS and Android.</p>
+    <article class="person">
+      <h2>Neha Agarwal</h2>
+      <p><strong>Mobile apps</strong>Neha leads our mobile work and builds the apps for both iOS and Android.</p>
     </article>
   </div>
   <h2>How to reach us</h2>
   <p>Write to <a href="mailto:${EMAIL}">${EMAIL}</a>, or <a href="/book/" data-ev="book_click">book a free 30-minute call</a>. We read and answer our own mail.</p>`,
   }),
   doc({
-    path: "/check/", title: "Check your shop, free | AppLair",
+    big: true, path: "/check/", title: "Check your shop, free | AppLair",
     description: "Run the free EU shop check on your store: withdrawal, prices, returns and accessibility signals, answered found, not found or could not tell.",
     ogImage: "/assets/share-check.png",
     css: ["/assets/lab.css"], js: ["/assets/turnstile.js", "/assets/lab.js"],

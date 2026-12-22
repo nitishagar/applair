@@ -49,7 +49,7 @@
 .hero-copy nav a:hover::after, .hero-copy nav a:focus-visible::after { transform: scaleX(1); }
 
 .copy {
-  align-self: stretch; margin-top: auto; padding: 0 var(--pad) clamp(36px, 6vh, 72px);
+  align-self: stretch; margin-top: auto; padding: 0 var(--pad) clamp(46px, 6.4vh, 72px);
   z-index: 2; pointer-events: none; max-width: 1400px;
 }
 .copy a { pointer-events: auto; }
@@ -100,7 +100,7 @@
 }
 
 .page {
-  inset: 0; --z: 0px; background: var(--paper); border-radius: 22px; --fy: 260px; --frx: 38deg;
+  left: 0; top: 0; width: 640px; height: 720px; --z: 0px; background: var(--paper); border-radius: 22px; --fy: 260px; --frx: 38deg;
   box-shadow: 0 2px 0 #ecdcc4, -18px 34px 54px -26px #7a4a0077;
 }
 .top {
@@ -326,7 +326,7 @@
   .cap, .cap.on { width: 88vw; font-size: clamp(44px, 14vw, 84px); }
   .cap { transform: translateY(30px); }
   .cap.on { transform: none; }
-  .shop { left: calc(50% - 320px); top: -70px; transform: rotateX(14deg) rotateY(-20deg) rotateZ(5deg) scale(.45); }
+  .shop { left: calc(50% - 320px); top: -92px; transform: rotateX(14deg) rotateY(-20deg) rotateZ(5deg) scale(.45); }
   .stage { perspective: 1100px; perspective-origin: 50% 30%; }
   .hero-copy header { padding: 20px; }
   .hero-copy nav a:not(:last-child) { display: none; }
@@ -384,3 +384,6 @@
 /* Only what moves is promoted: the captions and the fades. */
 .cap { will-change: transform, opacity; }
 .blush, .hero-copy, .note { will-change: opacity; }
+
+/* The example-shop note sits below the button on phones, never under it. */
+@media (max-width: 900px) { .copy { padding-bottom: 44px; } }

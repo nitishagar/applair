@@ -4,13 +4,13 @@
 
 AppLair is Nitish Agarwal and Neha Agarwal, a two-person team in India. You talk to the people who do the work.
 
-## Nitish Agarwal, web and shops
+## Nitish Agarwal
 
-Nitish builds Shopify and WooCommerce features, AppLair's own shop apps and the tools on this site.
+**Web and shops**Nitish builds Shopify and WooCommerce features, AppLair's own shop apps and the tools on this site.
 
-## Neha Agarwal, mobile apps
+## Neha Agarwal
 
-Neha leads our mobile work and builds the apps for both iOS and Android.
+**Mobile apps**Neha leads our mobile work and builds the apps for both iOS and Android.
 
 ## How to reach us
 

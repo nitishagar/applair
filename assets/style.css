@@ -611,9 +611,9 @@ a.card .more { display: inline-block; margin-top: 14px; font-weight: 650; color:
 @media (max-width: 900px) { .hours { grid-template-columns: repeat(4, 1fr); gap: 12px; max-width: 340px; } }
 
 /* ─── The rest of the site, after the film ──────────────────── */
-.more { background: var(--field); padding: clamp(56px, 8vw, 110px) var(--pad); }
+section.more { background: var(--field); padding: clamp(56px, 8vw, 110px) var(--pad); }
 .more-grid { display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(28px, 5vw, 72px); }
-.more h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); margin-bottom: .7em; }
+section.more h2 { font-size: clamp(1.8rem, 3vw, 2.6rem); margin-bottom: .7em; }
 .more-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
 .more-list li a {
   display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; gap: 2px 14px;
@@ -643,3 +643,34 @@ a.card .more { display: inline-block; margin-top: 14px; font-weight: 650; color:
 }
 
 .doc a { overflow-wrap: anywhere; }
+
+/* ── Agencies and About: big type, few words ──────────────────────── */
+.a-row { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(20px, 5vw, 80px); max-width: var(--maxw); margin: 0 auto; align-items: start; }
+.a-band { padding: clamp(64px, 11vw, 150px) var(--pad); }
+.a-band h2 { font-size: clamp(2.7rem, 6vw, 5.6rem); line-height: .9; letter-spacing: -.055em; margin: 0; text-wrap: balance; }
+.a-band p { font-size: clamp(1.15rem, 1.5vw, 1.4rem); line-height: 1.42; max-width: 34em; }
+.a-band.is-blush { background: var(--blush); }
+.a-band.is-plum { background: var(--deep); color: var(--cream); }
+.a-band.is-white { background: var(--paper); }
+.a-band.is-plum p { color: var(--cream); }
+.a-list { list-style: none; margin: 0; padding: 0; }
+.a-list li { font-size: clamp(1.5rem, 2.6vw, 2.35rem); font-weight: 620; letter-spacing: -.035em; line-height: 1.08; padding: .62em 0; border-top: 2px solid currentColor; }
+.a-list li:last-child { border-bottom: 2px solid currentColor; }
+.agencies .hero-head { grid-template-columns: 1fr; gap: 26px; }
+.agencies .hero h1 { font-size: clamp(3.1rem, min(9vw, 17vh), 9rem); line-height: .87; letter-spacing: -.062em; max-width: 11ch; }
+.agencies .hero-side { max-width: 38em; }
+.people { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(16px, 2vw, 28px); max-width: none !important; margin: clamp(30px, 5vw, 64px) 0; }
+.person { border-radius: 28px; padding: clamp(24px, 3vw, 44px); min-height: clamp(260px, 32vw, 440px); display: flex; flex-direction: column; justify-content: space-between; gap: 40px; background: var(--blush); }
+.person + .person { background: var(--deep); color: var(--cream); }
+.person h2 { font-size: clamp(2.4rem, 4.8vw, 4.6rem); line-height: .9; letter-spacing: -.055em; margin: 0; }
+.person p { font-size: clamp(1.1rem, 1.35vw, 1.3rem); line-height: 1.4; margin: 0; max-width: 26em; color: inherit; }
+.person strong { display: block; margin-bottom: 6px; }
+.doc.is-big h1 { font-size: clamp(3.1rem, 8.4vw, 8rem); line-height: .87; letter-spacing: -.062em; max-width: none; }
+.doc.is-big .lede { font-size: clamp(1.2rem, 1.6vw, 1.5rem); }
+.lab-form input[type="text"], .lab-form input[type="email"], .lab-form select, .lab-form textarea { border-radius: 14px; border-width: 2px; }
+.check-demo .lab-form input[type="text"] { font-size: clamp(1.3rem, 2.4vw, 2rem); padding: 18px 22px; min-width: 0; flex: 1 1 320px; }
+@media (max-width: 860px) { .a-row, .people { grid-template-columns: 1fr; } .person { min-height: 230px; } }
+.a-band.is-plum h2, .a-band.is-plum a, .person + .person h2 { color: var(--cream); }
+.doc .person h2 { margin: 0; padding: 0; border: 0; max-width: none; width: 100%; text-align: left; }
+.person { align-items: stretch; }
+.a-list + p { margin-top: 1.6em; }

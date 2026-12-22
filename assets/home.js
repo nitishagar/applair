@@ -52,8 +52,8 @@ import { unitPrice, perFlOz, euro, isRealDiscount } from "./shop-logic.js";
 
   function fitFor() {
     if (vw > 900) return Math.min((vw / 1440) * 0.9, vh < 780 ? (vh - 140) / 900 : (vh / 860) * 0.92);
-    if (vw < 380) return Math.min(vw / 1000, vh / 1600);
-    return Math.min(vw / 860, 0.5, vh / 1560);
+    if (vw < 380) return Math.min(vw / 1130, vh / 1750);
+    return Math.min(vw / 950, 0.5, vh / 1720);
   }
 
   function measure() {

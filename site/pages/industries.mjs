@@ -1,5 +1,5 @@
 import { OFFERS, SITE } from "../config.mjs";
-import { bookBtn, checkForm, capacityCard, hoursBottles, orgRef } from "../parts.mjs";
+import { bookBtn, checkForm, hoursBottles, orgRef } from "../parts.mjs";
 import { crumbs, crumbsLd } from "../layout.mjs";
 
 const offer = (slug) => OFFERS.find((o) => o.slug === slug);
@@ -61,7 +61,6 @@ const agenciesPage = {
   <div class="wrap hero-inner">
     <div class="hero-head">
       <div>
-        <p class="eyebrow">For agencies</p>
         <h1>Eight hours a month, under your name.</h1>
       </div>
       <div class="hero-side">
@@ -76,51 +75,45 @@ const agenciesPage = {
   </div>
 </section>
 
-<section class="block">
-  <div class="wrap agency-grid">
-    <div class="agency-main">
-      <h2>What you get</h2>
-      <p class="lead">Eight hours is a month of small, exact shop work. It is not a storefront rebuild, and we tell you when a job is too big.</p>
-      <ul>
-        <li>A checkout fix, plus unit prices on the products that need them</li>
-        <li>A 30-day price-history audit, with the sale labels corrected</li>
-        <li>One app installed, configured and handed over in writing</li>
-        <li>An accessibility pass on one template, with the fixes listed</li>
-      </ul>
+<section class="a-band is-blush"><div class="a-row">
+  <h2>What you get.</h2>
+  <ul class="a-list">
+    <li>Checkout fixes and unit prices</li>
+    <li>Sale labels that match the 30-day history</li>
+    <li>Apps installed, configured and handed over</li>
+    <li>Accessibility fixes, one template at a time</li>
+  </ul>
+</div></section>
 
-      <h2>How it works</h2>
-      <ol class="steps">
-        <li><h3>A paid trial task first</h3><p>One small job, paid, so you see how we work and how we write it up.</p></li>
-        <li><h3>Then month to month</h3><p>Continue while there is work. Stop at the end of any month.</p></li>
-        <li><h3>Paid in advance</h3><p>The month's hours are paid before the work starts.</p></li>
-        <li><h3>Quoted first</h3><p>Contact us for a quote. No amounts are published, and no work starts before you agree the quote.</p></li>
-      </ol>
-
-      <h2>Who does the work</h2>
-      <p>A two-person team in India. There is no account manager: the person who does your work also writes your update. You get the same people each month, working asynchronously around your time zone.</p>
-      <p>Your client sees nothing of us. Your name goes on the work and your address goes on the email, and we do not contact your client unless you ask.</p>
-
-      <h2>The free EU shop check</h2>
-      <p>Paste a client's store address. The check reads public pages and answers <strong>found</strong>, <strong>not found</strong> or <strong>could not tell</strong>. The third answer matters: a page behind JavaScript or a bot wall is never reported as a clean pass.</p>
-      ${checkForm("agency-url", { label: "Client's shop address", button: "Open the shop check", mode: "shop", action: "/check/" })}
-
-      <h2>Start a conversation</h2>
-      <p>Bring one client shop. We will tell you what we would fix first, or that you do not need us.</p>
-      <div class="work-cta">
-        ${bookBtn()}
-        <a class="btn btn-ghost" href="/check/">Check a shop first</a>
-      </div>
-    </div>
-    <aside class="agency-rail">
-      ${capacityCard()}
-      <div class="rail-card">
-        <p class="rail-h">Start here</p>
-        <p>Run the check on one store, then a paid trial task if the fixes need building.</p>
-        <p><a href="/book/" data-ev="book_click">Book a free 30-minute call →</a></p>
-      </div>
-    </aside>
+<section class="a-band is-white"><div class="a-row">
+  <h2>How it works.</h2>
+  <div>
+    <ol class="a-list">
+      <li>We agree a quote first</li>
+      <li>One small paid trial task</li>
+      <li>Then month to month, paid in advance</li>
+    </ol>
+    <p>One task at a time, with written updates. We reply to a new task within two working days. Emergency cover is not included, and you can stop at the end of any month.</p>
   </div>
-</section>
+</div></section>
+
+<section class="a-band is-plum"><div class="a-row">
+  <h2>Your client only sees you.</h2>
+  <div>
+    <p>A two-person team in India. There is no account manager: the person who does your work also writes your update.</p>
+    <p>Your name goes on the work. We do not contact your client unless you ask.</p>
+    <p><a href="/about/">Meet the two of us</a></p>
+  </div>
+</div></section>
+
+<section class="a-band"><div class="a-row">
+  <h2>Start with a client's shop.</h2>
+  <div>
+    <p>Paste the address. The free EU shop check answers <strong>found</strong>, <strong>not found</strong> or <strong>could not tell</strong>. If it can't read a page, it says so.</p>
+    ${checkForm("agency-url", { label: "Client's shop address", button: "Check it", mode: "shop", action: "/check/" })}
+    <p>${bookBtn()}</p>
+  </div>
+</div></section>
 </main>`,
 };
 
