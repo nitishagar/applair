@@ -150,7 +150,7 @@ test("/check/ has its own head, runs the shop check and is linked from home", ()
 test("CSP allows Cloudflare Web Analytics and never unsafe-inline", () => {
   const headers = readFileSync("_headers", "utf8");
   const csp = headers.split("\n").filter((l) => /^\s*Content-Security-Policy:/.test(l)).map((l) => l.split(":").slice(1).join(":"));
-  assert.equal(csp.length, 3, "expected CSP on /*, /lab/* and /book/*");
+  assert.equal(csp.length, 4, "expected CSP on /*, /lab/*, /book/* and /check/*");
   for (const line of csp) {
     assert.match(line, /script-src 'self' https:\/\/static\.cloudflareinsights\.com/);
     assert.match(line, /connect-src 'self' https:\/\/cloudflareinsights\.com/);
