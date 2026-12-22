@@ -150,7 +150,7 @@ test("/check/ has its own head, runs the shop check and is linked from home", ()
 test("CSP allows Cloudflare Web Analytics and never unsafe-inline", () => {
   const headers = readFileSync("_headers", "utf8");
   const csp = headers.split("\n").filter((l) => /^\s*Content-Security-Policy:/.test(l)).map((l) => l.split(":").slice(1).join(":"));
-  assert.equal(csp.length, 3, "expected CSP on /*, /lab/* and /book/*");
+  assert.equal(csp.length, 4, "expected CSP on /*, /lab/*, /book/* and /check/*");
   for (const line of csp) {
     assert.match(line, /script-src 'self' https:\/\/static\.cloudflareinsights\.com/);
     assert.match(line, /connect-src 'self' https:\/\/cloudflareinsights\.com/);
@@ -189,4 +189,17 @@ test("every blog post is linked from the Lab", () => {
   const posts = files.filter((f) => /^blog\/.+\/index\.html$/.test(f));
   assert.equal(posts.length, 4);
   for (const f of posts) assert.ok(lab.includes(`href="/${f.replace("index.html", "")}"`), f);
+});
+
+test("every page with a protected form is allowed to load Turnstile", () => {
+  // Without this rule the browser blocks the human check and the form fails for everyone.
+  const headers = readFileSync("_headers", "utf8");
+  const pages = [...html].filter(([, h]) => h.includes("/assets/turnstile.js")).map(([f]) => f);
+  assert.ok(pages.includes("check/index.html"));
+  for (const f of pages) {
+    const rule = headers.split(`\n/${f.replace("index.html", "*")}\n`)[1]?.split(/\n(?=\S|\n)/)[0] || "";
+    assert.match(rule, /! Content-Security-Policy\n/, f);
+    assert.match(rule, /script-src [^;]*https:\/\/challenges\.cloudflare\.com/, f);
+    assert.match(rule, /frame-src https:\/\/challenges\.cloudflare\.com/, f);
+  }
 });
