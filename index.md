@@ -1,20 +1,19 @@
 <!-- Markdown copy of https://applair.in/ -->
 
-## Consulting for online shops.
+## What we do.
 
-- Find
-- Plan
-- Fix
+- [Websites Fast, and easy to find](https://applair.in/services/ai-ready-websites/)
+- [Mobile apps iOS and Android](https://applair.in/services/mobile-app-development/)
+- [Online shops Shopify and WooCommerce](https://applair.in/services/shopify-app-development/)
+- [Business applications Replace the spreadsheet](https://applair.in/services/business-applications/)
+- [Data platforms One dashboard people use](https://applair.in/services/data-platforms/)
+- [AI assistants Answers from your documents](https://applair.in/services/ai-applications/)
+- [AI agents A person approves](https://applair.in/services/agentic-workflows/)
+- [Agency support Extra hands for client work](https://applair.in/consulting/#agencies)
 
-## Check your shop.
+## Tell us what's not working.
 
-## Five ways we help
-
-- [01AI-ready websitessite tune-up](https://applair.in/services/ai-ready-websites/)
-- [02Business applicationsone-workflow app](https://applair.in/services/business-applications/)
-- [03Data platformsdata health check and dashboard](https://applair.in/services/data-platforms/)
-- [04AI-enabled applicationsan assistant over your documents](https://applair.in/services/ai-applications/)
-- [05Agentic workflowsone workflow with an approval step](https://applair.in/services/agentic-workflows/)
+Have a shop? Check it, free.
 
 ## Work you can look at
 
@@ -23,13 +22,6 @@
 - [COD RulebookWooCommerce cash on delivery](https://applair.in/work/cod-rulebook/)
 - [Uro-CareUrologist, Ghaziabad and Noida](https://applair.in/work/uro-care/)
 - [SK HealthFamily clinic, Ghaziabad](https://applair.in/work/sk-health/)
-
-Looking for a specific platform?
-
-- [Website development](https://applair.in/services/website-development/)
-- [Mobile app development](https://applair.in/services/mobile-app-development/)
-- [Shopify app development](https://applair.in/services/shopify-app-development/)
-- [WooCommerce and WordPress](https://applair.in/services/woocommerce-development/)
 
 [projects@applair.in](mailto:projects@applair.in) · We reply within 24 hours.
 

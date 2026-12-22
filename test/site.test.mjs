@@ -3,7 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync, existsSync } from "node:fs";
 import { execFileSync } from "node:child_process";
-import { OFFERS } from "../site/config.mjs";
+import { OFFERS, SERVICES } from "../site/config.mjs";
 import { runAudit } from "../worker/audit.js";
 
 const files = execFileSync("git", ["ls-files", "-co", "--exclude-standard", "*.html"], { encoding: "utf8" }).split("\n").filter((f) => f && !f.startsWith("gym/") && existsSync(f));
@@ -66,26 +66,20 @@ test("no prices anywhere, and every offer asks for a quote", () => {
   }
   const home = html.get("index.html");
   const shown = home.match(example);
-  assert.ok(shown && shown.length === 1, "the example shop is marked once");
-  assert.match(shown[0], /€12\.50/);
-  assert.match(shown[0], /per 100 ml/);
-  assert.match(shown[0], /€14\.00/);
+  assert.ok(shown && shown.length, "the example shop is marked");
+  const demo = shown.join("\n");
+  assert.match(demo, /€12\.50/);
+  assert.match(demo, /per 100 ml/);
+  assert.match(demo, /€14\.00/);
   for (const o of OFFERS) assert.match(html.get(`services/${o.slug}/index.html`), /Contact us for a quote/);
 });
 
-test("the consulting page links to the EU shop check and the booking page, with no prices", () => {
+test("the consulting page lists the services and links to the booking page, with no prices", () => {
   const h = html.get("consulting/index.html");
   assert.ok(h, "consulting/index.html is built");
-  assert.match(h, /href="\/check\/"/);
   assert.doesNotMatch(h, /UK agencies/i, "agencies are addressed in general");
   assert.match(h, /href="\/book\//);
-  const form = h.match(/<form class="check-form"[\s\S]*?<\/form>/);
-  assert.ok(form, "the consulting page has the shop-check form");
-  assert.match(form[0], /action="\/check\/"/);
-  assert.match(form[0], /method="get"/);
-  assert.match(form[0], /Shop address/);
-  assert.match(form[0], /name="url"/);
-  assert.match(form[0], /name="mode" value="shop"/);
+  assert.doesNotMatch(h, /<form class="check-form"/, "the shop form has left the consulting page");
   assert.ok(!/\$\s?\d|priceRange|priceSpecification/.test(h), "no price on the consulting page");
   assert.doesNotMatch(h, /[\w.+-]+@(?!applair\.in)[\w-]+\.[\w.]+/, "no personal contact");
   assert.doesNotMatch(h, /\+\d[\d\s().-]{8,}/, "no phone number");
@@ -93,6 +87,14 @@ test("the consulting page links to the EU shop check and the booking page, with 
   assert.doesNotMatch(h, /\bteam of \d+|\b\d+ (people|engineers|developers)\b/i, "no team-size claim");
   assert.doesNotMatch(h, /\b(personalize|organize|optimize|recognize|analyze|labeled)\b/i, "UK spelling");
   assert.doesNotMatch(h, /Most scanners/i, "no claim about other tools");
+});
+
+test("home and /consulting/ list all eight services in order, agency support last", () => {
+  const rows = (h) => [...h.matchAll(/<span class="svc-t">([^<]+)<\/span>/g)].map((m) => m[1]);
+  const want = SERVICES.map((s) => s.title);
+  assert.equal(want.length, 8);
+  assert.equal(want.at(-1), "Agency support");
+  for (const f of ["index.html", "consulting/index.html"]) assert.deepEqual(rows(html.get(f)), want, f);
 });
 
 test("AppLair is a consulting firm that also works with agencies, never a hidden one", () => {
@@ -130,7 +132,7 @@ test("/about/ names the two people the owner approved, and nothing more", () => 
   assert.doesNotMatch(h, /years of experience|past employer|client names/i);
 });
 
-test("/check/ has its own head, runs the shop check and is linked from home and consulting", () => {
+test("/check/ has its own head, runs the shop check and is linked from home", () => {
   const h = html.get("check/index.html");
   assert.ok(h, "check/index.html is built");
   assert.match(h, /<title>Check your shop, free \| AppLair<\/title>/);
@@ -141,7 +143,7 @@ test("/check/ has its own head, runs the shop check and is linked from home and 
   assert.match(h, /id="audit-mode" hidden><option value="shop"/);
   assert.match(h, /src="\/assets\/lab\.js\?v=\d+"/);
   assert.match(html.get("index.html"), /action="\/check\/"/);
-  assert.match(html.get("consulting/index.html"), /action="\/check\/"/);
+  assert.doesNotMatch(html.get("consulting/index.html"), /action="\/check\/"/, "the shop form has left the consulting page");
   assert.match(readFileSync("assets/lab.js", "utf8"), /params\.get\("mode"\) === "shop"/, "/lab/?mode=shop still works");
 });
 

@@ -2,15 +2,15 @@
 export const SECTIONS = [
  {
   "url": "/",
-  "page": "AppLair: online shops, beautifully finished",
-  "heading": "Five ways we help",
-  "text": "01AI-ready websitessite tune-up. 02Business applicationsone-workflow app. 03Data platformsdata health check and dashboard. 04AI-enabled applicationsan assistant over your documents. 05Agentic workflowsone workflow with an approval step"
+  "page": "AppLair: consulting, beautifully built",
+  "heading": "What we do.",
+  "text": "Websites Fast, and easy to find. Mobile apps iOS and Android. Online shops Shopify and WooCommerce. Business applications Replace the spreadsheet. Data platforms One dashboard people use. AI assistants Answers from your documents. AI agents A person approves. Agency support Extra hands for client work"
  },
  {
   "url": "/",
-  "page": "AppLair: online shops, beautifully finished",
+  "page": "AppLair: consulting, beautifully built",
   "heading": "Work you can look at",
-  "text": "DualUnitShopify unit prices. PriceAnchor30-day price history. COD RulebookWooCommerce cash on delivery. Uro-CareUrologist, Ghaziabad and Noida. SK HealthFamily clinic, Ghaziabad. Looking for a specific platform? Website development. Mobile app development. Shopify app development. WooCommerce and WordPress. projects@applair.in · We reply within 24 hours."
+  "text": "DualUnitShopify unit prices. PriceAnchor30-day price history. COD RulebookWooCommerce cash on delivery. Uro-CareUrologist, Ghaziabad and Noida. SK HealthFamily clinic, Ghaziabad. projects@applair.in · We reply within 24 hours."
  },
  {
   "url": "/services/ai-ready-websites/",
@@ -165,32 +165,32 @@ export const SECTIONS = [
  {
   "url": "/consulting/",
   "page": "Consulting",
-  "heading": "Consulting for online shops.",
-  "text": "We find what's wrong with your shop, help you decide what to fix first, and build the fix. Find. Plan. Fix"
+  "heading": "We find it, plan it and fix it.",
+  "text": "Bring us a website, an app, a shop, a spreadsheet or a process that isn't working. We look at it with you, agree what to do first, and build it. Find. Plan. Fix"
  },
  {
   "url": "/consulting/",
   "page": "Consulting",
-  "heading": "What we fix.",
-  "text": "Checkout problems and unit prices. Sale labels that match the 30-day history. Apps installed, configured and handed over. Accessibility, one template at a time"
+  "heading": "What we do.",
+  "text": "Websites Fast, and easy to find. Mobile apps iOS and Android. Online shops Shopify and WooCommerce : WooCommerce development. Business applications Replace the spreadsheet. Data platforms One dashboard people use. AI assistants Answers from your documents. AI agents A person approves. Agency support Extra hands for client work"
  },
  {
   "url": "/consulting/",
   "page": "Consulting",
   "heading": "How it works.",
-  "text": "A free call about your shop. A quote you agree first. One task at a time, with written updates. You talk to the people who do the work. Emergency cover is not included. Meet the two of us"
+  "text": "A free call about the problem. A quote you agree first. One task at a time, with written updates. You talk to the people who do the work. Emergency cover is not included. Meet the two of us"
  },
  {
   "url": "/consulting/",
   "page": "Consulting",
   "heading": "We work with agencies too.",
-  "text": "If a client's shop needs Shopify or WooCommerce work, bring us in. We agree the work with you, and we do not contact your client unless you ask. We are a two-person team in India, with no account manager in between."
+  "text": "If a client needs a website, an app, shop work or AI, bring us in. We agree the work with you, and we do not contact your client unless you ask. We are a two-person team in India, with no account manager in between."
  },
  {
   "url": "/consulting/",
   "page": "Consulting",
-  "heading": "Start with your shop.",
-  "text": "Paste the address. The free EU shop check answers found, not found or could not tell. If it can't read a page, it says so. Book a free 30-minute call"
+  "heading": "Tell us what's not working.",
+  "text": "Bring the problem on a free call. If we are not the right fit, we will say so. Book a free 30-minute call"
  },
  {
   "url": "/for/clinics/",
@@ -322,7 +322,7 @@ export const SECTIONS = [
   "url": "/book/",
   "page": "Book a free 30-minute call",
   "heading": "Before you book",
-  "text": "Running the free website check first gives us both something concrete to talk about. You can also look through the five offers."
+  "text": "Running the free website check first gives us both something concrete to talk about. You can also look through our services."
  },
  {
   "url": "/trust/",

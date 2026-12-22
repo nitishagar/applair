@@ -4,7 +4,7 @@
 
 export const SITE = "https://applair.in";
 export const UPDATED = "2026-12-22"; // lastmod for generated pages; bump when copy changes
-export const ASSET_V = "14"; // bump when style.css, main.js, lab.css or lab.js change
+export const ASSET_V = "15"; // bump when style.css, main.js, lab.css or lab.js change
 
 export const EMAIL = "projects@applair.in";
 
@@ -65,6 +65,23 @@ export const OFFERS = [
     time: "4–10 weeks", firstName: "One workflow with an approval step",
     demo: { href: "/lab/#agent-demo", label: "Run the inbox agent" },
   },
+];
+
+// What we do, in the owner's order: consulting first, agency support last.
+// Home and /consulting/ both read this list, so they can never disagree.
+export const SERVICES = [
+  { title: "Websites", desc: "Fast, and easy to find", href: "/services/ai-ready-websites/" },
+  { title: "Mobile apps", desc: "iOS and Android", href: "/services/mobile-app-development/" },
+  {
+    title: "Online shops", desc: "Shopify and WooCommerce", href: "/services/shopify-app-development/",
+    // /consulting/ also links the WooCommerce page; home keeps one link per row.
+    also: { href: "/services/woocommerce-development/", label: "WooCommerce development", place: "consulting" },
+  },
+  { title: "Business applications", desc: "Replace the spreadsheet", href: "/services/business-applications/" },
+  { title: "Data platforms", desc: "One dashboard people use", href: "/services/data-platforms/" },
+  { title: "AI assistants", desc: "Answers from your documents", href: "/services/ai-applications/" },
+  { title: "AI agents", desc: "A person approves", href: "/services/agentic-workflows/" },
+  { title: "Agency support", desc: "Extra hands for client work", href: "/consulting/#agencies" },
 ];
 
 export const QUOTE = "Contact us for a quote";

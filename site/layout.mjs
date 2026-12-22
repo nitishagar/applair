@@ -11,9 +11,10 @@ export const header = () => `<header class="nav">
       <span>AppLair</span>
     </a>
     <nav class="nav-links" aria-label="Primary">
-      <a href="/lab/">Lab</a>
+      <a href="/#services" class="hide-xxs">Services</a>
       <a href="/consulting/">Consulting</a>
       <a href="/about/" class="hide-sm">About</a>
+      <a href="/lab/" class="hide-xs">Lab</a>
       <a class="nav-cta" href="/book/" data-ev="book_click">Book a call</a>
     </nav>
   </div>

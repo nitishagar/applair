@@ -1,12 +1,12 @@
 import { OFFERS, SITE, EMAIL, booking } from "../config.mjs";
-import { offerLd, personLd, firstStep, pourSteps, waBtn } from "../parts.mjs";
+import { offerLd, personLd, serviceRows, waBtn } from "../parts.mjs";
 import { esc } from "../layout.mjs";
 
-const desc = "Consulting and development for Shopify and WooCommerce shops, from the studio behind DualUnit, PriceAnchor and COD Rulebook.";
+const desc = "Consulting and development for websites, mobile apps, online shops, business applications, data and AI, from a two-person team.";
 
 export default {
   path: "/", md: true, bare: true,
-  title: "AppLair: online shops, beautifully finished",
+  title: "AppLair: consulting, beautifully built",
   description: desc,
   headJs: ["/assets/js-class.js"],
   css: ["/assets/home.min.css"],
@@ -192,19 +192,32 @@ export default {
   <div class="hero-copy">
     <header>
       <a class="mark" href="#main"><i aria-hidden="true"></i>AppLair</a>
-      <nav aria-label="Primary"><a href="/consulting/">Consulting</a><a href="/#work">Work</a><a href="/book/">Book a call</a></nav>
+      <nav aria-label="Primary"><a href="/#services">Services</a><a href="/#work">Work</a><a href="/about/">About</a><a href="/book/">Book a call</a></nav>
     </header>
     <div class="copy">
-      <h1 id="hero-title" aria-label="Online shops, beautifully finished."><span>Online shops,</span><span>beautifully</span><span>finished.</span></h1>
-      <p class="sub">Consulting and development for Shopify and WooCommerce shops, from a team of two.</p>
-      <a class="go" href="#check">Check a shop, free <svg viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M0 7h18M12 1l6 6-6 6"/></svg></a>
+      <h1 id="hero-title" aria-label="Consulting, beautifully built."><span>Consulting,</span><span>beautifully</span><span>built.</span></h1>
+      <p class="sub">Websites, apps, online shops, data and AI. A team of two that finds the problem, plans the fix and builds it.</p>
+      <a class="go" href="#services">See our services <svg viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M0 7h18M12 1l6 6-6 6"/></svg></a>
     </div>
+  </div>
+</section>
+<!-- example-shop:end -->
+
+<!-- ── Services ───────────────────────────────────────────────────── -->
+<section class="svc-band" id="services" aria-labelledby="services-title">
+  <div class="section-inner">
+    <div class="svc-head" id="offers">
+      <h2 id="services-title">What we do.</h2>
+    </div>
+    ${serviceRows()}
   </div>
 </section>
 
 <!-- ── Scene 3a: DualUnit, the fill level ─────────────────────────── -->
+<!-- example-shop:start -->
 <section class="toy-screen toy-screen-unit" id="toyDualUnit">
   <div class="toy-stage">
+    <p class="toys-line">Two apps we built.</p>
     <div class="toy-head">
       <a class="app-link" href="/work/dualunit/">DualUnit</a>
       <span class="toy-tip" id="fillTip">Drag the level</span>
@@ -272,53 +285,37 @@ export default {
 
 <!-- example-shop:end -->
 
-<!-- ── Scene 4: consulting ───────────────────────────────────────── -->
-<section class="agency" id="consulting">
-  <h2 class="agency-line">Consulting for online shops.</h2>
-  ${pourSteps()}
-  <a class="go agency-go" href="/consulting/">How we work <svg viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M0 7h18M12 1l6 6-6 6"/></svg></a>
-</section>
-
 <!-- ── Scene 5: close ─────────────────────────────────────────────── -->
 <section class="close" id="check">
-  <h2>Check your shop.</h2>
-  <form class="big-check" action="/check/" method="get">
-    <input type="hidden" name="mode" value="shop">
-    <label class="sr-only" for="shop-url">Shop address</label>
-    <input id="shop-url" name="url" type="text" inputmode="url" autocomplete="url" placeholder="your-shop.com" maxlength="300" required>
-    <button type="submit">Check it</button>
-  </form>
+  <h2>Tell us what's not working.</h2>
+  <div class="close-cta">
+    <a class="btn btn-primary" href="/book/" data-ev="book_click">Book a free 30-minute call</a>
+    ${waBtn()}
+  </div>
+  <div class="close-check">
+    <p class="close-check-h">Have a shop? Check it, free.</p>
+    <form class="big-check" action="/check/" method="get">
+      <input type="hidden" name="mode" value="shop">
+      <label class="sr-only" for="shop-url">Shop address</label>
+      <input id="shop-url" name="url" type="text" inputmode="url" autocomplete="url" placeholder="your-shop.com" maxlength="300" required>
+      <button type="submit">Check it</button>
+    </form>
+  </div>
 </section>
 
 <section class="more" id="more">
   <div class="section-inner">
-    <div class="more-grid" id="offers">
-      <div>
-        <h2>Five ways we help</h2>
-        <ol class="more-list">
-${OFFERS.map((o, i) => `          <li><a href="/services/${o.slug}/"><span class="n">${String(i + 1).padStart(2, "0")}</span><span class="t">${o.name}</span><span class="d">${firstStep(o)}</span></a></li>`).join("\n")}
-        </ol>
-      </div>
-      <div id="work">
-        <h2>Work you can look at</h2>
-        <ul class="more-list plain">
-          <li><a href="/work/dualunit/"><span class="t">DualUnit</span><span class="d">Shopify unit prices</span></a></li>
-          <li><a href="/work/priceanchor/"><span class="t">PriceAnchor</span><span class="d">30-day price history</span></a></li>
-          <li><a href="/work/cod-rulebook/"><span class="t">COD Rulebook</span><span class="d">WooCommerce cash on delivery</span></a></li>
-          <li><a href="/work/uro-care/"><span class="t">Uro-Care</span><span class="d">Urologist, Ghaziabad and Noida</span></a></li>
-          <li><a href="/work/sk-health/"><span class="t">SK Health</span><span class="d">Family clinic, Ghaziabad</span></a></li>
-        </ul>
-      </div>
-    </div>
-    <div class="more-foot" id="services">
-      <p>Looking for a specific platform?</p>
-      <ul class="link-row">
-        <li><a href="/services/website-development/">Website development</a></li>
-        <li><a href="/services/mobile-app-development/">Mobile app development</a></li>
-        <li><a href="/services/shopify-app-development/">Shopify app development</a></li>
-        <li><a href="/services/woocommerce-development/">WooCommerce and WordPress</a></li>
+    <div id="work">
+      <h2>Work you can look at</h2>
+      <ul class="more-list plain">
+        <li><a href="/work/dualunit/"><span class="t">DualUnit</span><span class="d">Shopify unit prices</span></a></li>
+        <li><a href="/work/priceanchor/"><span class="t">PriceAnchor</span><span class="d">30-day price history</span></a></li>
+        <li><a href="/work/cod-rulebook/"><span class="t">COD Rulebook</span><span class="d">WooCommerce cash on delivery</span></a></li>
+        <li><a href="/work/uro-care/"><span class="t">Uro-Care</span><span class="d">Urologist, Ghaziabad and Noida</span></a></li>
+        <li><a href="/work/sk-health/"><span class="t">SK Health</span><span class="d">Family clinic, Ghaziabad</span></a></li>
       </ul>
-      <div class="cta-row"><a class="btn btn-primary" href="/book/" data-ev="book_click">Book a free 30-minute call</a>${waBtn()}</div>
+    </div>
+    <div class="more-foot">
       <p class="more-mail"><a href="mailto:${EMAIL}">${EMAIL}</a>${booking.replyPromise ? ` · ${esc(booking.replyPromise)}` : ""}</p>
     </div>
   </div>

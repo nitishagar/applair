@@ -1,6 +1,6 @@
 # AppLair
 
-> AppLair is a small software studio that builds websites, business apps, data dashboards, AI assistants and AI agents for small businesses. Every offer starts with one small step. Contact: projects@applair.in. Book a free 30-minute call: https://applair.in/book/
+> AppLair is a consulting firm that builds websites, mobile apps, online shops, business applications, data platforms and AI for small businesses. Every service starts with one small step. Contact: projects@applair.in. Book a free 30-minute call: https://applair.in/book/
 
 Contact us for a quote. Links below go to Markdown copies of each page. Remove `index.md` for the normal page.
 
@@ -9,11 +9,11 @@ Contact us for a quote. Links below go to Markdown copies of each page. Remove `
 - [AI Lab: six live demos you can try now](https://applair.in/lab/index.md): Check your website, find the problems in a spreadsheet, run an inbox agent, question an assistant and scan an AI agent's settings. Free, no sign-up.
 - [Check your shop, free](https://applair.in/check/index.md): the EU shop check on its own page.
 
-## The studio
+## The team
 
 - [Two people, no layers](https://applair.in/about/index.md): AppLair is Nitish Agarwal and Neha Agarwal, a two-person team in India.
 
-## Offers
+## Services
 
 - [AI-ready websites](https://applair.in/services/ai-ready-websites/index.md): A fast site that people, Google and AI assistants can all read, trust and book from. Full project: 1–2 weeks. First step: site tune-up. Contact us for a quote.
 - [Business applications](https://applair.in/services/business-applications/index.md): Booking, enquiry, stock or approval apps that replace the spreadsheet and the WhatsApp group. Full project: 3–6 weeks. First step: one-workflow app. Contact us for a quote.
@@ -23,7 +23,7 @@ Contact us for a quote. Links below go to Markdown copies of each page. Remove `
 
 ## Who we work with
 
-- [Consulting for Shopify and WooCommerce shops](https://applair.in/consulting/index.md): We find what's wrong with your online shop, help you decide what to fix first, and build the fix. Shopify and WooCommerce consulting for shops, and for agencies too.
+- [Consulting for websites, apps, shops, data and AI](https://applair.in/consulting/index.md): Bring us a website, an app, a shop, a spreadsheet or a process that isn't working. We find the problem, plan the fix and build it.
 - [Websites for doctors and clinics, in English and Hindi](https://applair.in/for/clinics/index.md): Clinic websites that patients can read in English or Hindi, with WhatsApp booking for each location. See two live clinic sites and check yours free.
 - [For Shopify brands selling in the EU and US](https://applair.in/for/shopify-brands/index.md): Sale prices and unit prices that follow EU and US rules, and one honest view of sales across channels. From the makers of PriceAnchor and DualUnit.
 - [For WooCommerce stores in India: fewer COD returns](https://applair.in/for/woocommerce-india/index.md): Control cash on delivery by pincode, cart value and customer history. From the makers of COD Rulebook, a free WooCommerce plugin.

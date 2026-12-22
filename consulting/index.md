@@ -1,23 +1,27 @@
 <!-- Markdown copy of https://applair.in/consulting/ -->
 
-# Consulting for online shops.
+# We find it, plan it and fix it.
 
-We find what's wrong with your shop, help you decide what to fix first, and build the fix.
+Bring us a website, an app, a shop, a spreadsheet or a process that isn't working. We look at it with you, agree what to do first, and build it.
 
 - Find
 - Plan
 - Fix
 
-## What we fix.
+## What we do.
 
-- Checkout problems and unit prices
-- Sale labels that match the 30-day history
-- Apps installed, configured and handed over
-- Accessibility, one template at a time
+- [Websites Fast, and easy to find](https://applair.in/services/ai-ready-websites/)
+- [Mobile apps iOS and Android](https://applair.in/services/mobile-app-development/)
+- [Online shops Shopify and WooCommerce](https://applair.in/services/shopify-app-development/) [WooCommerce development](https://applair.in/services/woocommerce-development/)
+- [Business applications Replace the spreadsheet](https://applair.in/services/business-applications/)
+- [Data platforms One dashboard people use](https://applair.in/services/data-platforms/)
+- [AI assistants Answers from your documents](https://applair.in/services/ai-applications/)
+- [AI agents A person approves](https://applair.in/services/agentic-workflows/)
+- [Agency support Extra hands for client work](https://applair.in/consulting/#agencies)
 
 ## How it works.
 
-- A free call about your shop
+- A free call about the problem
 - A quote you agree first
 - One task at a time, with written updates
 
@@ -27,13 +31,13 @@ You talk to the people who do the work. Emergency cover is not included.
 
 ## We work with agencies too.
 
-If a client's shop needs Shopify or WooCommerce work, bring us in. We agree the work with you, and we do not contact your client unless you ask.
+If a client needs a website, an app, shop work or AI, bring us in. We agree the work with you, and we do not contact your client unless you ask.
 
 We are a two-person team in India, with no account manager in between.
 
-## Start with your shop.
+## Tell us what's not working.
 
-Paste the address. The free EU shop check answers **found**, **not found** or **could not tell**. If it can't read a page, it says so.
+Bring the problem on a free call. If we are not the right fit, we will say so.
 
 [Book a free 30-minute call](https://applair.in/book/)
 

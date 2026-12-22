@@ -1,6 +1,21 @@
 // Blocks used on more than one page.
-import { OFFERS, QUOTE, SITE, booking, founding, person } from "./config.mjs";
+import { OFFERS, QUOTE, SERVICES, SITE, booking, founding, person } from "./config.mjs";
 import { esc } from "./layout.mjs";
+
+/**
+ * The services, as full-width rows. Home and /consulting/ use the same
+ * component; `tone` follows the band it sits on and `place` decides whether
+ * a row's second link is shown.
+ */
+export const serviceRows = ({ tone = "dark", place = "home" } = {}) => `<ol class="svc-list svc-${tone}">
+${SERVICES.map((s) => `  <li class="svc">
+    <a class="svc-a" href="${s.href}">
+      <span class="svc-t">${s.title}</span>
+      <span class="svc-d">${s.desc}</span>
+    </a>${s.also && s.also.place === place ? `
+    <a class="svc-also" href="${s.also.href}">${s.also.label}</a>` : ""}
+  </li>`).join("\n")}
+</ol>`;
 
 export const bookBtn = (label = "Book a free 30-minute call →", cls = "btn-primary", q = "") => `<a class="btn ${cls}" href="/book/${q}" data-ev="book_click">${label}</a>`;
 
