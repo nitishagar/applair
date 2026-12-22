@@ -72,6 +72,11 @@ test("the agencies page links to the EU shop check and the booking page, with no
   assert.ok(!/\$\s?\d|priceRange|priceSpecification/.test(h), "no price on the agencies page");
   assert.doesNotMatch(h, /[\w.+-]+@(?!applair\.in)[\w-]+\.[\w.]+/, "no personal contact");
   assert.doesNotMatch(h, /\+\d[\d\s().-]{8,}/, "no phone number");
+  assert.doesNotMatch(h, /\bwithin \d+ (minutes?|hours?|days?)\b/i, "no reply-time promise");
+  assert.doesNotMatch(h, /\bteam of \d+|\b\d+ (people|engineers|developers)\b/i, "no team-size claim");
+  assert.doesNotMatch(h, /\b(personalize|organize|optimize|recognize|analyze|labeled)\b/i, "UK spelling");
+  assert.doesNotMatch(h, /Most scanners/i, "no claim about other tools");
+  assert.doesNotMatch(h, /book white-label hours/i, "no promise of hours at booking");
 });
 
 test("clients are shown as projects, never by a doctor's name", () => {

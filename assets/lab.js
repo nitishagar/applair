@@ -159,6 +159,20 @@
       auditOut.appendChild(box);
     });
 
+    if (r.observations && r.observations.length) {
+      r.observations.forEach((o) => {
+        const box = el("div", "audit-group lvl-later");
+        box.appendChild(el("h3", null, o.title + " (counts, not a verdict)"));
+        const ul = el("ul");
+        const li = el("li");
+        li.appendChild(el("span", "f-ev", o.evidence));
+        li.appendChild(el("span", "f-fix", "On " + o.page));
+        ul.appendChild(li);
+        box.appendChild(ul);
+        auditOut.appendChild(box);
+      });
+    }
+
     if (r.pages && r.pages.length) auditOut.appendChild(el("p", "audit-sub", "Pages read: " + r.pages.join(", ")));
 
     const o = el("div", "lab-offer");

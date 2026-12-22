@@ -325,7 +325,7 @@ export async function runShopCheck(rawUrl, { fetchImpl = fetch } = {}) {
   };
   // Try returns links until one gives a real answer: a dead first link must not
   // hide a working returns page later on the same page.
-  const returnsLinks = links.filter((l) => labelHit(l.href + " " + l.text, "returns"));
+  const returnsLinks = links.filter((l) => linkLabel(l, "returns", lang));
   let returnsLink = returnsLinks[0] || null;
   let returnsSub = null;
   for (const l of returnsLinks) {
@@ -358,9 +358,15 @@ export async function runShopCheck(rawUrl, { fetchImpl = fetch } = {}) {
   if (returnsSub && returnsSub.page && returnsSub.read.ok) withdrawalSources.push({ html: returnsSub.page.body || "", url: returnsSub.page.url.toString(), read: returnsSub.read });
   const withdrawalNote = "Not checked: the order status page, the account area and the confirmation email.";
   let wStatus, wEvidence, wPage = mainUrl;
-  const wHit = withdrawalSources.map((s) => ({ ...controlLabel(s.html, "withdrawal"), url: s.url })).find((m) => m.text);
+  const wHit = withdrawalSources.map((s) => ({ ...controlLabel(s.html, "withdrawal", lang), url: s.url })).find((m) => m.text);
   if (!mainRead.ok) { wStatus = "could not tell"; wEvidence = unreadable; }
-  else if (wHit) { wStatus = "found"; wPage = wHit.url; wEvidence = `Found a link or button: "${clip(wHit.text, 60)}"${wHit.href ? ` (${clip(wHit.href, 90)})` : ""}.`; }
+  else if (wHit) {
+    wStatus = "found"; wPage = wHit.url;
+    const policyish = /policy|policies|information|notice|terms|faq|right of|rights|belehrung|conditions|informazioni|condizioni|droit de|diritto di|derecho de|recht op|herroepingsrecht|widerrufsrecht|prawo|direito de|rétractation/i.test(`${wHit.text} ${wHit.href}`);
+    wEvidence = policyish
+      ? `Found a withdrawal information link: "${clip(wHit.text, 50)}". That is information; the function itself was not checked.`
+      : `Found a withdrawal control: "${clip(wHit.text, 50)}". Whether it works was not checked.`;
+  }
   else {
     const why = join([absenceReasons(scripts, langGap), returnsUnread]);
     wStatus = why ? "could not tell" : "not found";
@@ -372,24 +378,26 @@ export async function runShopCheck(rawUrl, { fetchImpl = fetch } = {}) {
   if (productSub && productSub.page && productSub.read.ok) priceSources.push({ html: productSub.page.body || "", url: productSub.page.url.toString(), read: productSub.read });
   const readable = priceSources.filter((s) => s.read.ok);
   const crossed = readable.find((s) => crossedPrice(s.html));
-  const stated = readable.find((s) => priorPriceHit(visibleText(s.html)));
+  // The statement has to be on the same page as the crossed-out price.
+  const both = readable.find((s) => crossedPrice(s.html) && priorPriceHit(visibleText(s.html)));
   let pStatus, pEvidence, pPage = mainUrl;
   if (!readable.length) { pStatus = "could not tell"; pEvidence = unreadable; }
-  else if (crossed && stated) {
-    pStatus = "found"; pPage = stated.url;
-    pEvidence = `A crossed-out price next to a 30-day statement: "${clip(snippetAround(visibleText(stated.html), priorPriceHit(visibleText(stated.html))), 100)}".`;
+  else if (both) {
+    pStatus = "found"; pPage = both.url;
+    pEvidence = `A crossed-out price next to a 30-day statement: "${clip(snippetAround(visibleText(both.html), priorPriceHit(visibleText(both.html))), 100)}".`;
   } else if (crossed) {
     const why = join([absenceReasons(appScripts(crossed.html), langGap), productUnread]);
     pStatus = why ? "could not tell" : "not found";
     pPage = crossed.url;
-    pEvidence = `A crossed-out price is shown, and no 30-day lowest-price statement matched in the raw HTML${why ? `: ${why}` : ", and the page loads no script that could add one"}.`;
+    pEvidence = `A crossed-out price is shown, and no 30-day lowest-price statement matched on the same page in the raw HTML${why ? `: ${why}` : ", and the page loads no script that could add one"}.`;
   } else { pStatus = "could not tell"; pEvidence = "No crossed-out price in the raw HTML, so there is nothing to judge."; }
 
   // Returns and withdrawal page.
   let rStatus, rEvidence, rPage = mainUrl;
   if (!mainRead.ok) { rStatus = "could not tell"; rEvidence = unreadable; }
   else if (!returnsLink) {
-    if (langGap) { rStatus = "could not tell"; rEvidence = `Looked for a returns link in the raw HTML; the page declares ${langGap}, which the check does not read.`; }
+    const why = absenceReasons(scripts, langGap);
+    if (why) { rStatus = "could not tell"; rEvidence = `Looked for a returns link in the raw HTML; ${why}.`; }
     else { rStatus = "not found"; rEvidence = "Looked for a returns, refund or withdrawal link in the raw HTML and found none."; }
   } else if (returnsSub && returnsSub.error) { rStatus = "could not tell"; rPage = returnsLink.url; rEvidence = `GET ${clip(returnsLink.url, 110)} → ${clip(returnsSub.error, 60)}`; }
   else if (!returnsSub || returnsSub.capped) { rStatus = "could not tell"; rPage = returnsLink.url; rEvidence = `The three-page limit was reached before ${clip(returnsLink.url, 100)} could be read.`; }
@@ -404,20 +412,16 @@ export async function runShopCheck(rawUrl, { fetchImpl = fetch } = {}) {
     rEvidence = `The returns link answers HTTP ${returnsSub.page.status}${returnsSub.read.ok ? "" : ` (${returnsSub.read.reason})`}.`;
   }
 
-  // Accessibility: counts of what was seen, never a verdict on a law.
-  let aStatus, aEvidence;
-  if (!mainRead.ok) { aStatus = "could not tell"; aEvidence = unreadable; }
-  else {
-    const s = accessibilitySignals(html);
-    aStatus = s.noAlt || s.unlabelled || s.noName || !s.lang || !s.viewport || s.h1 !== 1 ? "not found" : "found";
-    aEvidence = `Counted in the raw HTML: ${s.noAlt} of ${s.imgs} images without alt, ${s.unlabelled} of ${s.fields} form fields unlabelled, ${s.noName} of ${s.links} links without a name, lang ${s.lang ? "set" : "missing"}, viewport ${s.viewport ? "set" : "missing"}, ${s.h1} h1. This is not a test of the European Accessibility Act.`;
-  }
+  // Accessibility: counts of what was seen, as an observation. A single image
+  // without alt is not a verdict a three-valued check could honestly carry.
+  const accessibility = mainRead.ok ? accessibilityObservation(html, mainUrl) : {
+    id: "accessibility", title: "Accessibility signals we counted", evidence: unreadable, page: mainUrl, counts: null,
+  };
 
   const checks = [
-    check("withdrawal-function", "Withdrawal function easy to find", wStatus, wEvidence, wPage, withdrawalNote),
+    check("withdrawal-function", "Withdrawal link or wording visible", wStatus, wEvidence, wPage, withdrawalNote),
     check("prior-price", "Lowest price of the last 30 days next to a crossed-out price", pStatus, pEvidence, pPage),
     check("returns-page", "Returns and withdrawal page linked", rStatus, rEvidence, rPage),
-    check("accessibility", "Basic accessibility signals present", aStatus, aEvidence, mainUrl),
   ];
 
   return {
@@ -427,11 +431,12 @@ export async function runShopCheck(rawUrl, { fetchImpl = fetch } = {}) {
     ms: main.ms,
     mode: "shop",
     checks,
+    observations: [accessibility],
     pages,
     offer: {
       line: "shopify-app-development",
       text: checks.some((c) => c.status === "not found")
-        ? "Some of these EU selling duties are missing from the page. We build the fixes in Shopify and WooCommerce stores; the first step is a site tune-up."
+        ? "Some items could not be seen on the public pages and are worth a look by hand. We build the fixes in Shopify and WooCommerce stores; the first step is a site tune-up."
         : "These are the EU selling duties we watch in a shop. If you sell in the EU or US, a short call is the fastest way to see what applies to you.",
     },
   };
@@ -477,11 +482,35 @@ function langOf(html) {
   return m ? m[1].toLowerCase() : "";
 }
 
-/** The first label from `group` that appears in `text`, or "". */
-function labelHit(text, group) {
-  const t = String(text).toLowerCase();
-  for (const words of Object.values(LABELS[group])) for (const w of words) if (t.includes(w)) return w;
+/** The languages a page is read in: the one it declares, plus English. */
+const langsFor = (lang) => (LANGS.includes(lang) && lang !== "en" ? [lang, "en"] : ["en"]);
+const escapeRe = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+/** Whole word, Unicode-aware, so "resi" is not inside "president". */
+const hasWord = (text, word) => new RegExp(`(?<![\\p{L}\\p{N}])${escapeRe(word)}(?![\\p{L}\\p{N}])`, "iu").test(text);
+
+/** The first label from `group` in `text`, read only in the page's language and English. */
+function labelHit(text, group, lang = "") {
+  const words = LABELS[group];
+  for (const l of langsFor(lang)) for (const w of words[l] || []) if (hasWord(text, w)) return w;
   return "";
+}
+
+/** A URL's path segments, split on - _ / . , so /resi-e-rimborsi counts as "resi". */
+function pathLabel(href, group, lang) {
+  let path = String(href || "");
+  try { path = new URL(path, "https://x.example/").pathname; } catch { /* keep it as given */ }
+  for (const seg of path.split(/[-_/.]+/)) {
+    if (seg.length < 3 || /^\d+$/.test(seg)) continue;
+    const hit = labelHit(seg, group, lang);
+    if (hit) return hit;
+  }
+  return "";
+}
+
+/** A link's visible text, or failing that its path segments. */
+function linkLabel(link, group, lang) {
+  return labelHit(link.text, group, lang) || pathLabel(link.href, group, lang);
 }
 
 /** Same-origin links on the page, with their visible text. */
@@ -500,13 +529,13 @@ function discover(html, base) {
   return out;
 }
 
-/** The first link or button whose text, href or aria-label carries a label from `group`. */
-function controlLabel(html, group) {
+/** The first link or button whose text, aria-label or href carries a label from `group`. */
+function controlLabel(html, group, lang) {
   for (const m of String(html).matchAll(/<(a|button)\b([^>]*)>([\s\S]*?)<\/\1>/gi)) {
     const text = visibleText(m[3]);
     const href = (m[2].match(/\bhref=["']([^"']+)["']/i) || [])[1] || "";
     const aria = (m[2].match(/\baria-label=["']([^"']+)["']/i) || [])[1] || "";
-    if (labelHit(`${text} ${href} ${aria}`, group)) return { text: text || aria || href, href };
+    if (labelHit(`${text} ${aria}`, group, lang) || pathLabel(href, group, lang)) return { text: text || aria || href, href };
   }
   return { text: "", href: "" };
 }
@@ -532,8 +561,17 @@ function accessibilitySignals(html) {
   const h = String(html);
   const imgs = h.match(/<img\b[^>]*>/gi) || [];
   const noAlt = imgs.filter((t) => !/\balt=/i.test(t)).length;
-  const fields = (h.match(/<(input|select|textarea)\b[^>]*>/gi) || []).filter((t) => !/\btype=["']?(hidden|submit|button|reset|image)\b/i.test(t));
-  const unlabelled = fields.filter((t) => !isLabelled(h, t)).length;
+  const forIds = new Set([...h.matchAll(/<label\b[^>]*\bfor=["']([^"']+)["']/gi)].map((m) => m[1]));
+  // One pass: label depth tells whether a field is wrapped, so no per-field scan.
+  const fields = [];
+  let labelDepth = 0;
+  for (const m of h.matchAll(/<label\b|<\/label\s*>|<(input|select|textarea)\b[^>]*>/gi)) {
+    const tag = m[0];
+    if (/^<label\b/i.test(tag)) labelDepth++;
+    else if (/^<\/label/i.test(tag)) labelDepth = Math.max(0, labelDepth - 1);
+    else if (!/\btype=["']?(hidden|submit|button|reset|image)\b/i.test(tag)) fields.push({ tag, wrapped: labelDepth > 0 });
+  }
+  const unlabelled = fields.filter((f) => !isLabelled(f, forIds)).length;
   const anchors = [...h.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/gi)];
   const noName = anchors.filter((m) => !/\b(aria-label|aria-labelledby|title)=/i.test(m[1]) && !visibleText(m[2]) && !/<img\b[^>]*\balt=["'][^"']+["']/i.test(m[2])).length;
   return {
@@ -546,12 +584,23 @@ function accessibilitySignals(html) {
   };
 }
 
-function isLabelled(html, tag) {
+function isLabelled({ tag, wrapped }, forIds) {
   if (/\b(aria-label|aria-labelledby|title)=/i.test(tag)) return true;
+  if (wrapped) return true;
   const id = (tag.match(/\bid=["']([^"']+)["']/i) || [])[1];
-  if (id && new RegExp(`<label[^>]+for=["']${id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}["']`, "i").test(html)) return true;
-  const at = html.indexOf(tag);
-  return at >= 0 && html.lastIndexOf("<label", at) > html.lastIndexOf("</label>", at);
+  return !!id && forIds.has(id);
+}
+
+/** Accessibility as counts, with no verdict: `counts` is the data, `evidence` the sentence. */
+function accessibilityObservation(html, page) {
+  const s = accessibilitySignals(html);
+  return {
+    id: "accessibility",
+    title: "Accessibility signals we counted",
+    evidence: clip(`Counted in the raw HTML: ${s.noAlt} of ${s.imgs} images without alt, ${s.unlabelled} of ${s.fields} fields unlabelled, ${s.noName} of ${s.links} links without a name, lang ${s.lang ? "set" : "missing"}, viewport ${s.viewport ? "set" : "missing"}, ${s.h1} h1. A count, not a test of the European Accessibility Act.`),
+    page,
+    counts: { images: s.imgs, imagesWithoutAlt: s.noAlt, fields: s.fields, unlabelledFields: s.unlabelled, links: s.links, linksWithoutName: s.noName, lang: s.lang, viewport: s.viewport, h1: s.h1 },
+  };
 }
 
 function snippetAround(text, needle, width = 100) {

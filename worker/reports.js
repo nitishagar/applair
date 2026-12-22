@@ -88,11 +88,12 @@ function reportBody({ result: r, expiresAt }) {
 
 const STATUS_CLASS = { found: "lvl-ok", "not found": "lvl-next", "could not tell": "lvl-later" };
 
-// A shop report: the four three-valued checks, the pages read, and the same
+// A shop report: the three-valued checks, the counted signals, the pages read, and the same
 // noindex, expiring page as a general report.
 function shopBody(r, expiresAt) {
   const book = `/book/?site=${encodeURIComponent(r.url)}`;
   const groups = r.checks.map((c) => `<div class="audit-group ${STATUS_CLASS[c.status] || "lvl-later"}"><h2>${esc(c.title)}</h2><ul><li><span class="f-ev">${esc(c.evidence)}</span><span class="f-fix">On ${esc(c.page)}</span>${c.note ? `<span class="f-fix">${esc(c.note)}</span>` : ""}</li></ul></div>`).join("\n");
+  const counts = (r.observations || []).map((o) => `<div class="audit-group lvl-later"><h2>${esc(o.title)} (counts, not a verdict)</h2><ul><li><span class="f-ev">${esc(o.evidence)}</span><span class="f-fix">On ${esc(o.page)}</span></li></ul></div>`).join("\n");
   return `
 <main class="doc report">
   <p class="kicker">EU shop check</p>
@@ -103,6 +104,7 @@ function shopBody(r, expiresAt) {
   <p class="dim">These are observations from the public pages at the time of the check, not legal advice. Each check is found, not found or could not tell.</p>
   <div class="work-cta"><a class="btn btn-primary" href="${esc(book)}" data-ev="book_click">Talk through these results, free →</a><a class="btn btn-ghost" href="/lab/?mode=shop#site-check">Run it again</a></div>
   <div class="lab-out">${groups}
+  ${counts}
   <p class="audit-sub">Pages read: ${r.pages.map((p) => esc(p)).join(", ")}</p></div>
 </main>`;
 }

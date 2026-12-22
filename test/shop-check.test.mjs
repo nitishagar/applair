@@ -29,11 +29,15 @@ const goodSite = fakeSite({
   "/products/tee": html(`<html lang="en"><body><h1>The tee</h1><del>30</del> <span>24</span><p>Lowest price in the last 30 days: 24</p></body></html>`),
 });
 
-test("shop check: a compliant shop gets four found", async () => {
+test("shop check: a compliant shop gets three found checks and clean counts", async () => {
   const r = await runShopCheck("shop.example.com", { fetchImpl: goodSite });
   assert.equal(r.mode, "shop");
-  assert.deepEqual(r.checks.map((c) => c.id), ["withdrawal-function", "prior-price", "returns-page", "accessibility"]);
+  assert.deepEqual(r.checks.map((c) => c.id), ["withdrawal-function", "prior-price", "returns-page"]);
   for (const c of r.checks) assert.equal(c.status, "found", `${c.id}: ${c.evidence}`);
+  const a = r.observations.find((o) => o.id === "accessibility");
+  assert.equal(a.counts.imagesWithoutAlt, 0);
+  assert.equal(a.counts.unlabelledFields, 0);
+  assert.equal(a.counts.lang, true);
   assert.ok(r.pages.includes("https://shop.example.com/"));
   assert.ok(r.pages.includes("https://shop.example.com/returns"));
 });
@@ -50,7 +54,7 @@ test("shop check: a bare page is not found, and the price check cannot tell", as
   const r = await runShopCheck("shop.example.com", { fetchImpl: fakeSite({ "/": html(`<html lang="en"><body><h1>Shop</h1><p>Nothing much here.</p></body></html>`) }) });
   assert.equal(byId(r.checks, "withdrawal-function").status, "not found");
   assert.equal(byId(r.checks, "returns-page").status, "not found");
-  assert.equal(byId(r.checks, "accessibility").status, "not found");
+  assert.equal(r.observations.find((o) => o.id === "accessibility").counts.viewport, false);
   assert.equal(byId(r.checks, "prior-price").status, "could not tell");
 });
 
@@ -137,13 +141,13 @@ test("shop check: at most three pages are fetched per run", async () => {
 
 test("shop check: evidence is present, short, and every check names its page", async () => {
   const r = await runShopCheck("shop.example.com", { fetchImpl: goodSite });
-  for (const c of r.checks) {
+  for (const c of [...r.checks, ...r.observations]) {
     assert.equal(typeof c.evidence, "string");
     assert.ok(c.evidence.length > 0, c.id);
     assert.ok(c.evidence.length <= 200, `${c.id}: ${c.evidence.length} chars`);
     assert.match(c.page, /^https:\/\//, c.id);
-    assert.ok(STATUSES.includes(c.status), c.id);
   }
+  for (const c of r.checks) assert.ok(STATUSES.includes(c.status), c.id);
   assert.ok(Object.isFrozen(STATUSES));
   assert.throws(() => check("x", "X", "failed", "e", "https://a.example/"), /Unknown check status/);
 });
@@ -162,7 +166,9 @@ test("shop report: saved with four checks and a page list, noindex, and it expir
   const id = r.body.result.path.split("/").pop();
   assert.match(id, /^[2-9a-z]{12}$/);
   const saved = JSON.parse(env.DB.db.prepare("SELECT result FROM reports").get().result);
-  assert.equal(saved.checks.length, 4);
+  assert.equal(saved.checks.length, 3);
+  assert.equal(saved.observations.length, 1);
+  assert.equal(saved.observations[0].id, "accessibility");
   assert.ok(Array.isArray(saved.pages) && saved.pages.length >= 1);
   const page = await reportPage(env, id);
   const text = await page.text();
@@ -170,6 +176,7 @@ test("shop report: saved with four checks and a page list, noindex, and it expir
   assert.match(page.headers.get("x-robots-tag"), /noindex/);
   assert.ok(page.headers.get("content-security-policy"));
   assert.match(text, /not legal advice/);
+  assert.match(text, /Accessibility signals we counted/);
   assert.ok(text.includes("shop.example.com"), "the checked address is shown");
   env.DB.db.exec("UPDATE reports SET expires_at = 1");
   assert.equal((await reportPage(env, id)).status, 410);
@@ -240,4 +247,91 @@ test("shop check: a page with no lang cannot be called not found", async () => {
   const r = await runShopCheck("shop.example.com", { fetchImpl: fakeSite({ "/": html(`<html><body><h1>Shop</h1><p>${WORDS}</p></body></html>`) }) });
   assert.equal(byId(r.checks, "withdrawal-function").status, "could not tell");
   assert.equal(byId(r.checks, "returns-page").status, "could not tell");
+});
+
+// ---------- fix1: F1-F8 ----------
+test("F1: ordinary words are not returns labels", async () => {
+  const page = `<html lang="it"><head><meta name="viewport" content="width=device-width"></head><body><h1>Negozio</h1><p>${WORDS}</p><a href="/resources">Resources</a><a href="/residential">Residential</a><a href="/president">President</a><img src="/a.png" alt="a"><label for="q">Cerca</label><input id="q"></body></html>`;
+  const r = await runShopCheck("shop.example.com", { fetchImpl: fakeSite({ "/": html(page) }) });
+  const rp = byId(r.checks, "returns-page");
+  assert.equal(rp.status, "not found", rp.evidence);
+});
+
+test("F1: a real Italian returns link is found, by text or by path segment", async () => {
+  const page = (body) => `<html lang="it"><head><meta name="viewport" content="width=device-width"></head><body><h1>Negozio</h1><p>${WORDS}</p>${body}<img src="/a.png" alt="a"><label for="q">Cerca</label><input id="q"></body></html>`;
+  const site = fakeSite({
+    "/": html(page(`<a href="/resi-e-rimborsi">Resi e rimborsi</a>`)),
+    "/resi-e-rimborsi": html(`<html lang="it"><body><h1>Resi</h1></body></html>`),
+  });
+  assert.equal(byId((await runShopCheck("shop.example.com", { fetchImpl: site })).checks, "returns-page").status, "found");
+
+  const viaPath = fakeSite({
+    "/": html(page(`<a href="/resi-rimborsi">Aiuto</a>`)),
+    "/resi-rimborsi": html(`<html lang="it"><body><h1>Resi</h1></body></html>`),
+  });
+  assert.equal(byId((await runShopCheck("shop.example.com", { fetchImpl: viaPath })).checks, "returns-page").status, "found");
+});
+
+test("F2: the offer never says a duty is missing", async () => {
+  const r = await runShopCheck("shop.example.com", { fetchImpl: fakeSite({ "/": html(`<html lang="en"><body><h1>Shop</h1><p>${WORDS}</p></body></html>`) }) });
+  assert.ok(r.checks.some((c) => c.status === "not found"));
+  assert.doesNotMatch(r.offer.text, /missing|duties are|duty is/i);
+  assert.match(r.offer.text, /by hand/i);
+});
+
+test("F3: a withdrawal policy link is not reported as a working function", async () => {
+  const r = await runShopCheck("shop.example.com", { fetchImpl: fakeSite({ "/": html(`<html lang="en"><body><h1>Shop</h1><p>${WORDS}</p><a href="/withdrawal-policy">Withdrawal policy</a></body></html>`) }) });
+  const w = byId(r.checks, "withdrawal-function");
+  assert.equal(w.title, "Withdrawal link or wording visible");
+  assert.equal(w.status, "found");
+  assert.match(w.evidence, /policy|information/i);
+  assert.match(w.evidence, /not (checked|proof|prove|the function)/i);
+  assert.doesNotMatch(w.evidence, /function (exists|works)/i);
+});
+
+test("F3: an explicit withdraw control is described as a control", async () => {
+  const r = await runShopCheck("shop.example.com", { fetchImpl: fakeSite({ "/": html(`<html lang="en"><body><h1>Shop</h1><p>${WORDS}</p><button>Withdraw from contract</button></body></html>`) }) });
+  const w = byId(r.checks, "withdrawal-function");
+  assert.match(w.evidence, /control/i);
+  assert.match(w.evidence, /not (checked|proven|proof)/i);
+});
+
+test("F4: accessibility is a count, not a verdict", async () => {
+  const r = await runShopCheck("shop.example.com", { fetchImpl: fakeSite({ "/": html(`<html><body><h1>Shop</h1><p>${WORDS}</p><img src="/a.png"></body></html>`) }) });
+  assert.equal(r.checks.some((c) => c.id === "accessibility"), false);
+  const o = r.observations.find((x) => x.id === "accessibility");
+  assert.ok(o, "an accessibility observation");
+  assert.equal(o.status, undefined, "no three-valued verdict");
+  assert.equal(o.counts.imagesWithoutAlt, 1);
+  assert.equal(o.counts.h1, 1);
+  assert.match(o.evidence, /1 of 1 images without alt/);
+});
+
+test("F5: a page with scripts cannot say there is no returns link", async () => {
+  const page = `<html lang="en"><head><script src="/app.js"></script></head><body><h1>Shop</h1><p>${WORDS}</p></body></html>`;
+  const r = await runShopCheck("shop.example.com", { fetchImpl: fakeSite({ "/": html(page) }) });
+  const rp = byId(r.checks, "returns-page");
+  assert.equal(rp.status, "could not tell", rp.evidence);
+  assert.match(rp.evidence, /script/i);
+});
+
+test("F6: the 30-day statement must be on the same page as the crossed-out price", async () => {
+  const site = fakeSite({
+    "/": html(`<html lang="en"><head><meta name="viewport" content="width=device-width"></head><body><h1>Shop</h1><p>${WORDS}</p><del>30</del><span>24</span><a href="/products/a">A</a></body></html>`),
+    "/products/a": html(`<html lang="en"><body><h1>A</h1><p>Lowest price in the last 30 days: 24</p></body></html>`),
+  });
+  const r = await runShopCheck("shop.example.com", { fetchImpl: site });
+  const p = byId(r.checks, "prior-price");
+  assert.equal(p.status, "not found", p.evidence);
+});
+
+test("F7: a 1.4 MB page of many inputs stays fast", async () => {
+  const body = `<html lang="en"><body><h1>Shop</h1><p>${WORDS}</p>${Array.from({ length: 8000 }, (_, i) => `<input id="f${i}">`).join("")}<p>${"x ".repeat(650000)}</p></body></html>`;
+  assert.ok(body.length > 1_400_000 && body.length < 1_500_000, String(body.length));
+  const t0 = performance.now();
+  const r = await runShopCheck("shop.example.com", { fetchImpl: fakeSite({ "/": html(body) }) });
+  const ms = performance.now() - t0;
+  console.log(`#F7 1.4 MB page with 8000 inputs: ${ms.toFixed(0)} ms`);
+  assert.ok(ms < 1500, `${ms.toFixed(0)} ms`);
+  assert.equal(r.observations.find((o) => o.id === "accessibility").counts.fields, 8000);
 });
