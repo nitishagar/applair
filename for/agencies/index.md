@@ -52,7 +52,7 @@ One independent developer in India. There is no account manager and no bench: th
 
 ## The free EU shop check
 
-Paste a client's store address. The check reads public pages and answers **found**, **not found** or **could not tell** for each item. The third answer matters: a page behind JavaScript or a bot wall is never reported as a clean pass. It is free, needs no sign-up, and the result is only stored if you save it.
+Paste a client's store address. The check reads public pages and answers **found**, **not found** or **could not tell**, and counts accessibility signals. The third answer matters: a page behind JavaScript or a bot wall is never reported as a clean pass. It is free, needs no sign-up, and the result is only stored if you save it.
 
 You can also [open the EU shop check directly](https://applair.in/lab/?mode=shop#site-check).
 

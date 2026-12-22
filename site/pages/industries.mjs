@@ -116,7 +116,7 @@ const agenciesPage = {
       <p>One independent developer in India. There is no account manager and no bench: the person who reads your brief does the work and writes the update. You get the same person each month, working asynchronously around your time zone.</p>
 
       <h2>The free EU shop check</h2>
-      <p>Paste a client's store address. The check reads public pages and answers <strong>found</strong>, <strong>not found</strong> or <strong>could not tell</strong> for each item. The third answer matters: a page behind JavaScript or a bot wall is never reported as a clean pass. It is free, needs no sign-up, and the result is only stored if you save it.</p>
+      <p>Paste a client's store address. The check reads public pages and answers <strong>found</strong>, <strong>not found</strong> or <strong>could not tell</strong>, and counts accessibility signals. The third answer matters: a page behind JavaScript or a bot wall is never reported as a clean pass. It is free, needs no sign-up, and the result is only stored if you save it.</p>
       ${checkForm("agency-url", { label: "Client's shop address", button: "Open the shop check", mode: "shop" })}
       <p class="small-note">You can also <a href="/lab/?mode=shop#site-check">open the EU shop check directly</a>.</p>
 
@@ -126,7 +126,7 @@ const agenciesPage = {
           <div class="ex-item"><span class="ex-k">Withdrawal link or wording</span><span class="ex-v found">found</span><p>A withdrawal link is on the product page, in the page's language. The order status page and the confirmation email are named as not checked.</p></div>
           <div class="ex-item"><span class="ex-k">Prior price</span><span class="ex-v notfound">not found</span><p>A crossed-out price is shown, but no statement of the lowest price of the 30 days before the reduction was on the same page.</p></div>
           <div class="ex-item"><span class="ex-k">Returns and withdrawal page</span><span class="ex-v unknown">could not tell</span><p>The returns link answered with a challenge page, so the wording could not be read. It is not reported as a pass.</p></div>
-          <div class="ex-item"><span class="ex-k">Accessibility signals</span><span class="ex-v found">found</span><p>A count of images without alt, unlabelled fields, links without a name and a missing lang. A count, not a verdict.</p></div>
+          <div class="ex-item"><span class="ex-k">Accessibility signals</span><span class="ex-v">counted</span><p>A count of images without alt, unlabelled fields, links without a name and a missing lang. A count, not a verdict.</p></div>
         </div>
         <p class="ex-note mono">Made up for this page · not a client's shop</p>
       </div>

@@ -246,8 +246,6 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 3rem 0; }
 .work-cta { margin: 1.6em 0 0; display: flex; flex-wrap: wrap; gap: 12px; }
 
 /* ─── Sections ─────────────────────────────────────────── */
-/* Below-the-fold sections skip layout until they are near the viewport. */
-main > section:nth-of-type(n + 5), .footer { content-visibility: auto; contain-intrinsic-size: auto 900px; }
 section { padding: clamp(48px, 6vw, 78px) var(--pad); }
 .section-inner { max-width: var(--maxw); margin: 0 auto; }
 .section-head { margin-bottom: 38px; }
@@ -924,24 +922,15 @@ a.card .more { display: inline-block; margin-top: 14px; font-weight: 600; color:
 @media (max-width: 980px) { .agency-grid { grid-template-columns: 1fr; } .agency-rail { position: static; } }
 @media (max-width: 640px) { .fits-grid, .ex-grid { grid-template-columns: 1fr; } .ex-item:nth-child(odd) { border-right: 0; } }
 
-/* ─── Wide document layout: text left, short blocks in a rail ───── */
-.doc .figure-block { margin: 1.4em 0; }
+/* ─── Drawn figures inside a document ───────────────────── */
+.doc .figure-block { margin: 1.4em 0; max-width: 640px; }
 .doc .figure-block .vis-cap { max-width: none; }
-.figure-block .dual { grid-template-columns: 1fr; }
-.figure-block .dual-tile { display: flex; align-items: center; gap: 10px; text-align: left; }
-.figure-block .dual-tile svg { margin: 0; }
-.agency-main > p, .agency-main > h2 { max-width: 70ch; }
-.agency-main .check-example, .agency-main .fits-grid, .agency-main .steps { max-width: none; }
-@media (min-width: 1080px) {
-  .doc:has(> :is(.fact-grid, .work-cta, .figure-block, .cards, .check-box)) {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
-    column-gap: 64px;
-    align-items: start;
+@media (min-width: 980px) {
+  /* Two figures in a row share the line. */
+  .doc .figure-block:has(+ .figure-block), .doc .figure-block + .figure-block {
+    display: inline-block; vertical-align: top; width: calc(50% - 16px); max-width: none;
   }
-  .doc:has(> :is(.fact-grid, .work-cta, .figure-block, .cards, .check-box)) > * { grid-column: 1; }
-  .doc:has(> :is(.fact-grid, .work-cta, .figure-block, .cards, .check-box)) > :is(.crumbs, .updated) { grid-column: 1 / -1; }
-  .doc:has(> :is(.fact-grid, .work-cta, .figure-block, .cards, .check-box)) > :is(.fact-grid, .work-cta, .figure-block, .cards, .check-box) { grid-column: 2; max-width: none; }
+  .doc .figure-block + .figure-block { margin-left: 24px; }
 }
 
 /* ─── Home: clinics ────────────────────────────────── */
@@ -1008,3 +997,5 @@ a.card .more { display: inline-block; margin-top: 14px; font-weight: 600; color:
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+.agency-main > p, .agency-main > h2 { max-width: 70ch; }
