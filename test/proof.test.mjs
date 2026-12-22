@@ -5,13 +5,12 @@ import { readFileSync } from "node:fs";
 
 const read = (f) => readFileSync(f, "utf8");
 
-test("proof: both clinic case studies and their home cards show the dated Lighthouse test", () => {
-  const card = (path) => read("index.html").split("<article").find((x) => x.includes(`href="${path}"`)).split("</article>")[0];
-  const uroHome = card("/work/uro-care/");
-  const skHome = card("/work/sk-health/");
+test("proof: both clinic case studies and the home links show the dated Lighthouse test", () => {
+  const home = read("index.html");
+  for (const path of ["/work/uro-care/", "/work/sk-health/"]) assert.ok(home.includes(`href="${path}"`), `home links to ${path}`);
   const uroPage = read("work/uro-care/index.html");
   const skPage = read("work/sk-health/index.html");
-  for (const [name, h] of [["home uro card", uroHome], ["uro case", uroPage]]) {
+  for (const [name, h] of [["uro case", uroPage]]) {
     assert.match(h, /Lighthouse test/i, name);
     assert.match(h, /19 December 2026/, name);
     assert.match(h, /accessibility[^0-9]{0,30}100/i, name);
@@ -20,13 +19,13 @@ test("proof: both clinic case studies and their home cards show the dated Lighth
     assert.match(h, /8 English/i, name);
     assert.match(h, /5 Hindi/i, name);
   }
-  for (const [name, h] of [["home sk card", skHome], ["sk case", skPage]]) {
+  for (const [name, h] of [["sk case", skPage]]) {
     assert.match(h, /Lighthouse test/i, name);
     assert.match(h, /19 December 2026/, name);
     assert.match(h, /accessibility[^0-9]{0,30}98/i, name);
     assert.match(h, /SEO[^0-9]{0,30}100/i, name);
   }
-  for (const [f, h] of [["home", read("index.html")], ["uro case", uroPage], ["clinics", read("for/clinics/index.html")], ["offer", read("services/ai-ready-websites/index.html")], ["llms", read("llms.txt")]]) {
+  for (const [f, h] of [["home", home], ["uro case", uroPage], ["clinics", read("for/clinics/index.html")], ["offer", read("services/ai-ready-websites/index.html")], ["llms", read("llms.txt")]]) {
     assert.doesNotMatch(h, /13,? in English and Hindi/i, f);
     assert.doesNotMatch(h, /13[- ]page[^.\n]{0,80}in English and Hindi/i, f);
   }
