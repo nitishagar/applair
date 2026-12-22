@@ -206,11 +206,12 @@
   font-size: clamp(52px, min(7.4vw, 15vh), 150px);
   line-height: .9; letter-spacing: -.06em; font-weight: 640;
   opacity: 0; transform: translateY(calc(-50% + 40px));
-  transition: opacity .3s, transform .7s var(--spring);
+  transition: opacity .1s, transform 0s .1s;
 }
-.cap.on { opacity: 1; transform: translateY(-50%); }
+/* The old line is gone before the next one arrives: never two at once. */
+.cap.on { opacity: 1; transform: translateY(-50%); transition: opacity .25s .12s, transform .7s .12s var(--spring); }
 
-.note { position: absolute; left: var(--pad); bottom: 14px; z-index: 3; font-size: 14px; font-weight: 500; opacity: .78; pointer-events: none; }
+.note { position: absolute; margin: 0; left: var(--pad); bottom: 14px; z-index: 3; font-size: 14px; font-weight: 500; opacity: .78; pointer-events: none; }
 
 /* ── Toys ─────────────────────────────────────────────────────── */
 .toy-screen {
@@ -320,22 +321,32 @@
 @media (max-height: 780px) and (min-width: 901px) { .shop { top: 60px; } }
 @media (max-width: 1200px) { .shop { transform: rotateX(13deg) rotateY(-27deg) rotateZ(5deg) scale(.75); } }
 @media (max-width: 1000px) { .shop { transform: rotateX(13deg) rotateY(-27deg) rotateZ(5deg) scale(.62); } }
-@media (max-width: 900px) {
+@media (max-width: 900px) and (max-aspect-ratio: 13/10) {
   .drag { display: none; }
-  .js .captions { top: 71svh; width: 88vw; }
+  .js .captions { top: 71svh; width: 88vw; } /* home.js sets the measured top */
   .cap, .cap.on { width: 88vw; font-size: clamp(44px, 14vw, 84px); }
-  .cap { transform: translateY(30px); }
+  .cap { transform: translateY(12px); }
   .cap.on { transform: none; }
-  .shop { left: calc(50% - 320px); top: -92px; transform: rotateX(14deg) rotateY(-20deg) rotateZ(5deg) scale(.45); }
+  .shop { left: calc(50% - 320px); top: 0; }
   .stage { perspective: 1100px; perspective-origin: 50% 30%; }
   .hero-copy header { padding: 20px; }
   .hero-copy nav a:not(:last-child) { display: none; }
-  .film-stage { min-height: 100svh; }
-  .copy { padding-bottom: 32px; }
+  .film-stage { height: 100lvh; }
+  .copy { margin-top: clamp(4px, 2.4svh, 40px); }
   .copy h1 { font-size: clamp(2.7rem, 14.6vw, 5.4rem); letter-spacing: -.066em; }
   .sub { margin: 16px 0 18px; font-size: 1.1rem; }
   .go { padding: 17px 24px; }
-  .note { bottom: 6px; font-size: 14px; }
+  .note { bottom: calc(100lvh - 100svh + 12px); }
+  /* The shop is drawn at about half size here, so its key words are drawn larger. */
+  .price { min-width: 276px; right: 34px; top: 424px; padding: 18px 22px 16px; }
+  .price small { margin-top: 5px; }
+  .unit, .low { font-size: 25px; white-space: nowrap; }
+  .buy { font-size: 30px; }
+  .top span i:not(:last-child) { display: none; }
+  .top span { font-size: 22px; }
+  .top { font-size: 24px; }
+  .big-bottle, .price-field { touch-action: pan-y; }
+  .grab, .tag.big { touch-action: none; pointer-events: auto; cursor: grab; }
   .toy-body { grid-template-columns: 1fr; gap: 14px; }
   .grab { width: 56px; height: 56px; }
   .toy-head { font-size: 17px; }
@@ -350,16 +361,12 @@
   .big-check button { width: 100%; }
 }
 @media (max-width: 520px) {
-  .price { right: 56px; }
   .ring { left: 12px; width: calc(100% - 24px); }
 }
 @media (max-width: 380px) {
-  .shop { top: -140px; transform: rotateX(14deg) rotateY(-20deg) rotateZ(5deg) scale(.32); }
   .copy h1 { font-size: clamp(2.2rem, 13vw, 3rem); }
   .sub { font-size: 1rem; margin: 12px 0 14px; }
   .go { padding: 14px 20px; font-size: 16px; }
-  .copy { padding-bottom: 18px; }
-  .note { bottom: 2px; }
   .big-bottle { height: min(46vh, 420px); }
 }
 
@@ -372,7 +379,7 @@
 /* The complete still state, also what no-JS and reduced-motion visitors get. */
 .buy-fill { transform: scaleX(1); }
 .buy-cap { transform: translateX(526px); }
-.buy-label { transform: translateX(213px); }
+.buy-label { transform: translateX(calc(-50% + 263px)); }
 .rs.top, .rs.bottom { transform: scaleX(1); }
 .rs.right, .rs.left { transform: scaleY(1); }
 .js .rs.top, .js .rs.bottom { transform: scaleX(0); }
@@ -385,5 +392,30 @@
 .cap { will-change: transform, opacity; }
 .blush, .hero-copy, .note { will-change: opacity; }
 
-/* The example-shop note sits below the button on phones, never under it. */
-@media (max-width: 900px) { .copy { padding-bottom: 44px; } }
+@media (max-width: 1000px) and (min-aspect-ratio: 13/10) { .sub { max-width: 42vw; } }
+
+/* A phone on its side: words left, shop right, both inside a very short screen. */
+@media (max-height: 500px) and (min-aspect-ratio: 13/10) {
+  .hero-copy header { padding: 14px var(--pad); }
+  .hero-copy nav a:not(:last-child) { display: none; }
+  .copy { padding-bottom: 36px; }
+  .copy h1 { font-size: clamp(2.1rem, 12.2vh, 3.4rem); }
+  .sub { font-size: 1rem; max-width: 42vw; margin: 10px 0 12px; }
+  .go { padding: 12px 20px; font-size: 16px; }
+  .note { bottom: 6px; }
+  .shop { left: calc(76% - 320px); top: calc(57% - 360px); transform: rotateX(13deg) rotateY(-27deg) rotateZ(5deg) scale(.4); }
+  .cap { font-size: clamp(36px, 13vh, 56px); }
+  .num-row b { font-size: 64px; }
+}
+
+/* Phones with no script or reduced motion: words first, the finished shop
+   under them, in normal flow so neither can cover the other. */
+@media (max-width: 900px) and (max-aspect-ratio: 13/10) {
+  html:not(.js) .film { height: auto; min-height: 100svh; display: flex; flex-direction: column; }
+  html:not(.js) .hero-copy { position: relative; height: auto; order: 1; }
+  html:not(.js) .copy { padding-bottom: 0; }
+  html:not(.js) .film-stage { height: auto; order: 2; background: none; }
+  html:not(.js) .stage { position: relative; inset: auto; height: 450px; }
+  html:not(.js) .shop { top: 78px; left: calc(50% - 306px); transform-origin: 50% 0; transform: rotateX(14deg) rotateY(-20deg) rotateZ(5deg) scale(.46); }
+  html:not(.js) .note { position: static; order: 3; padding: 0 var(--pad) 16px; }
+}

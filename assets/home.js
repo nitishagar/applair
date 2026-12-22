@@ -37,6 +37,10 @@ import { unitPrice, perFlOz, euro, isRealDiscount } from "./shop-logic.js";
     bl: document.getElementById("ringBl"), tl: document.getElementById("ringTl"),
   };
 
+  const copyEnd = document.querySelector(".hero-copy .go");
+  // The same test as the narrow-screen rules in home.css.
+  const narrow = matchMedia("(max-width: 900px) and (max-aspect-ratio: 13/10)");
+  let heroTop = 0, capTop = 0, phone = false;
   let vw = innerWidth, vh = innerHeight, baseLeft = 0, baseTop = 0, fit = 1;
   let visible = true, raf = 0, activeCap = -2;
   const last = {};
@@ -51,17 +55,26 @@ import { unitPrice, perFlOz, euro, isRealDiscount } from "./shop-logic.js";
   let down = null;
 
   function fitFor() {
-    if (vw > 900) return Math.min((vw / 1440) * 0.9, vh < 780 ? (vh - 140) / 900 : (vh / 860) * 0.92);
-    if (vw < 380) return Math.min(vw / 1130, vh / 1750);
-    return Math.min(vw / 950, 0.5, vh / 1720);
+    if (!phone && vh <= 500) return Math.min((vw / 1440) * 0.9, vh / 1000);
+    if (!phone) return Math.min((vw / 1440) * 0.9, vh < 780 ? (vh - 140) / 900 : (vh / 860) * 0.92);
+    return Math.min(0.9, (vw * 0.92) / 640);
   }
 
   function measure() {
-    vw = innerWidth; vh = innerHeight;
+    // The hero is 100svh, so its height stays put when a phone hides its address bar.
+    vw = innerWidth; vh = heroCopy.offsetHeight || innerHeight;
     const cs = getComputedStyle(shop);
     baseLeft = parseFloat(cs.left) || 0;
     baseTop = parseFloat(cs.top) || 0;
+    phone = narrow.matches;
     fit = fitFor();
+    if (phone) {
+      // On phones the words and the shop each get their own space, so measure the words.
+      heroTop = copyEnd.offsetTop + copyEnd.offsetHeight;
+      const box = document.getElementById("captions");
+      capTop = vh - 58 - Math.max(...caps.map((c) => c.offsetHeight));
+      box.style.top = capTop + "px";
+    } else document.getElementById("captions").style.top = "";
   }
 
   const FIX = { sc: 1.2, tx: 0.7, fx: 320 };
@@ -76,11 +89,15 @@ import { unitPrice, perFlOz, euro, isRealDiscount } from "./shop-logic.js";
   const lerp = (a, b, t) => a + (b - a) * t;
 
   function camera(s) {
-    if (vw <= 900) {
-      const sc = Math.min(0.82, (vw - 32) / 640);
-      const cxx = vw / 2, cyy = vh * 0.41;
-      const t = ease(seg(s, 0.6, 0.9));
-      return { sc: lerp(fit, sc, t), cx: lerp(baseLeft + 320, cxx, t), cy: lerp(baseTop + 360, cyy, t) };
+    if (phone) {
+      // PUMP: how far the bottle rises above the centre of the shop, seen in perspective.
+      const PUMP = 458, FOOT = 385, LEAN = 420;
+      const sc = Math.min(0.9, (vw - 36) / 640, (capTop - 32) / (PUMP + FOOT));
+      const t = ease(seg(s, 0.55, 0.95));
+      return {
+        sc: lerp(fit, sc, t), cx: vw / 2,
+        cy: lerp(heroTop + 26 + LEAN * fit, 14 + PUMP * sc, t),
+      };
     }
     const at = (k) => {
       const sc = Math.min(k.sc * vw / 1440, k.sc * vh / (k.sc > 1 ? 780 : 880));
@@ -118,8 +135,8 @@ import { unitPrice, perFlOz, euro, isRealDiscount } from "./shop-logic.js";
 
     const cam = camera(s);
     const dx = cam.cx - (baseLeft + 320), dy = cam.cy - (baseTop + 360);
-    const rx = (1 - turn) * ((vw <= 900 ? 14 : 13) + cy);
-    const ry = (1 - turn) * ((vw <= 900 ? -20 : -27) + cx);
+    const rx = (1 - turn) * ((phone ? 14 : 13) + cy);
+    const ry = (1 - turn) * ((phone ? -20 : -27) + cx);
     const rz = (1 - turn) * 5;
     set("shop", shop, "transform",
       `translate3d(${dx.toFixed(2)}px,${dy.toFixed(2)}px,0) ` +
@@ -133,7 +150,7 @@ import { unitPrice, perFlOz, euro, isRealDiscount } from "./shop-logic.js";
     set("face", face, "transform", `scaleY(${(1 - (2 - F1 - F2) * 0.25).toFixed(3)})`);
     set("fill", buyFill, "transform", `scaleX(${F3.toFixed(4)})`);
     set("cap", buyCap, "transform", `translateX(${(F3 * 526).toFixed(2)}px)`);
-    set("label", buyLabel, "transform", `translateX(${(-50 + F3 * 263).toFixed(2)}%)`);
+    set("label", buyLabel, "transform", `translateX(calc(-50% + ${(F3 * 263).toFixed(1)}px))`);
     set("labelO", buyLabel, "opacity", fmt(clamp((F3 - .3) / .4, 0, 1), 2));
 
     set("rt", ring.top, "transform", `scaleX(${clamp(F4 / .2, 0, 1).toFixed(3)})`);
@@ -146,8 +163,10 @@ import { unitPrice, perFlOz, euro, isRealDiscount } from "./shop-logic.js";
     set("rtl", ring.tl, "opacity", fmt(clamp((F4 - .95) / .05, 0, 1), 2));
 
     set("blush", blush, "opacity", seg(s, 0.7, 1.4).toFixed(3));
-    set("note", note, "opacity", (0.78 * (1 - turn)).toFixed(2));
-    set("hero", heroCopy, "opacity", (1 - seg(raw, 0.02, 0.3)).toFixed(2));
+    set("note", note, "opacity", (0.78 * (phone ? turn : 1 - turn)).toFixed(2));
+    // On phones the words leave before the shop rises into their place.
+    set("hero", heroCopy, "opacity", (1 - seg(raw, 0.02, phone ? 0.12 : 0.3)).toFixed(2));
+    set("heroY", heroCopy, "transform", phone ? `translateY(${(-clamp(raw, 0, 0.4) * vh).toFixed(1)}px)` : "none");
     heroCopy.style.pointerEvents = raw > 0.3 ? "none" : "";
 
     const active = s < 1.15 ? -1 : s < 1.8 ? 0 : s < 2.45 ? 1 : s < 3.1 ? 2 : s < 3.8 ? 3 : 4;
@@ -174,9 +193,9 @@ import { unitPrice, perFlOz, euro, isRealDiscount } from "./shop-logic.js";
   stage.addEventListener("pointermove", (e) => {
     if (!pointerAllowed()) return;
     if (down) {
-      const narrow = vw <= 900 ? 0.55 : 1;
-      tx = clamp((e.clientX - down.x) * 0.22 * narrow, -28, 40 * narrow);
-      ty = clamp(-(e.clientY - down.y) * 0.1 * narrow, -9 * narrow, 9);
+      const give = phone ? 0.55 : 1;
+      tx = clamp((e.clientX - down.x) * 0.22 * give, -28, 40 * give);
+      ty = clamp(-(e.clientY - down.y) * 0.1 * give, -9 * give, 9);
     } else if (e.pointerType === "mouse") {
       tx = (e.clientX / vw - 0.5) * 15;
       ty = -(e.clientY / vh - 0.5) * 9;
@@ -211,6 +230,7 @@ import { unitPrice, perFlOz, euro, isRealDiscount } from "./shop-logic.js";
 
   measure();
   draw();
+  document.fonts?.ready.then(() => { measure(); schedule(); });
 })();
 
 // Toys are moved by the visitor, so they work with reduced motion too.
@@ -252,6 +272,8 @@ import { unitPrice, perFlOz, euro, isRealDiscount } from "./shop-logic.js";
   let fillDrag = null;
   fillSurface.addEventListener("pointerdown", (e) => {
     if (e.target.closest("input")) return;
+    // A finger drags the handle; anywhere else it scrolls the page.
+    if (e.pointerType === "touch" && !e.target.closest(".grab")) return;
     fillDrag = { y: e.clientY, vol: +fillRange.value };
     try { fillSurface.setPointerCapture(e.pointerId); } catch {}
     e.preventDefault();
@@ -290,6 +312,8 @@ import { unitPrice, perFlOz, euro, isRealDiscount } from "./shop-logic.js";
   let priceDrag = null;
   priceSurface.addEventListener("pointerdown", (e) => {
     if (e.target.closest("input")) return;
+    // A finger drags the handle; anywhere else it scrolls the page.
+    if (e.pointerType === "touch" && !e.target.closest(".tag")) return;
     priceDrag = { y: e.clientY, sale: +priceRange.value };
     try { priceSurface.setPointerCapture(e.pointerId); } catch {}
     e.preventDefault();
