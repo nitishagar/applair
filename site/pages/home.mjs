@@ -2,7 +2,7 @@ import { OFFERS, SITE, EMAIL, booking } from "../config.mjs";
 import { bookBtn, waBtn, checkForm, offerLd, foundingBanner, personSection, personLd, priceChart, firstStep, capacityCard, dualUnitFigure, priceAnchorFigure, exampleHistory, exampleSale, exampleUnit, eur } from "../parts.mjs";
 import { esc } from "../layout.mjs";
 
-const desc = "Shopify and WooCommerce development for shops and UK agencies. Unit prices, discount history and accessibility checks, from the studio behind DualUnit, PriceAnchor and COD Rulebook.";
+const desc = "Shopify and WooCommerce development for shops and agencies. Unit prices, discount history and accessibility checks, from the studio behind DualUnit, PriceAnchor and COD Rulebook.";
 
 // The example shop's numbers live in parts.mjs, shared with the PriceAnchor
 // figure. Omnibus Art 6a compares the sale with the lowest price of the 30
@@ -41,7 +41,7 @@ ${foundingBanner()}
         <h1>Shop work, with the evidence attached.</h1>
       </div>
       <div class="hero-side">
-        <p class="lead">White-label development hours for UK agencies, from the studio that builds DualUnit, PriceAnchor and COD Rulebook. One task at a time, async, with the checks written down.</p>
+        <p class="lead">White-label development hours for agencies, from the studio that builds DualUnit, PriceAnchor and COD Rulebook. One task at a time, async, with the checks written down.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="/lab/?mode=shop#site-check">Check one shop, free <span aria-hidden="true">→</span></a>
           <a class="btn btn-text" href="#tools">See the tools <span aria-hidden="true">→</span></a>
