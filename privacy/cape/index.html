@@ -78,12 +78,12 @@
   <a class="back" href="/privacy/">← All privacy policies</a>
 
   <h1>cape | Privacy policy</h1>
-  <p class="updated">Last updated: 2026-04-25</p>
+  <p class="updated">Last updated: 2026-12-23</p>
 
   <p><strong>cape</strong> is a self-directed nicotine-taper tracker for adults 18 and older.</p>
 
   <h2>Summary</h2>
-  <p><strong>cape stores every piece of personal data on your device.</strong> Nothing you enter — your starting intake, daily check-ins, craving logs, notes, milestones, or the generated taper plan — is transmitted off the device. cape has no backend server, no account system, and does not use any analytics or crash-reporting SDK.</p>
+  <p><strong>cape keeps your health data on your device.</strong> Your starting intake, daily check-ins, craving logs, notes, milestones, and the generated taper plan are stored locally and are never sent to cape servers or to ad requests. cape has no backend server and no account system. Two Google services are used: <strong>Google Play Billing</strong> for the optional Pro subscription (purchase history goes to Google Play), and <strong>Google AdMob</strong> for ads on the free tier only (which may use your device advertising ID and ad interaction data, after a Google consent prompt). Pro users never see ads. There is no separate analytics or crash-reporting SDK.</p>
 
   <h2>Data we collect</h2>
   <table>
@@ -93,15 +93,27 @@
     <tbody>
       <tr>
         <td>Health &amp; fitness</td>
-        <td>Daily nicotine intake (mg), craving intensity &amp; timestamp, breathing-session completion</td>
+        <td>Daily nicotine intake (mg), craving intensity &amp; timestamp, breathing-session completion, taper plan progress (including pause/resume and completed/restart state)</td>
         <td>Device-local SQLite database (Android internal storage)</td>
         <td>No</td>
       </tr>
       <tr>
         <td>App preferences</td>
-        <td>Onboarding completion flags, streak counter, reminder time</td>
+        <td>Onboarding completion flags, streak counter, reminder time, cached Pro entitlement</td>
         <td>Android SharedPreferences</td>
         <td>No</td>
+      </tr>
+      <tr>
+        <td>Purchase history</td>
+        <td>Pro subscription <code>cape_pro</code> (monthly or yearly) and restore events</td>
+        <td>Google Play purchase record; Pro entitlement cached on device</td>
+        <td>Yes — with Google Play, the store that processes the payment</td>
+      </tr>
+      <tr>
+        <td>Advertising (free tier only)</td>
+        <td>Advertising ID, ad impressions and clicks, ad SDK diagnostics</td>
+        <td>Handled by the Google Mobile Ads SDK; cape does not store this data</td>
+        <td>Yes — with Google AdMob (Pro never loads ads)</td>
       </tr>
       <tr>
         <td>Device-generated</td>
@@ -111,30 +123,38 @@
       </tr>
     </tbody>
   </table>
-  <p>We do <strong>not</strong> collect: identifiers, email, location, contacts, messages, photos, audio, or any advertising ID.</p>
+  <p>We do <strong>not</strong> collect: your name, email address, precise location, contacts, messages, photos, or audio. cape has no account and never receives your payment card or UPI details — Google Play handles payment.</p>
 
   <h2>How data is used</h2>
-  <p>Data is used <strong>only</strong> to render your own in-app dashboards, compute your taper plan and streak, and schedule the local reminder notification. It never leaves the device.</p>
+  <p>Your health and app data is used to render your in-app dashboards, compute your taper plan (including pause/resume and completed/restart state), track your streak, and schedule the local reminder notification. That data stays on your device.</p>
+  <p>Purchase history is used to confirm and restore your Pro entitlement. On the free tier, the advertising ID and ad interaction data are used by Google AdMob to serve and measure ads; cape passes no health data to ad requests. Pro users have ads disabled.</p>
 
   <h2>Third parties</h2>
-  <p>cape uses the following open-source libraries. None of them transmit your data off the device in cape's configuration:</p>
+  <p>cape uses two Google SDKs that send data off the device, plus open-source libraries that work locally:</p>
   <ul>
+    <li><strong>Google Play Billing</strong> (<code>in_app_purchase</code>) — processes the optional Pro subscription (<code>cape_pro</code>, monthly or yearly) and restores. Purchase history goes to Google Play over TLS.</li>
+    <li><strong>Google AdMob</strong> (<code>google_mobile_ads</code>) — banner and interstitial ads on the free tier only, gated by the Google User Messaging Platform (UMP) consent prompt. AdMob may receive the advertising ID and ad interaction data over TLS. Pro never loads ads.</li>
     <li>Drift / sqlite3 — local database</li>
     <li>flutter_local_notifications + permission_handler — local daily reminder alarms</li>
     <li>shared_preferences — local key/value storage</li>
+    <li>share_plus + url_launcher — user-initiated export and opening links</li>
     <li>fl_chart, flutter_animate, confetti — UI only (no network)</li>
   </ul>
-  <p>cape does not integrate with any ads SDK, tracking SDK, analytics SDK, or crash-reporting SDK.</p>
+  <p>UMP consent messages for EU and US state privacy regulations are configured in the AdMob console. There is no other ad network, mediator, analytics SDK, or crash-reporting SDK.</p>
 
   <h2>Permissions</h2>
   <ul>
     <li><strong><code>POST_NOTIFICATIONS</code></strong> (Android 13+) — to show your daily check-in reminder.</li>
+    <li><strong><code>RECEIVE_BOOT_COMPLETED</code></strong> — to re-arm that reminder after a reboot or update.</li>
+    <li><strong><code>com.android.vending.BILLING</code></strong> — required by Google Play Billing for the Pro subscription and restore.</li>
   </ul>
-  <p>No other runtime permission is requested.</p>
+  <p>AdMob also adds the <code>AD_ID</code> permission to the merged manifest so the advertising ID is available on the free tier; this is covered by the advertising disclosure above. No location, camera, contacts, or storage permission is requested.</p>
 
   <h2>Your controls</h2>
   <ul>
-    <li><strong>Delete all data</strong> — uninstall the app. Android removes all of cape's private storage on uninstall.</li>
+    <li><strong>Delete all my data</strong> — Settings → "Delete all my data" clears your local health data and preferences. It keeps the cached Pro entitlement so you can reinstall and restore your purchase through Play.</li>
+    <li><strong>Uninstall</strong> — removes all of cape's app data from the device. Your Play purchase record stays with Google Play, so you can restore Pro after reinstalling.</li>
+    <li><strong>Restore purchases</strong> — available in Settings and on the paywall. Manage or cancel the Pro subscription in Google Play.</li>
     <li><strong>Pause reminders</strong> — toggle in Settings → Reminder.</li>
     <li><strong>Export</strong> — the Settings screen offers a local export of your entries as a JSON file you keep yourself.</li>
   </ul>
