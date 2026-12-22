@@ -93,9 +93,9 @@
       <tr><th>Question</th><th>Answer</th></tr>
     </thead>
     <tbody>
-      <tr><td>Does the app collect or share any user data?</td><td><strong>Yes</strong> (stored on-device only; not transmitted)</td></tr>
-      <tr><td>Is all of the user data collected by the app encrypted in transit?</td><td><strong>N/A — no data leaves the device</strong></td></tr>
-      <tr><td>Do you provide a way for users to request that their data be deleted?</td><td><strong>Yes — uninstalling the app removes all app-local data</strong></td></tr>
+      <tr><td>Does the app collect or share any user data?</td><td><strong>Yes</strong> — health data stays on-device; purchase history goes to Google Play; advertising ID and ad interactions go to Google AdMob on the free tier</td></tr>
+      <tr><td>Is all of the user data collected by the app encrypted in transit?</td><td><strong>Yes</strong> for Google Play Billing and AdMob (TLS); <strong>N/A</strong> for health data, which never leaves the device</td></tr>
+      <tr><td>Do you provide a way for users to request that their data be deleted?</td><td><strong>Yes</strong> — uninstall removes app data, and Settings → "Delete all my data" clears local data (the Pro entitlement cache is kept so a reinstall can restore the purchase via Play)</td></tr>
     </tbody>
   </table>
 
@@ -108,31 +108,44 @@
     </thead>
     <tbody>
       <tr>
-        <td>Health &amp; fitness → Health info (nicotine mg, craving intensity)</td>
+        <td>Health &amp; fitness → Health info (nicotine mg, craving intensity, breathing sessions)</td>
         <td>Yes</td><td>No</td><td>No</td><td>Required</td><td>App functionality</td>
       </tr>
       <tr>
-        <td>App activity → App interactions (streak, breathing-session completion)</td>
-        <td>Yes</td><td>No</td><td>No</td><td>Required</td><td>App functionality</td>
+        <td>App activity → App interactions (streak, breathing sessions, taper progress; free tier: ad impressions and clicks)</td>
+        <td>Yes</td><td>Yes (free tier only: ad interactions with Google AdMob; your in-app use stays on-device)</td><td>No</td><td>Required</td><td>App functionality; Advertising; Analytics (SDK diagnostics); Fraud prevention</td>
       </tr>
       <tr>
-        <td>Personal info → Other (free-text note on check-ins and cravings)</td>
+        <td>Personal info → Other (optional free-text note on check-ins and cravings)</td>
         <td>Yes</td><td>No</td><td>No</td><td>Optional</td><td>App functionality</td>
+      </tr>
+      <tr>
+        <td>Financial info → Purchase history (Pro subscription <code>cape_pro</code>, monthly/yearly, and restores)</td>
+        <td>Yes</td><td>Yes (Google Play)</td><td>No</td><td>Required for Pro purchases</td><td>App functionality</td>
+      </tr>
+      <tr>
+        <td>Device or other IDs → Advertising ID (free tier only)</td>
+        <td>Yes</td><td>Yes (Google AdMob)</td><td>No</td><td>Optional (free tier; UMP consent; Pro never loads ads)</td><td>Advertising; Analytics (SDK diagnostics); Fraud prevention</td>
       </tr>
     </tbody>
   </table>
-  <p class="dim">Note: "Collected" in Google's terms here means "the app records this on device." None of it is sent to any server.</p>
+  <p class="dim">Note: "Collected" in Google's terms means the app or its SDK records the data. Health data, notes and your in-app activity stay on your device; only ad interactions on the free tier are shared with Google AdMob. Purchase history is transmitted to Google Play, and on the free tier the advertising ID and ad interactions are transmitted to Google AdMob; both use TLS. cape never sends health data to ad requests, has no backend server or accounts, and Pro never loads ads. "Ephemeral" is No for every type: the local database and preferences persist across launches.</p>
 
   <h2>Security practices</h2>
   <ul>
-    <li>Data is encrypted in transit — <strong>N/A (no transmission)</strong></li>
-    <li>You can request data be deleted — <strong>users can uninstall to remove all data</strong></li>
+    <li>Data is encrypted in transit — <strong>Yes for Google Play Billing and AdMob (TLS); N/A for on-device health data</strong></li>
+    <li>You can request data be deleted — <strong>Yes: uninstall, or Settings → "Delete all my data"; Pro can be restored via Play after reinstall</strong></li>
     <li>Committed to Play Families Policy — N/A (adults only, 18+ age gate)</li>
     <li>Independent security review — <strong>No</strong> (two-person team, open-source app)</li>
   </ul>
 
   <h2>Third-party SDKs</h2>
-  <p>cape integrates <strong>no</strong> analytics, advertising, tracking, crash-reporting, or identity SDKs.</p>
+  <p>Two Google SDKs transmit data off the device:</p>
+  <ul>
+    <li><code>in_app_purchase</code> (Google Play Billing) — Pro subscription purchase and restore; purchase history goes to Google Play.</li>
+    <li><code>google_mobile_ads</code> (Google AdMob) — banner and interstitial ads on the free tier only, gated by Google UMP consent; advertising ID and ad interaction data may go to Google. Pro never loads ads.</li>
+  </ul>
+  <p>All other libraries are local: Drift / sqlite3 (database), shared_preferences (key/value storage), flutter_local_notifications + permission_handler (local reminders), share_plus (user-initiated export), url_launcher (opening links), and fl_chart / flutter_animate / confetti (UI only). No other ad network, mediator, analytics, crash-reporting, or identity SDK is integrated.</p>
 
   <h2>Links</h2>
   <ul>
