@@ -13,7 +13,8 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/assets/style.css?v=8">
+  <link rel="stylesheet" href="/assets/style.css?v=9">
+  <script src="/assets/js-class.js?v=9"></script>
   <meta property="og:title" content="AppLair | Shop work for shops and agencies">
   <meta property="og:description" content="Shopify and WooCommerce development for shops and UK agencies. Unit prices, discount history and accessibility checks, from the studio behind DualUnit, PriceAnchor and COD Rulebook.">
   <meta property="og:type" content="website">
@@ -112,7 +113,8 @@
     </a>
     <nav class="nav-links" aria-label="Primary">
       <a href="/lab/">Lab</a>
-      <a href="/#offers">Offers</a>
+      <a href="/for/agencies/">For agencies</a>
+      <a href="/#offers" class="hide-sm">Offers</a>
       <a href="/#work" class="hide-sm">Work</a>
       <a href="/trust/" class="hide-sm">Trust</a>
       <a class="nav-cta" href="/book/" data-ev="book_click">Book a call</a>
@@ -144,8 +146,8 @@
         <span class="tag"><span class="dot" aria-hidden="true"></span> Inspection 01 · example shop · storefront pass</span>
         <div class="controls" hidden>
           <div class="seg" role="group" aria-label="Inspection view">
-            <button type="button" data-state="before" aria-pressed="false">Before</button>
-            <button type="button" class="primary" data-state="inspect" aria-pressed="true">Inspect</button>
+            <button type="button" data-state="before" aria-pressed="true">Before</button>
+            <button type="button" class="primary" data-state="inspect" aria-pressed="false">Inspect</button>
             <button type="button" data-state="after" aria-pressed="false">After</button>
           </div>
         </div>
@@ -197,9 +199,9 @@
                     <span class="pin" data-d="1"><span class="n">1</span><span class="ok">✓</span></span>
                   </div>
                   <div class="row">
-                    <span class="rlabel">30-day lowest</span>
+                    <span class="rlabel">Lowest before sale</span>
                     <span class="rval">
-                      <span class="v-before">not shown</span><span class="v-arrow">→</span><span class="v-after">€11.90</span>
+                      <span class="v-before">not shown</span><span class="v-arrow">→</span><span class="v-after">€14.00</span>
                     </span>
                     <span class="pin" data-d="2"><span class="n">2</span><span class="ok">✓</span></span>
                   </div>
@@ -228,7 +230,7 @@
           <div class="fh"><span>Findings</span><span>4 checked</span></div>
           <ol>
             <li><span class="n">1</span><div><strong>Unit price is missing</strong><p><span class="b">Before</span> no price per 100 ml. <span class="a">After</span> shown beside the total.</p><span class="tool">DualUnit</span></div></li>
-            <li><span class="n">2</span><div><strong>The sale has no 30-day reference</strong><p><span class="b">Before</span> no prior low. <span class="a">After</span> the lowest of the last 30 days is shown.</p><span class="tool">PriceAnchor</span></div></li>
+            <li><span class="n">2</span><div><strong>The sale has no prior-price reference</strong><p><span class="b">Before</span> no prior low. <span class="a">After</span> the lowest price of the 30 days before the sale is shown.</p><span class="tool">PriceAnchor</span></div></li>
             <li><span class="n">3</span><div><strong>The button has no label</strong><p><span class="b">Before</span> an icon only. <span class="a">After</span> "Add to basket", for everyone.</p><span class="tool">Site work</span></div></li>
             <li><span class="n">4</span><div><strong>The focus ring is too faint</strong><p><span class="b">Before</span> almost invisible. <span class="a">After</span> a clear ring on keyboard focus.</p><span class="tool">Site work</span></div></li>
           </ol>
@@ -259,21 +261,22 @@
     <article class="tool-block">
       <div class="tool-vis">
         <div class="dual">
-          <div class="dual-tile">
-            <svg viewBox="0 0 40 80" aria-hidden="true"><rect x="15" y="1" width="10" height="7" fill="#13211B"/><path d="M14 8h12v9c6 4 8 10 8 18v36a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4V35c0-8 2-14 8-18z" fill="#C9A244"/><path d="M9 31h22v13H9z" fill="#F8F9F5"/></svg>
-            <span class="mono">500 ml</span>
-            <span class="dual-sub">stored once</span>
-          </div>
-          <div class="dual-flow">
-            <div class="dual-in"><span class="mono">quantity</span><span class="bar"></span><span class="mono">500 ml</span></div>
-            <div class="dual-calc"><span class="mono">compute</span><span class="dual-arrow" aria-hidden="true">↓</span><span class="dual-loop">a sale moves the total, both outputs follow ↺</span></div>
-            <div class="dual-outs">
-              <div class="dual-out"><span class="mono">EU</span><strong>per 100 ml</strong><span class="ok">Grundpreis · PAngV §4</span></div>
-              <div class="dual-out"><span class="mono">US</span><strong>per oz</strong><span class="ok">shelf price</span></div>
-            </div>
-          </div>
-        </div>
-        <p class="vis-cap">One stored quantity, the shelf labels the EU and US ask for, recomputed when the price changes. <span class="mono">PAngV §4</span></p>
+  <div class="dual-tile">
+    <svg viewBox="0 0 40 80" aria-hidden="true"><rect x="15" y="1" width="10" height="7" fill="#13211B"/><path d="M14 8h12v9c6 4 8 10 8 18v36a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4V35c0-8 2-14 8-18z" fill="#C9A244"/><path d="M9 31h22v13H9z" fill="#F8F9F5"/></svg>
+    <span class="mono">500 ml</span>
+    <span class="dual-sub">stored once</span>
+  </div>
+  <div class="dual-flow">
+    <div class="dual-in"><span class="mono">quantity</span><span class="bar"></span><span class="mono">500 ml</span></div>
+    <div class="dual-calc"><span class="mono">compute</span><span class="dual-arrow" aria-hidden="true">↓</span><span class="dual-loop">a sale moves the total, both outputs follow ↺</span></div>
+    <div class="dual-outs">
+      <div class="dual-out"><span class="mono">EU</span><strong>per 100 ml</strong><span class="ok">Grundpreis · PAngV §4</span></div>
+      <div class="dual-out"><span class="mono">US</span><strong>per oz</strong><span class="ok">shelf price</span></div>
+    </div>
+  </div>
+</div>
+<p class="vis-cap">One stored quantity, the shelf labels the EU and US ask for, recomputed when the price changes. <span class="mono">PAngV §4</span></p>
+
       </div>
       <div class="tool-copy">
         <p class="tool-kicker">01 · Shopify app</p>
@@ -286,27 +289,28 @@
     <article class="tool-block rev">
       <div class="tool-vis">
         <div class="chart-wrap">
-          <svg class="price-chart" viewBox="0 0 420 190" role="img" aria-labelledby="price-chart-h" data-series="13.4,13.2,13.5,12.9,13.1,12.8,13,12.6,12.7,12.4,12.5,12.2,12.35,12.1,12.3,11.95,12.2,11.9,12.05,12.15,12,12.25,12.1,12.3,12.2,12.35,12.15,12.4,12.3,12.5">
-            <title id="price-chart-h">A 30-day price line. The lowest point is marked in red and today's sale price in green.</title>
-            <g stroke="#D2D9D0" stroke-width="1">
-              <line x1="24" y1="30" x2="404" y2="30"/><line x1="24" y1="70" x2="404" y2="70"/><line x1="24" y1="110" x2="404" y2="110"/><line x1="24" y1="150" x2="404" y2="150"/>
-            </g>
-            <line x1="24" y1="20" x2="24" y2="150" stroke="#BBC5BA"/>
-            <line x1="24" y1="150" x2="404" y2="150" stroke="#BBC5BA"/>
-            <polyline fill="none" stroke="#13211B" stroke-width="2" points="24,28.1 37.1,44.4 50.2,20 63.3,68.7 76.4,52.5 89.5,76.9 102.6,60.6 115.7,93.1 128.8,85 141.9,109.4 155,101.3 168.1,125.6 181.2,113.4 194.3,133.8 207.4,117.5 220.6,145.9 233.7,125.6 246.8,150 259.9,137.8 273,129.7 286.1,141.9 299.2,121.6 312.3,133.8 325.4,117.5 338.5,125.6 351.6,113.4 364.7,129.7 377.8,109.4 390.9,117.5 404,101.3"/>
-            <circle class="chart-low" cx="246.8" cy="150" r="5" fill="#B03250"/>
-            <circle class="chart-today" cx="404" cy="101.3" r="4" fill="#0E6747"/>
-          </svg>
-          <div class="chart-axis"><span>Day 1</span><span>Day 30</span></div>
-          <div class="chart-key"><span class="low">● lowest of 30 days</span><span class="today">● today's sale</span><span>price history · no amounts</span></div>
-        </div>
-        <div class="files"><span>evidence.csv</span><span>evidence.pdf</span><span>auto-clear when stale</span></div>
-        <p class="vis-cap">The sale is measured against the low, and the history leaves as evidence you can keep.</p>
+  <svg class="price-chart" viewBox="0 0 420 190" role="img" aria-label="Thirty days of price history, its lowest point marked in red, then today's sale price in green, below that low." data-series="15.6,15.4,15.5,15.2,15.3,15,15.1,14.9,14.8,14.6,14.7,14.5,14.6,14.4,14.3,14.5,14.2,14,14.3,14.1,14.4,14.2,14.5,14.3,14.6,14.4,14.5,14.3,14.6,14.4" data-sale="12.5">
+    <title>Thirty days of price history, its lowest point marked in red, then today's sale price in green, below that low.</title>
+    <g stroke="#D2D9D0" stroke-width="1">
+      <line x1="24" y1="30" x2="404" y2="30"/><line x1="24" y1="70" x2="404" y2="70"/><line x1="24" y1="110" x2="404" y2="110"/><line x1="24" y1="150" x2="404" y2="150"/>
+    </g>
+    <line x1="24" y1="20" x2="24" y2="150" stroke="#BBC5BA"/>
+    <line x1="24" y1="150" x2="404" y2="150" stroke="#BBC5BA"/>
+    <polyline fill="none" stroke="#13211B" stroke-width="2" points="24,20 36.7,28.4 49.3,24.2 62,36.8 74.7,32.6 87.3,45.2 100,41 112.7,49.4 125.3,53.5 138,61.9 150.7,57.7 163.3,66.1 176,61.9 188.7,70.3 201.3,74.5 214,66.1 226.7,78.7 239.3,87.1 252,74.5 264.7,82.9 277.3,70.3 290,78.7 302.7,66.1 315.3,74.5 328,61.9 340.7,70.3 353.3,66.1 366,74.5 378.7,61.9 391.3,70.3 404,150"/>
+    <circle class="chart-low" cx="239.3" cy="87.1" r="5" fill="#B03250"/>
+    <circle class="chart-sale" cx="404" cy="150" r="5" fill="#0E6747"/>
+  </svg>
+  <div class="chart-axis"><span>Day 1</span><span>Day 30</span></div>
+  <div class="chart-key"><span class="low">● lowest in the 30 days before the sale</span><span class="today">● today's sale, below it</span><span>price history · no amounts</span></div>
+</div>
+<div class="files"><span>evidence.csv</span><span>evidence.pdf</span><span>auto-clear when stale</span></div>
+<p class="vis-cap">The sale is measured against the low of the 30 days before it, and the history leaves as evidence you can keep.</p>
+
       </div>
       <div class="tool-copy">
         <p class="tool-kicker">02 · Shopify app</p>
         <h3><a href="/work/priceanchor/">PriceAnchor</a></h3>
-        <p>EU 30-day lowest-price tracking (Omnibus Art 6a) and a US 90-day former-price guard with §17501-safe framing. It clears a stale sale and exports the history as CSV or PDF.</p>
+        <p>EU lowest-price-before-reduction tracking (Omnibus Art 6a) and a US 90-day former-price guard with §17501-safe framing. It clears a stale sale and exports the history as CSV or PDF.</p>
         <div class="links"><a href="/work/priceanchor/">Case study</a><a href="https://priceanchor.applair.in/">Live demo</a></div>
       </div>
     </article>
@@ -338,20 +342,20 @@
     </div>
     <div>
       <div class="cap-card">
-        <div class="cap-head"><span>Month 01 · white-label</span><span class="stamp">8 h</span></div>
-        <div class="hourbar" aria-hidden="true">
-          <span class="on"></span><span class="on"></span><span class="on"></span><span class="task"></span><span></span><span></span><span></span><span></span>
-        </div>
-        <div class="cap-legend"><span>used 3 h</span><span>one task in progress</span><span>5 h left</span></div>
-        <dl class="cap-rows">
-          <div><dt>Capacity</dt><dd>8 hours a month</dd></div>
-          <div><dt>Cadence</dt><dd>One task at a time</dd></div>
-          <div><dt>First response</dt><dd>2 working days</dd></div>
-          <div><dt>Mode</dt><dd>Async, written updates</dd></div>
-          <div><dt>Emergency cover</dt><dd>Not included</dd></div>
-          <div><dt>Term</dt><dd>Month to month</dd></div>
-        </dl>
-      </div>
+  <div class="cap-head"><span>Month 01 · white-label</span><span class="stamp">8 h</span></div>
+  <div class="hourbar" aria-hidden="true">
+    <span class="on"></span><span class="on"></span><span class="on"></span><span class="task"></span><span></span><span></span><span></span><span></span>
+  </div>
+  <div class="cap-legend"><span>used 3 h</span><span>one task in progress</span><span>5 h left</span></div>
+  <dl class="cap-rows">
+    <div><dt>Capacity</dt><dd>8 hours a month</dd></div>
+    <div><dt>Cadence</dt><dd>One task at a time</dd></div>
+    <div><dt>First response on tasks</dt><dd>2 working days</dd></div>
+    <div><dt>Mode</dt><dd>Async, written updates</dd></div>
+    <div><dt>Emergency cover</dt><dd>Not included</dd></div>
+    <div><dt>Term</dt><dd>Month to month</dd></div>
+  </dl>
+</div>
     </div>
   </div>
 </section>
@@ -404,7 +408,7 @@
       </ol>
     </div>
     <div class="sec-head spaced">
-      <h2>Looking for a specific platform?</h2>
+      <h2 class="sm">Looking for a specific platform?</h2>
     </div>
     <ul class="link-row">
       <li><a href="/services/website-development/">Website development</a></li>
@@ -440,6 +444,7 @@
     <span>© <span data-year>2026</span> AppLair · <a href="mailto:projects@applair.in">projects@applair.in</a></span>
     <span class="footer-links">
       <a href="/lab/">AI Lab</a>
+      <a href="/for/agencies/">For agencies</a>
       <a href="/for/clinics/">For clinics</a>
       <a href="/for/shopify-brands/">For Shopify brands</a>
       <a href="/for/woocommerce-india/">For WooCommerce stores</a>
@@ -451,7 +456,7 @@
   </div>
 </footer>
 
-<script src="/assets/main.js?v=8" defer></script>
-<script src="/assets/inspect.js?v=8" defer></script>
+<script src="/assets/main.js?v=9" defer></script>
+<script src="/assets/inspect.js?v=9" defer></script>
 </body>
 </html>

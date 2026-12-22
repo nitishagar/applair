@@ -1,5 +1,5 @@
 import { OFFERS, SITE } from "../config.mjs";
-import { bookBtn, checkForm, orgRef } from "../parts.mjs";
+import { bookBtn, checkForm, capacityCard, orgRef } from "../parts.mjs";
 import { crumbs, crumbsLd } from "../layout.mjs";
 
 const offer = (slug) => OFFERS.find((o) => o.slug === slug);
@@ -39,7 +39,112 @@ ${extra}
   };
 }
 
-export default [
+
+const agenciesPage = {
+  path: "/for/agencies/", md: true, name: "For agencies",
+  title: "White-label Shopify and WooCommerce hours for agencies | AppLair",
+  description: "White-label Shopify and WooCommerce development hours under your agency's name. 8 hours a month, one task at a time, a paid trial task first. Run the free EU shop check on a client's store.",
+  jsonld: [
+    {
+      "@type": "Service",
+      name: "White-label Shopify and WooCommerce development hours",
+      description: "Shop development hours for agencies, delivered under the agency's name: pricing rules, checkout fixes, unit prices, discount history and accessibility.",
+      url: SITE + "/for/agencies/",
+      provider: orgRef,
+      audience: { "@type": "BusinessAudience", name: "Agencies" },
+    },
+    crumbsLd([["Home", "/"], ["For agencies", null]], "/for/agencies/"),
+  ],
+  body: `
+<main class="agencies">
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-head">
+      <div>
+        <p class="eyebrow">For agencies</p>
+        <h1>White-label Shopify and WooCommerce hours, under your name.</h1>
+      </div>
+      <div class="hero-side">
+        <p class="lead">You keep the client and the relationship. We do the shop work in the background, one task at a time, and you decide what to pass on.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="/lab/?mode=shop#site-check">Check a client's shop, free <span aria-hidden="true">→</span></a>
+          <a class="btn" href="/book/">Book a free 30-minute call</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="block">
+  <div class="wrap agency-grid">
+    <div class="agency-main">
+      <h2>What 8 hours covers</h2>
+      <p class="lead">Eight hours is a month of small, exact shop work. It is not a storefront rebuild, and we will tell you when a job is too big.</p>
+      <div class="fits-grid">
+        <div class="fits">
+          <p class="mono fits-h fix">Fits in a month</p>
+          <ul>
+            <li>A checkout fix plus unit prices on the products that need them</li>
+            <li>A 30-day price-history audit and the sale labels corrected</li>
+            <li>One app installed, configured and handed over in writing</li>
+            <li>An accessibility pass on one template, with the fixes listed</li>
+          </ul>
+        </div>
+        <div class="fits">
+          <p class="mono fits-h flag">Does not fit</p>
+          <ul>
+            <li>A full storefront rebuild or a new theme</li>
+            <li>Emergency cover or a same-day promise</li>
+            <li>Legal advice or a compliance certificate</li>
+            <li>Daily support across many clients</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>How it works</h2>
+      <ol class="steps">
+        <li><h3>A paid trial task first</h3><p>One small job, paid, so you see how we work and how we write it up before you commit to a month.</p></li>
+        <li><h3>Then month to month</h3><p>Continue while there is work. Stop at the end of any month.</p></li>
+        <li><h3>Paid in advance</h3><p>The month's hours are paid before the work starts.</p></li>
+        <li><h3>Quoted first</h3><p>Contact us for a quote. No amounts are published, and no work starts before you agree the quote.</p></li>
+      </ol>
+
+      <h2>What your client sees</h2>
+      <p>Nothing of us. Your name goes on the work and your address goes on the email. The client's site gets no badge from us. We do not contact your client unless you ask us to, and the scope is agreed with you in writing first.</p>
+
+      <h2>Who does the work</h2>
+      <p>One independent developer in India. There is no account manager and no bench: the person who reads your brief does the work and writes the update. You get the same person each month, working asynchronously around your time zone.</p>
+
+      <h2>The free EU shop check</h2>
+      <p>Paste a client's store address. The check reads public pages and answers <strong>found</strong>, <strong>not found</strong> or <strong>could not tell</strong> for each item. The third answer matters: a page behind JavaScript or a bot wall is never reported as a clean pass. It is free, needs no sign-up, and the result is only stored if you save it.</p>
+      ${checkForm("agency-url", { label: "Client's shop address", button: "Open the shop check", mode: "shop" })}
+      <p class="small-note">You can also <a href="/lab/?mode=shop#site-check">open the EU shop check directly</a>.</p>
+
+      <div class="check-example" data-example="check">
+        <div class="ex-head"><span class="mono">Example result · your-shop.example</span><span class="ex-badge mono">Example</span></div>
+        <div class="ex-grid">
+          <div class="ex-item"><span class="ex-k">Withdrawal link or wording</span><span class="ex-v found">found</span><p>A withdrawal link is on the product page, in the page's language. The order status page and the confirmation email are named as not checked.</p></div>
+          <div class="ex-item"><span class="ex-k">Prior price</span><span class="ex-v notfound">not found</span><p>A crossed-out price is shown, but no statement of the lowest price of the 30 days before the reduction was on the same page.</p></div>
+          <div class="ex-item"><span class="ex-k">Returns and withdrawal page</span><span class="ex-v unknown">could not tell</span><p>The returns link answered with a challenge page, so the wording could not be read. It is not reported as a pass.</p></div>
+          <div class="ex-item"><span class="ex-k">Accessibility signals</span><span class="ex-v found">found</span><p>A count of images without alt, unlabelled fields, links without a name and a missing lang. A count, not a verdict.</p></div>
+        </div>
+        <p class="ex-note mono">Made up for this page · not a client's shop</p>
+      </div>
+    </div>
+    <aside class="agency-rail">
+      ${capacityCard()}
+      <div class="rail-card">
+        <p class="mono rail-h">Start here</p>
+        <p>Run the check on one store, then a paid trial task if the fixes need building.</p>
+        <p><a href="/book/" data-ev="book_click">Book a free 30-minute call →</a></p>
+      </div>
+    </aside>
+  </div>
+</section>
+</main>`,
+};
+
+export default [agenciesPage, ...([
   make({
     slug: "clinics", name: "For clinics", offerSlug: "ai-ready-websites",
     title: "Websites for doctors and clinics, in English and Hindi | AppLair",
@@ -75,13 +180,13 @@ export default [
     h1: "Sell in the EU and US without price-label worries",
     lede: "We've built two Shopify apps for the pricing rules that trip up growing brands. We know where the theme, the discount and the law meet, and we can fix it in your store.",
     problems: [
-      ["Your \"was\" price can't be backed up", "In the EU, a discount has to be shown against the lowest price of the last 30 days. If you don't keep that history, you can't prove the sale was real."],
+      ["Your \"was\" price can't be backed up", "In the EU, a discount has to be shown against the lowest price of the 30 days before it. If you don't keep that history, you can't prove the sale was real."],
       ["Unit prices are missing or wrong", "Food, drinks and cosmetics often need a price per litre, kilo or ounce. Typed in by hand, it goes wrong the first time you run a sale."],
       ["Each channel tells a different story", "Shopify, Amazon and Instagram each have their own report. Added up by hand, returns and duplicate orders slip through."],
     ],
     proofH: "We built the tools for this",
     proof: `<div class="cards two">
-    <article class="card"><h3><a href="/work/priceanchor/">PriceAnchor</a></h3><p>Tracks the lowest price of the last 30 days and exports the history as evidence.</p><p><a class="more" href="https://priceanchor.applair.in/">See the live demo →</a></p></article>
+    <article class="card"><h3><a href="/work/priceanchor/">PriceAnchor</a></h3><p>Tracks the lowest price of the 30 days before a sale and exports the history as evidence.</p><p><a class="more" href="https://priceanchor.applair.in/">See the live demo →</a></p></article>
     <article class="card"><h3><a href="/work/dualunit/">DualUnit</a></h3><p>Works out EU and US unit prices from one quantity, so they stay right during a sale.</p><p><a class="more" href="https://dualunit.applair.in/">See the live demo →</a></p></article>
   </div>
   <p class="dim">We build software. We don't give legal advice, so please check the rules for your products with a lawyer.</p>`,
@@ -105,28 +210,4 @@ export default [
     sample: "codrulebook.applair.in", sampleName: "our plugin's site",
     start: `The plugin is free. If you'd like the rules set up for you along with a faster checkout, start with a site tune-up. Contact us for a quote.`,
   }),
-  make({
-    slug: "agencies", name: "For agencies", offerSlug: "business-applications", checkMode: "shop",
-    title: "EU shop checks and white-label hours for agencies | AppLair",
-    desc: "Run the free EU shop check on a client's store, pass on the three-valued result, and talk to us about white-label hours if the fixes need building.",
-    h1: "An EU shop check you can hand to a client",
-    lede: "A client's store sells into the EU, and it is not always clear whether the withdrawal route, the discount label or the returns page holds up. The check reads the public pages and answers found, not found or could not tell for each one. The third answer matters: a page behind JavaScript or a bot wall is never reported as a clean pass.",
-    problems: [
-      ["A result you can explain", "Each check says what was looked for, what was seen and on which page. When a page could not be read, it says so instead of guessing."],
-      ["The client wants the fix, not a list", "If the fixes are more than you want to take on, we can agree white-label hours and do the build under your name. You keep the client, and the scope is agreed in writing first."],
-      ["No numbers to defend", "The check is free. The result is only stored if you save it, and a saved link expires after 30 days."],
-    ],
-    proofH: "What the check looks at",
-    proof: `<ul class="problems">
-    <li><h3>Withdrawal link or wording</h3><p>Is there a link or button to withdraw, and does the wording match the page's language? The order status page, the account area and the confirmation email are named as not checked.</p></li>
-    <li><h3>Prior price</h3><p>Is a crossed-out price shown on the same page as the lowest price of the last 30 days?</p></li>
-    <li><h3>Returns and withdrawal page</h3><p>Is there a returns link, and does it answer?</p></li>
-    <li><h3>Accessibility signals</h3><p>Counts of images without alt, unlabelled fields, links without a name and a missing lang. A count, not a verdict on the European Accessibility Act.</p></li>
-  </ul>`,
-    sample: "", sampleName: "",
-    extra: `
-  <h2>Run it now</h2>
-  <p><a href="/lab/?mode=shop#site-check">Open the EU shop check</a> and paste a client's store address. It is free and needs no sign-up.</p>`,
-    start: `Run the check on one store first. If the fixes are more than you want to take on, talk to us about white-label hours. Contact us for a quote.`,
-  }),
-];
+])];

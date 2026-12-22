@@ -1,13 +1,13 @@
 import { OFFERS, SITE, EMAIL, booking } from "../config.mjs";
-import { bookBtn, waBtn, checkForm, offerLd, foundingBanner, personSection, personLd, sparkline, firstStep } from "../parts.mjs";
+import { bookBtn, waBtn, checkForm, offerLd, foundingBanner, personSection, personLd, priceChart, firstStep, capacityCard, dualUnitFigure, priceAnchorFigure, exampleHistory, exampleSale, exampleUnit, eur } from "../parts.mjs";
 import { esc } from "../layout.mjs";
 
 const desc = "Shopify and WooCommerce development for shops and UK agencies. Unit prices, discount history and accessibility checks, from the studio behind DualUnit, PriceAnchor and COD Rulebook.";
 
-// Price history for the PriceAnchor figure. Lower prices sit lower on the
-// chart, and the marked low is computed from these values, never hand-placed.
-const priceSeries = [13.4, 13.2, 13.5, 12.9, 13.1, 12.8, 13.0, 12.6, 12.7, 12.4, 12.5, 12.2, 12.35, 12.1, 12.3, 11.95, 12.2, 11.9, 12.05, 12.15, 12.0, 12.25, 12.1, 12.3, 12.2, 12.35, 12.15, 12.4, 12.3, 12.5];
-const chart = sparkline(priceSeries);
+// The example shop's numbers live in parts.mjs, shared with the PriceAnchor
+// figure. Omnibus Art 6a compares the sale with the lowest price of the 30
+// days BEFORE it, and a real reduction is below that.
+const chart = priceChart(exampleHistory, exampleSale);
 
 const row = (label, before, after, pin) => `                  <div class="row">
                     <span class="rlabel">${label}</span>
@@ -19,7 +19,7 @@ const row = (label, before, after, pin) => `                  <div class="row">
 
 export default {
   path: "/", md: true, title: "AppLair | Shop work for shops and agencies", description: desc,
-  js: ["/assets/inspect.js"],
+  headJs: ["/assets/js-class.js"], js: ["/assets/inspect.js"],
   jsonld: [
     {
       "@type": "ProfessionalService", "@id": SITE + "/#org", name: "AppLair", url: SITE + "/", email: "hello@applair.in",
@@ -55,8 +55,8 @@ ${foundingBanner()}
         <span class="tag"><span class="dot" aria-hidden="true"></span> Inspection 01 · example shop · storefront pass</span>
         <div class="controls" hidden>
           <div class="seg" role="group" aria-label="Inspection view">
-            <button type="button" data-state="before" aria-pressed="false">Before</button>
-            <button type="button" class="primary" data-state="inspect" aria-pressed="true">Inspect</button>
+            <button type="button" data-state="before" aria-pressed="true">Before</button>
+            <button type="button" class="primary" data-state="inspect" aria-pressed="false">Inspect</button>
             <button type="button" data-state="after" aria-pressed="false">After</button>
           </div>
         </div>
@@ -96,12 +96,12 @@ ${foundingBanner()}
                 <h2 class="ptitle">Cold-pressed rapeseed oil</h2>
                 <p class="psub">500 ml · glass bottle</p>
                 <div class="pricerow">
-                  <span class="amount">€12.50</span>
+                  <span class="amount">${eur(exampleSale)}</span>
                   <span class="badge">Sale</span>
                   <span class="blanknote">example price</span>
                 </div>
-${row("Unit price", "missing", "€2.50 / 100 ml", 1)}
-${row("30-day lowest", "not shown", "€11.90", 2)}
+${row("Unit price", "missing", eur(exampleUnit) + " / 100 ml", 1)}
+${row("Lowest before sale", "not shown", eur(chart.priorLow), 2)}
                 <div class="buyrow">
                   <span class="buybtn">
                     <span class="ico"></span>
@@ -127,7 +127,7 @@ ${row("30-day lowest", "not shown", "€11.90", 2)}
           <div class="fh"><span>Findings</span><span>4 checked</span></div>
           <ol>
             <li><span class="n">1</span><div><strong>Unit price is missing</strong><p><span class="b">Before</span> no price per 100 ml. <span class="a">After</span> shown beside the total.</p><span class="tool">DualUnit</span></div></li>
-            <li><span class="n">2</span><div><strong>The sale has no 30-day reference</strong><p><span class="b">Before</span> no prior low. <span class="a">After</span> the lowest of the last 30 days is shown.</p><span class="tool">PriceAnchor</span></div></li>
+            <li><span class="n">2</span><div><strong>The sale has no prior-price reference</strong><p><span class="b">Before</span> no prior low. <span class="a">After</span> the lowest price of the 30 days before the sale is shown.</p><span class="tool">PriceAnchor</span></div></li>
             <li><span class="n">3</span><div><strong>The button has no label</strong><p><span class="b">Before</span> an icon only. <span class="a">After</span> "Add to basket", for everyone.</p><span class="tool">Site work</span></div></li>
             <li><span class="n">4</span><div><strong>The focus ring is too faint</strong><p><span class="b">Before</span> almost invisible. <span class="a">After</span> a clear ring on keyboard focus.</p><span class="tool">Site work</span></div></li>
           </ol>
@@ -157,22 +157,8 @@ ${row("30-day lowest", "not shown", "€11.90", 2)}
 
     <article class="tool-block">
       <div class="tool-vis">
-        <div class="dual">
-          <div class="dual-tile">
-            <svg viewBox="0 0 40 80" aria-hidden="true"><rect x="15" y="1" width="10" height="7" fill="#13211B"/><path d="M14 8h12v9c6 4 8 10 8 18v36a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4V35c0-8 2-14 8-18z" fill="#C9A244"/><path d="M9 31h22v13H9z" fill="#F8F9F5"/></svg>
-            <span class="mono">500 ml</span>
-            <span class="dual-sub">stored once</span>
-          </div>
-          <div class="dual-flow">
-            <div class="dual-in"><span class="mono">quantity</span><span class="bar"></span><span class="mono">500 ml</span></div>
-            <div class="dual-calc"><span class="mono">compute</span><span class="dual-arrow" aria-hidden="true">↓</span><span class="dual-loop">a sale moves the total, both outputs follow ↺</span></div>
-            <div class="dual-outs">
-              <div class="dual-out"><span class="mono">EU</span><strong>per 100 ml</strong><span class="ok">Grundpreis · PAngV §4</span></div>
-              <div class="dual-out"><span class="mono">US</span><strong>per oz</strong><span class="ok">shelf price</span></div>
-            </div>
-          </div>
-        </div>
-        <p class="vis-cap">One stored quantity, the shelf labels the EU and US ask for, recomputed when the price changes. <span class="mono">PAngV §4</span></p>
+        ${dualUnitFigure()}
+
       </div>
       <div class="tool-copy">
         <p class="tool-kicker">01 · Shopify app</p>
@@ -184,28 +170,13 @@ ${row("30-day lowest", "not shown", "€11.90", 2)}
 
     <article class="tool-block rev">
       <div class="tool-vis">
-        <div class="chart-wrap">
-          <svg class="price-chart" viewBox="0 0 420 190" role="img" aria-labelledby="price-chart-h" data-series="${priceSeries.join(",")}">
-            <title id="price-chart-h">A 30-day price line. The lowest point is marked in red and today's sale price in green.</title>
-            <g stroke="#D2D9D0" stroke-width="1">
-              <line x1="24" y1="30" x2="404" y2="30"/><line x1="24" y1="70" x2="404" y2="70"/><line x1="24" y1="110" x2="404" y2="110"/><line x1="24" y1="150" x2="404" y2="150"/>
-            </g>
-            <line x1="24" y1="20" x2="24" y2="150" stroke="#BBC5BA"/>
-            <line x1="24" y1="150" x2="404" y2="150" stroke="#BBC5BA"/>
-            <polyline fill="none" stroke="#13211B" stroke-width="2" points="${chart.points}"/>
-            <circle class="chart-low" cx="${chart.low.x}" cy="${chart.low.y}" r="5" fill="#B03250"/>
-            <circle class="chart-today" cx="${chart.today.x}" cy="${chart.today.y}" r="4" fill="#0E6747"/>
-          </svg>
-          <div class="chart-axis"><span>Day 1</span><span>Day 30</span></div>
-          <div class="chart-key"><span class="low">● lowest of 30 days</span><span class="today">● today's sale</span><span>price history · no amounts</span></div>
-        </div>
-        <div class="files"><span>evidence.csv</span><span>evidence.pdf</span><span>auto-clear when stale</span></div>
-        <p class="vis-cap">The sale is measured against the low, and the history leaves as evidence you can keep.</p>
+        ${priceAnchorFigure()}
+
       </div>
       <div class="tool-copy">
         <p class="tool-kicker">02 · Shopify app</p>
         <h3><a href="/work/priceanchor/">PriceAnchor</a></h3>
-        <p>EU 30-day lowest-price tracking (Omnibus Art 6a) and a US 90-day former-price guard with §17501-safe framing. It clears a stale sale and exports the history as CSV or PDF.</p>
+        <p>EU lowest-price-before-reduction tracking (Omnibus Art 6a) and a US 90-day former-price guard with §17501-safe framing. It clears a stale sale and exports the history as CSV or PDF.</p>
         <div class="links"><a href="/work/priceanchor/">Case study</a><a href="https://priceanchor.applair.in/">Live demo</a></div>
       </div>
     </article>
@@ -229,21 +200,7 @@ ${row("30-day lowest", "not shown", "€11.90", 2)}
       <p class="fine">The free check reads public pages only and answers <strong>found</strong>, <strong>not found</strong> or <strong>could not tell</strong> for each item. No login, no sign-up.</p>
     </div>
     <div>
-      <div class="cap-card">
-        <div class="cap-head"><span>Month 01 · white-label</span><span class="stamp">8 h</span></div>
-        <div class="hourbar" aria-hidden="true">
-          <span class="on"></span><span class="on"></span><span class="on"></span><span class="task"></span><span></span><span></span><span></span><span></span>
-        </div>
-        <div class="cap-legend"><span>used 3 h</span><span>one task in progress</span><span>5 h left</span></div>
-        <dl class="cap-rows">
-          <div><dt>Capacity</dt><dd>8 hours a month</dd></div>
-          <div><dt>Cadence</dt><dd>One task at a time</dd></div>
-          <div><dt>First response</dt><dd>2 working days</dd></div>
-          <div><dt>Mode</dt><dd>Async, written updates</dd></div>
-          <div><dt>Emergency cover</dt><dd>Not included</dd></div>
-          <div><dt>Term</dt><dd>Month to month</dd></div>
-        </dl>
-      </div>
+      ${capacityCard()}
     </div>
   </div>
 </section>
@@ -292,7 +249,7 @@ ${OFFERS.map((o, i) => `        <li><a href="/services/${o.slug}/"><span class="
       </ol>
     </div>
     <div class="sec-head spaced">
-      <h2>Looking for a specific platform?</h2>
+      <h2 class="sm">Looking for a specific platform?</h2>
     </div>
     <ul class="link-row">
       <li><a href="/services/website-development/">Website development</a></li>

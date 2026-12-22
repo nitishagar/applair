@@ -1,6 +1,7 @@
 // The home page inspection pass: a progressive enhancement.
 // Without JavaScript, or with reduced motion, the complete before/after
-// state stays visible and the controls stay hidden.
+// state stays visible and the controls stay hidden. With motion on, Before is
+// the starting view and the pass runs once when the figure is half in view.
 (function () {
   "use strict";
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -12,7 +13,6 @@
   if (!controls || !shop) return;
   var buttons = Array.prototype.slice.call(controls.querySelectorAll("button"));
   var timer;
-  fig.classList.add("js");
   controls.hidden = false;
 
   function press(state) {
@@ -37,4 +37,17 @@
   buttons.forEach(function (b) {
     b.addEventListener("click", function () { set(b.dataset.state); });
   });
+
+  press("before");
+  if (!("IntersectionObserver" in window)) return;
+  var seen = false;
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (seen || !e.isIntersecting || e.intersectionRatio < 0.5) return;
+      seen = true;
+      io.disconnect();
+      set("inspect");
+    });
+  }, { threshold: [0.5] });
+  io.observe(fig);
 })();

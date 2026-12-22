@@ -12,7 +12,8 @@ export const header = () => `<header class="nav">
     </a>
     <nav class="nav-links" aria-label="Primary">
       <a href="/lab/">Lab</a>
-      <a href="/#offers">Offers</a>
+      <a href="/for/agencies/">For agencies</a>
+      <a href="/#offers" class="hide-sm">Offers</a>
       <a href="/#work" class="hide-sm">Work</a>
       <a href="/trust/" class="hide-sm">Trust</a>
       <a class="nav-cta" href="/book/" data-ev="book_click">Book a call</a>
@@ -25,6 +26,7 @@ export const footer = () => `<footer class="footer">
     <span>© <span data-year>2026</span> AppLair · <a href="mailto:${EMAIL}">${EMAIL}</a></span>
     <span class="footer-links">
       <a href="/lab/">AI Lab</a>
+      <a href="/for/agencies/">For agencies</a>
       <a href="/for/clinics/">For clinics</a>
       <a href="/for/shopify-brands/">For Shopify brands</a>
       <a href="/for/woocommerce-india/">For WooCommerce stores</a>
@@ -36,7 +38,7 @@ export const footer = () => `<footer class="footer">
   </div>
 </footer>`;
 
-export function page({ title, description, path, body, css = [], js = [], jsonld = null, noindex = false, md = false, type = "website" }) {
+export function page({ title, description, path, body, css = [], js = [], headJs = [], jsonld = null, noindex = false, md = false, type = "website" }) {
   const url = SITE + path;
   return `<!doctype html>
 <html lang="en">
@@ -53,6 +55,7 @@ ${md ? `  <link rel="alternate" type="text/markdown" href="${path}index.md">\n` 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 ${["/assets/style.css", ...css].map((c) => `  <link rel="stylesheet" href="${c}?v=${ASSET_V}">`).join("\n")}
+${headJs.length ? headJs.map((h) => `  <script src="${h}?v=${ASSET_V}"></script>`).join("\n") : ""}
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:type" content="${type}">

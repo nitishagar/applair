@@ -10,7 +10,7 @@ No site yet, or just curious? [See the check on one of our own product sites](ht
 
 ### Your "was" price can't be backed up
 
-In the EU, a discount has to be shown against the lowest price of the last 30 days. If you don't keep that history, you can't prove the sale was real.
+In the EU, a discount has to be shown against the lowest price of the 30 days before it. If you don't keep that history, you can't prove the sale was real.
 
 ### Unit prices are missing or wrong
 
@@ -24,7 +24,7 @@ Shopify, Amazon and Instagram each have their own report. Added up by hand, retu
 
 ### PriceAnchor
 
-Tracks the lowest price of the last 30 days and exports the history as evidence.
+Tracks the lowest price of the 30 days before a sale and exports the history as evidence.
 
 [See the live demo](https://priceanchor.applair.in/)
 

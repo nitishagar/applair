@@ -3,8 +3,8 @@
 // unconfirmed is ever published.
 
 export const SITE = "https://applair.in";
-export const UPDATED = "2026-12-19"; // lastmod for generated pages; bump when copy changes
-export const ASSET_V = "8"; // bump when style.css, main.js, lab.css or lab.js change
+export const UPDATED = "2026-12-22"; // lastmod for generated pages; bump when copy changes
+export const ASSET_V = "9"; // bump when style.css, main.js, lab.css or lab.js change
 
 export const EMAIL = "projects@applair.in";
 

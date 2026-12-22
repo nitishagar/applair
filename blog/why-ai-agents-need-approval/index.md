@@ -2,7 +2,7 @@
 
 # Why an AI agent needs an approval step
 
-19 December 2026 · 3 minute read
+22 December 2026 · 3 minute read
 
 A chatbot that gets something wrong gives you a bad answer. An agent that gets something wrong sends the email, issues the refund or changes the record. The difference is that an agent can act. That's why it's useful, and it's also why it needs a place to stop.
 

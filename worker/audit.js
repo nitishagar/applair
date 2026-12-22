@@ -373,7 +373,8 @@ export async function runShopCheck(rawUrl, { fetchImpl = fetch } = {}) {
     wEvidence = `Looked for withdrawal wording in the raw HTML (${LANGS.join(", ")}); ${why || "no link or button matched, and the page loads no script that could add one"}.`;
   }
 
-  // Prior price. The 30-day lowest price has to sit next to the discount.
+  // Prior price. The lowest price of the 30 days before the reduction has to
+  // sit next to the discount.
   const priceSources = [{ html, url: mainUrl, read: mainRead }];
   if (productSub && productSub.page && productSub.read.ok) priceSources.push({ html: productSub.page.body || "", url: productSub.page.url.toString(), read: productSub.read });
   const readable = priceSources.filter((s) => s.read.ok);
@@ -389,7 +390,7 @@ export async function runShopCheck(rawUrl, { fetchImpl = fetch } = {}) {
     const why = join([absenceReasons(appScripts(crossed.html), langGap), productUnread]);
     pStatus = why ? "could not tell" : "not found";
     pPage = crossed.url;
-    pEvidence = `A crossed-out price is shown, and no 30-day lowest-price statement matched on the same page in the raw HTML${why ? `: ${why}` : ", and the page loads no script that could add one"}.`;
+    pEvidence = `A crossed-out price is shown, and no statement of the lowest price of the 30 days before the reduction matched on the same page in the raw HTML${why ? `: ${why}` : ", and the page loads no script that could add one"}.`;
   } else { pStatus = "could not tell"; pEvidence = "No crossed-out price in the raw HTML, so there is nothing to judge."; }
 
   // Returns and withdrawal page.
@@ -420,7 +421,7 @@ export async function runShopCheck(rawUrl, { fetchImpl = fetch } = {}) {
 
   const checks = [
     check("withdrawal-function", "Withdrawal link or wording visible", wStatus, wEvidence, wPage, withdrawalNote),
-    check("prior-price", "Lowest price of the last 30 days next to a crossed-out price", pStatus, pEvidence, pPage),
+    check("prior-price", "Lowest price of the 30 days before the reduction next to a crossed-out price", pStatus, pEvidence, pPage),
     check("returns-page", "Returns and withdrawal page linked", rStatus, rEvidence, rPage),
   ];
 
@@ -540,7 +541,7 @@ function controlLabel(html, group, lang) {
   return { text: "", href: "" };
 }
 
-/** The 30-day lowest-price statement: a price word and a 30-day window close together. */
+/** The prior-price statement: a price word and a 30-day window close together. */
 function priorPriceHit(text) {
   const t = String(text).toLowerCase();
   for (const l of Object.values(LABELS.priorPrice)) {

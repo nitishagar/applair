@@ -10,7 +10,7 @@ Running the shop yourself? We work directly too. [Five general services](https:/
 
 Before no price per 100 ml. After shown beside the total.
 
-Before no prior low. After the lowest of the last 30 days is shown.
+Before no prior low. After the lowest price of the 30 days before the sale is shown.
 
 Before an icon only. After "Add to basket", for everyone.
 
@@ -28,13 +28,13 @@ One stored quantity, the shelf labels the EU and US ask for, recomputed when the
 
 EU Grundpreis and US per-ounce shelf prices from one quantity. It computes from the current price, so a sale stays right, and ships as a theme extension.
 
-The sale is measured against the low, and the history leaves as evidence you can keep.
+The sale is measured against the low of the 30 days before it, and the history leaves as evidence you can keep.
 
 02 · Shopify app
 
 ### PriceAnchor
 
-EU 30-day lowest-price tracking (Omnibus Art 6a) and a US 90-day former-price guard with §17501-safe framing. It clears a stale sale and exports the history as CSV or PDF.
+EU lowest-price-before-reduction tracking (Omnibus Art 6a) and a US 90-day former-price guard with §17501-safe framing. It clears a stale sale and exports the history as CSV or PDF.
 
 A free WooCommerce plugin for cash-on-delivery fees and hide-rules by cart, pincode or customer history. Blocks and classic checkout, HPOS-ready, per-order audit trail.
 
@@ -50,7 +50,7 @@ The free check reads public pages only and answers **found**, **not found** or *
 
 - **Capacity:** 8 hours a month
 - **Cadence:** One task at a time
-- **First response:** 2 working days
+- **First response on tasks:** 2 working days
 - **Mode:** Async, written updates
 - **Emergency cover:** Not included
 - **Term:** Month to month
