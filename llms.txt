@@ -35,6 +35,7 @@ Contact us for a quote. Links below go to Markdown copies of each page. Remove `
 - [DualUnit](https://applair.in/work/dualunit/): Shopify app for EU and US unit prices.
 - [PriceAnchor](https://applair.in/work/priceanchor/): Shopify app for EU and US discount rules.
 - [COD Rulebook](https://applair.in/work/cod-rulebook/): free WooCommerce plugin for cash-on-delivery rules.
+- [Review By](https://applair.in/work/review-by/): free Confluence app that shows each page's review date and owner.
 
 ## How we work
 

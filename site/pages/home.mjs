@@ -16,7 +16,7 @@ export default {
       "@type": "ProfessionalService", "@id": SITE + "/#org", name: "AppLair", url: SITE + "/", email: "hello@applair.in",
       logo: SITE + "/apple-touch-icon.png", image: SITE + "/assets/og-image.png", description: desc,
       makesOffer: OFFERS.map(offerLd),
-      sameAs: ["https://dualunit.applair.in/", "https://priceanchor.applair.in/", "https://codrulebook.applair.in/", "https://github.com/nitishagar/cod-rulebook"],
+      sameAs: ["https://dualunit.applair.in/", "https://priceanchor.applair.in/", "https://codrulebook.applair.in/", "https://reviewby.applair.in/", "https://github.com/nitishagar/cod-rulebook"],
     },
     { "@type": "WebSite", "@id": SITE + "/#site", name: "AppLair", url: SITE + "/", publisher: { "@id": SITE + "/#org" } },
     ...personLd(),
@@ -311,6 +311,7 @@ export default {
         <li><a href="/work/dualunit/"><span class="t">DualUnit</span><span class="d">Shopify unit prices</span></a></li>
         <li><a href="/work/priceanchor/"><span class="t">PriceAnchor</span><span class="d">30-day price history</span></a></li>
         <li><a href="/work/cod-rulebook/"><span class="t">COD Rulebook</span><span class="d">WooCommerce cash on delivery</span></a></li>
+        <li><a href="/work/review-by/"><span class="t">Review By</span><span class="d">Confluence page review dates</span></a></li>
         <li><a href="/work/uro-care/"><span class="t">Uro-Care</span><span class="d">Urologist, Ghaziabad and Noida</span></a></li>
         <li><a href="/work/sk-health/"><span class="t">SK Health</span><span class="d">Family clinic, Ghaziabad</span></a></li>
       </ul>

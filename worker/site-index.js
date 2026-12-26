@@ -10,7 +10,7 @@ export const SECTIONS = [
   "url": "/",
   "page": "AppLair: consulting, beautifully built",
   "heading": "Work you can look at",
-  "text": "DualUnitShopify unit prices. PriceAnchor30-day price history. COD RulebookWooCommerce cash on delivery. Uro-CareUrologist, Ghaziabad and Noida. SK HealthFamily clinic, Ghaziabad. projects@applair.in · We reply within 24 hours."
+  "text": "DualUnitShopify unit prices. PriceAnchor30-day price history. COD RulebookWooCommerce cash on delivery. Review ByConfluence page review dates. Uro-CareUrologist, Ghaziabad and Noida. SK HealthFamily clinic, Ghaziabad. projects@applair.in · We reply within 24 hours."
  },
  {
   "url": "/services/ai-ready-websites/",
@@ -443,6 +443,12 @@ export const SECTIONS = [
   "page": "COD Rulebook",
   "heading": "COD Rulebook",
   "text": "WooCommerce plugin: free, no code. Type: WooCommerce plugin. What it does. COD fees, fixed or %, per zone. Hide COD by cart, pincode or history. Classic and block checkout, per-order audit trail."
+ },
+ {
+  "url": "/work/review-by/",
+  "page": "Review By",
+  "heading": "Review By",
+  "text": "Confluence app: free, no setup beyond a date. Type: Confluence app. Built on: Atlassian Forge. What it does. Shows the next review date and the owner on the page itself. Marks the page up to date, due soon or overdue, with the days left or late. Starts the due-soon warning 7, 14 or 30 days before the date. Keeps the date and owner as plain text in PDF and Word exports and in page history. Data and permissions. It asks for no permissions. Its settings are stored in the Confluence page. It sends no data outside Atlassian."
  },
  {
   "url": "/apps/cape/",

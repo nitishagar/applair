@@ -93,6 +93,7 @@ ${industries.map((p) => link(p)).join("\n")}
 - [DualUnit](${SITE}/work/dualunit/): Shopify app for EU and US unit prices.
 - [PriceAnchor](${SITE}/work/priceanchor/): Shopify app for EU and US discount rules.
 - [COD Rulebook](${SITE}/work/cod-rulebook/): free WooCommerce plugin for cash-on-delivery rules.
+- [Review By](${SITE}/work/review-by/): free Confluence app that shows each page's review date and owner.
 
 ## How we work
 
@@ -104,7 +105,7 @@ ${posts.map((p) => `- [${p.title}](${SITE}/blog/${p.slug}/index.md): ${p.desc}`)
 `);
 
 // 6. Index for the "Ask AppLair" demo, from the same copy visitors read.
-const extra = ["work/dualunit", "work/priceanchor", "work/cod-rulebook", "apps/cape", "apps/pdutoolkit", "apps/tabata", "services/mobile-app-development", "services/shopify-app-development", "services/woocommerce-development"]
+const extra = ["work/dualunit", "work/priceanchor", "work/cod-rulebook", "work/review-by", "apps/cape", "apps/pdutoolkit", "apps/tabata", "services/mobile-app-development", "services/shopify-app-development", "services/woocommerce-development"]
   .map((d) => {
     const html = out.get(d + "/index.html");
     return { path: `/${d}/`, title: html.match(/<title>(.*?)<\/title>/)[1], body: html.slice(html.indexOf("<main"), html.indexOf("</main>") + 7) };
