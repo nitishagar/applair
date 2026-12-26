@@ -12,6 +12,7 @@ const CASES = [
   ["Have you built websites for doctors?", ["/for/clinics/", "/work/uro-care/", "/work/sk-health/"], "linic"],
   ["Do you train AI on my data?", "/trust/", "never use your data"],
   ["What does COD Rulebook do?", "/work/cod-rulebook/", "COD"],
+  ["What does Review By do?", "/work/review-by/", "review"],
   ["What is your phone number?", "/book/", null],
   ["What do you store about me?", "/privacy/website/", "cookies"],
   ["Do you do SEO?", ["/services/ai-ready-websites/", "/services/website-development/"], null],
