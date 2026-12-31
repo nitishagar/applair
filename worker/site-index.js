@@ -10,7 +10,7 @@ export const SECTIONS = [
   "url": "/",
   "page": "AppLair: consulting, beautifully built",
   "heading": "Work you can look at",
-  "text": "DualUnitShopify unit prices. PriceAnchor30-day price history. COD RulebookWooCommerce cash on delivery. Review ByConfluence page review dates. Uro-CareUrologist, Ghaziabad and Noida. SK HealthFamily clinic, Ghaziabad. projects@applair.in · We reply within 24 hours."
+  "text": "DualUnitShopify unit prices. PriceAnchor30-day price history. COD RulebookWooCommerce cash on delivery. Order Status KeeperWooCommerce order statuses. Review ByConfluence page review dates. Uro-CareUrologist, Ghaziabad and Noida. SK HealthFamily clinic, Ghaziabad. projects@applair.in · We reply within 24 hours."
  },
  {
   "url": "/services/ai-ready-websites/",
@@ -443,6 +443,12 @@ export const SECTIONS = [
   "page": "COD Rulebook",
   "heading": "COD Rulebook",
   "text": "WooCommerce plugin: free, no code. Type: WooCommerce plugin. What it does. COD fees, fixed or %, per zone. Hide COD by cart, pincode or history. Classic and block checkout, per-order audit trail."
+ },
+ {
+  "url": "/work/order-status-keeper/",
+  "page": "Order Status Keeper",
+  "heading": "Order Status Keeper",
+  "text": "WooCommerce plugin: a status for each step your shop really has. Type: WooCommerce plugin. What it does. Your own order statuses, with a name and colour, in the order list and its filters. Paid or not paid. Late payments move waiting orders on by themselves. An optional customer email for each status. A move tool, so no order is lost when you remove a status."
  },
  {
   "url": "/work/review-by/",
